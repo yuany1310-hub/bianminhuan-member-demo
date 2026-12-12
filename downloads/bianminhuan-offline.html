@@ -97,6 +97,52 @@ img{user-select:none}svg{flex:none;vertical-align:middle}
 .day-side{padding:16px;margin:8px 0 14px;background:linear-gradient(115deg,#fff5e3,#fff1ed);border-radius:14px}.day-side small{display:block;font-size:12px;color:#895f46}.day-side strong{display:block;font-size:17px;color:#452414;line-height:1.4;margin:5px 0 14px}.day-side button{border-radius:9px;display:flex;justify-content:space-between;width:100%;align-items:center;background:#d9251c;font-size:14px;color:white;font-weight:600;padding:11px 13px}
 
 
+.mp-strip,.mp-strip span,.mp-strip button,.mp-demo,.mp-entry,.mp-heading,.mp-table>div,.mp-rates span,.mp-options button{display:flex;align-items:center;gap:6px}
+.mp-strip{justify-content:space-between;color:#783508;font-weight:550;background:linear-gradient(108deg,#fff8df,#ffdfa8);padding:1.45cqw 2.35cqw;margin:0 0 1.6cqw;border-radius:2.5cqw;font-size:3.1cqw;white-space:nowrap}
+.mp-strip span{gap:1.25cqw}.mp-strip b{font-size:3.5cqw}.mp-strip button{color:white;background:#de3018;padding:1.05cqw 2.3cqw;border-radius:6cqw;font-size:3.15cqw;font-weight:650;gap:3px}
+.dealpage .mp-strip{margin:10px;border-radius:10px;font-size:13px}
+.mp-wrap+.mp-wrap{border-top:1px solid var(--tm-line);padding-top:4px}
+.mp-base{font-size:12px;white-space:nowrap;color:#635046}
+.mp-entry{display:grid;grid-template-columns:minmax(102px,1fr) minmax(87px,1fr) minmax(122px,1.35fr);gap:8px;margin:0 0 12px 23px}
+.mp-entry select,.mp-entry input,.mp-demo select,.mp-rates input{padding:5px 8px;height:34px;min-width:0;width:100%;background:#fff;color:#38291e;border:1px solid #e3d9ce;border-radius:7px;outline-color:#de4e30;font-size:13px}
+.mp-entry label{position:relative}
+.mp-entry input{padding-right:28px;font-weight:600}
+.mp-entry label span{position:absolute;top:50%;transform:translateY(-50%);right:9px;color:#79695f}
+.mp-entry input::-webkit-inner-spin-button,.mp-rates input::-webkit-inner-spin-button{display:none}
+.mp-entry output{margin-left:auto;grid-column:3;text-align:right;font-size:12px;color:#725b4c}
+.mp-entry output b,.mp-entry output em{color:#c92216;font-style:normal}.mp-entry output b{font-size:15px}
+.mp-entry output small{display:block;font-size:11px}
+.mp-demo{padding:0 20px;margin:12px 0 -4px;justify-content:space-between}
+.mp-demo select{width:auto;max-width:55%;height:31px}
+.mp-heading{justify-content:space-between;flex-wrap:wrap}
+.mp-heading small{font-size:12px;color:#876b59}
+.mp-rates,.mp-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mp-rates label{padding:11px 5px 10px;text-align:center;background:#fff6ed;color:#76452a;border-radius:9px;font-weight:570}
+.mp-rates span{margin-top:6px;justify-content:center;color:#bb2c18;gap:3px}
+.mp-rates strong{font-size:20px;line-height:1.2}.mp-rates input{font-weight:650;width:64px;text-align:center}
+.tm-panel .mp-caption{margin:-6px 0 0}
+.mp-options{grid-template-columns:1fr 1fr}.mp-options button{justify-content:center;height:38px;background:#fff;border:1px solid #e3d9ce;border-radius:8px}
+.mp-options button[aria-pressed=true]{border-color:#e5432b;background:#fff4ed;font-weight:650;color:#b41d13}
+.mp-table{max-height:350px;overflow:auto}
+.mp-table>div{padding:7px 0;gap:10px}.mp-table>div+div{border-top:1px solid #f2eeea}
+.mp-table img{width:44px;height:44px;object-fit:contain;border-radius:6px}
+.mp-table span{min-width:0;flex:1;font-weight:600;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.mp-table small{display:block;color:#816856;font-weight:400;font-size:11px;margin-top:3px}
+.mp-table i{color:#924521;font-size:11px;padding:3px 5px;border-radius:4px;background:#fff4e6;font-style:normal}
+.mp-table b{font-size:15px;color:#c72016;min-width:50px;text-align:right}
+.tm-page:has([data-tm-tab=member]) .tm-custom{gap:clamp(8px,2.1cqw,20px);overflow:auto}
+.tm-checklist em{white-space:normal;overflow-wrap:anywhere}
+@container(max-width:460px){
+ .mp-entry{margin-left:0;grid-template-columns:minmax(94px,1fr) minmax(65px,1fr) minmax(74px,1fr);gap:5px}
+ .mp-entry select,.mp-entry input,.mp-rates input{font-size:12px;padding-left:5px}.mp-entry output{font-size:11px}.mp-entry output b,.mp-base{display:block;font-size:12px}
+ .mp-entry output small{font-size:10px}.mp-table>div{gap:6px}.mp-table img{width:32px;height:32px}
+ .mp-rates input{width:85%;padding:3px}.mp-demo{padding:0 12px}.mp-demo button{padding:0 7px}.mp-options button{font-size:12px}
+ .tm-page .tm-custom:has([data-tm-tab=member]){gap:8px;justify-content:space-between}.tm-page .tm-custom [data-tm-tab]{font-size:12px}
+ .mp-base{font-size:11px}.mp-table b{font-size:13px;min-width:40px}
+}
+
+
+
 .device{--red:#ff2937;--mint:#0ac878;--text:#151515;background:#f4f6f8;color:var(--text);font-size:14px;container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .phone-view{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:none}
 .phone-view::-webkit-scrollbar,.device ::-webkit-scrollbar{display:none}
@@ -2054,6 +2100,48 @@ body:has(#app.page-orders)>#notice{top:auto;bottom:calc(24px + env(safe-area-ins
  .pt-root .pt-item img{width:51px;height:51px}
 }
 
+/* 新人商品选品器，其他业务仍使用原有尺寸与颜色。 */
+#modal:has(.pt-promo){max-width:930px}
+.pt-promo{--pt-green:#cd2418;--pt-border:#ebdfd6;--pt-info:#79695e;color:#342821}
+.pt-promo .pt-columns{grid-template-columns: .9fr 1.1fr}
+.pt-promo .pt-order,.pt-promo .pt-close,.pt-promo .pt-index,.pt-promo .pt-item:hover,.pt-promo .pt-row button:hover:not(:disabled){background:#fbf7f3;color:#49372d}
+.pt-promo .pt-item[aria-pressed=true]{background:#fff3ec;border-color:#f7ccb5}
+.pt-promo .pt-item[aria-pressed=true] .pt-index{background:var(--pt-green);color:#fff}
+.pt-promo .pt-search label,.pt-promo .pt-search select,.pt-promo footer button:not(.pt-save){border-color:var(--pt-border)}
+.pt-promo .pt-search label:focus-within,.pt-pricing label:focus-within{border-color:var(--pt-green)}
+.pt-promo .pt-search input,.pt-promo .pt-close,.pt-promo .pt-row button{color:inherit}
+.pt-promo .pt-row{flex-wrap:wrap;padding:10px 10px 10px 6px}
+.pt-promo .pt-row>span{color:#8b7163}
+.pt-promo .pt-description em,.pt-promo .pt-alert{color:#c52216}
+.pt-promo .pt-row .pt-pricing{flex:0 0 100%;display:grid;grid-template-columns:auto minmax(75px,1fr) auto;align-items:center;gap:6px 10px;padding:8px 2px 0 6px;font-size:13px}
+.pt-pricing select,.pt-pricing label{display:flex;align-items:center;border-radius:7px;border:1px solid #e3d7cf;background:white;padding:0 7px;height:36px}
+.pt-pricing select{outline-color:var(--pt-green)}
+.pt-pricing label:has([aria-invalid=true]){border-color:var(--pt-green);background:#fff7f2}
+.pt-pricing input{border:0;outline:none;background:transparent;padding:0 6px 0 0;width:100%;height:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.pt-pricing label,.pt-daily,.pt-quote,.pt-root .pt-hint{color:var(--pt-info);white-space:nowrap}
+.pt-pricing .pt-quote{font-size:12px;text-align:right}
+.pt-quote strong{display:inline-block;min-width:40px;color:var(--pt-green);font-size:16px;font-variant-numeric:tabular-nums}
+.pt-promo .pt-pricing .pt-hint{grid-column:1/-1;white-space:normal}
+.pt-promo .pt-pricing .pt-hint.pt-alert{color:var(--pt-green)}
+.pt-root [data-pt-next]{display:none}
+@media(max-width:740px){
+ .pt-promo[data-pt-pane=catalog] [data-pt-next]{display:block}
+ .pt-promo[data-pt-pane=catalog] [data-pt-apply]{display:none}
+ .pt-promo .pt-row button{width:38px;height:42px}
+ .pt-promo .pt-pricing select,.pt-promo .pt-pricing label{height:42px}
+ .pt-promo .pt-pricing input{font-size:16px}
+ .pt-promo footer button{min-height:42px}
+}
+@media(max-width:380px){
+ .pt-promo .pt-row .pt-pricing{gap:6px;padding-left:3px;grid-template-columns:auto minmax(68px,1fr) auto}
+ .pt-promo .pt-pricing .pt-quote strong{display:block}
+ .pt-promo .pt-row button{width:32px}
+ .pt-promo .pt-row img{margin-right:5px}
+ .pt-promo .pt-row b{font-size:12px}
+ .pt-promo .pt-row small{font-size:11px}
+ .pt-promo footer>div{gap:5px}
+ .pt-promo footer button{padding-inline:9px}
+}
 
 
 .st-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.st-tools input{width:245px}.st-tools span{margin-left:auto;color:#806b5b;font-size:12px}.st-card{padding:0 19px;overflow:hidden}
@@ -2577,6 +2665,14 @@ body:has(#app.page-orders)>#notice{top:auto;bottom:calc(24px + env(safe-area-ins
 .mine-bar{background:repeating-linear-gradient(90deg,#211 0 2px,white 2px 3px,#111 3px 6px,white 6px 10px,#111 10px 11px,white 11px 14px);height:65px;width:75%;margin:18px auto}
 .mine-order-filter{margin:0 10px 9px;display:flex;justify-content:space-between;align-items:center;background:#fff1e6;padding:12px;color:#ab2c1e;border-radius:12px;font-weight:650}
 
+.mine-tier b small{font-size:2.8cqw;margin-left:2cqw;vertical-align:middle;letter-spacing:0;font-weight:650;color:#ffecb7}
+.mine-benefit{background:linear-gradient(115deg,#fff1e3,#fff6ee);border-radius:14px;padding:15px;color:#942511}
+.mine-benefit small{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.mine-benefit div,.mine-benefit span{display:flex;align-items:center;gap:5px}
+.mine-benefit div{margin:6px 0;justify-content:space-between;flex-wrap:wrap}
+.mine-benefit strong{font-size:20px;line-height:1.4;color:#be2516}
+.mine-benefit span{font-size:12px;font-weight:650}
+.mine-benefit p{margin:4px 0 0;font-size:13px;color:#784333}
 
 .spec .ix-tools{margin:0 0 14px;padding:10px 11px;border-radius:12px;background:#f5f8f6;border:1px solid #dbe8df;color:#1c342b;font-size:12px;line-height:1.45;min-width:0}
 .spec .ix-tools summary{cursor:pointer;user-select:none;font-size:13px;font-weight:700;color:#1b4433}
@@ -3630,10 +3726,10 @@ const icon=(name,size=20)=>`<svg aria-hidden="true" width="${size}" height="${si
 const money=n=>'¥'+(n/100).toFixed(2).replace(/\.?0+$/,'');
 const stores=['绿都店','大关城市花园店','碧海店','宅吉店','云峰店','清镇店','西安体验店'].map((name,i)=>({name,id:'s'+i,city:i===6?'西安':i===5?'清镇':'贵阳'}));
 const modes={delivery:'外卖到家',pickup:'门店自提',ship:'全国快递'};
-const S={orders:[],store:seed.store||0,mode:seed.mode||'delivery',cat:0,tab:0,query:'',dev:false,edit:'',drawer:'',more:12,filter:'综合',audience:'auto'};
+const S={orders:[],store:seed.store||0,mode:seed.mode||'delivery',cat:0,tab:0,query:'',dev:false,edit:'',drawer:'',more:12,filter:'综合',audience:new URLSearchParams(location.search).get('demo')==='member'?'return':'auto'};
 const store=()=>stores[S.store], mode=()=>S.mode;
-const fresh=()=>!S.orders.some(o=>!['已退款','已取消'].includes(o.status));
-const isNew=()=>(S.view==='templates'||fresh())&&S.audience!=='return';
+const fresh=()=>!S.orders.some(o=>!o.sample&&!['已退款','已取消','待付款'].includes(o.status));
+const isNew=()=>S.audience==='new'||(fresh()&&S.audience!=='return');
 // 总部标准资料独立于各门店和场次。下架仅影响日常可见性，保留实物库存。
 const masterData=goods.map(([id,label,base,unit,cat,ship,promo,name])=>({
  id,label,name:name||label,unit,cat,category:categories[cat-1],image:id,base,price:base,old:base,ship:!!ship,promo
@@ -3660,7 +3756,7 @@ function productsFor(storeId){
   return {id,name,unit,cat,category:categories[cat-1],image:id,base,get ship(){return sharedShip(this)},
    old:edit.old??normal,on:edit.on??(!!inactiveByStore[index]&&!inactiveByStore[index].includes(id)),
    stock:edit.stock??(index>=7?0:id==='chips'&&index===0?2:15+((i+index)*17)%72),promo,
-   get special(){return window.WowAdmin?.priceFor(this,shop.id)??this.old},get promotional(){return !!(isNew()&&promo&&promo<this.old&&promo<=this.special)},get price(){return this.promotional?promo:this.special}};
+   get special(){return window.WowAdmin?.priceFor(this,shop.id)??this.old},get deal(){return MemberPricing.price(this,shop.id)},get promotional(){return this.deal.kind==='first'},get memberDeal(){return this.deal.kind==='member'},get price(){return this.deal.price}};
  });
  return inventory[storeId];
 }
@@ -3708,6 +3804,81 @@ window.M={state:S,operating,master,listed,setListing,previewShop,liveListed:id=>
 
 
 ;
+// 首页精选按商品规格存规则。试算只作用于同步预览，不写顾客会员、签到或已发布版本。
+;(()=>{
+ const tiers={'邻里会员':95,'常购会员':90,'优享会员':85};
+ const defaults={promoRules:{},memberMode:'sync',memberRates:tiers,needSign:false,showSign:true};
+ let demo=null;
+ function simulate(cfg,tier,signed,fn){
+  const keep=demo;
+  try{demo={cfg,tier,signed};return fn()}finally{demo=keep}
+ }
+ function published(id){
+  const k=mode()==='ship'?'national':id;
+  if(!drafts[k]){
+    const save=S.store,ix=stores.findIndex(s=>s.id===id);
+    if(ix<0)return null;
+    try{S.store=ix;layout()}finally{S.store=save}
+  }
+  const mod=drafts[k]?.find(x=>x.id==='promo');
+  if(!mod?.visible)return null;
+  const cfg=mod.tpl||mod;
+  if(mod.tpl&&!Templates.displayable(cfg))return null;
+  return cfg;
+ }
+ function profile(id=store().id,c=demo?.cfg||published(id)){
+  const tier=demo?.tier||window.Mine?.level?.().tier||'邻里会员';
+  const rate=c?.memberMode==='event'?c.memberRates?.[tier]:tiers[tier];
+  const signed=demo?.signed??window.Mine?.signed?.()??false;
+  const enabled=!!c&&c.returnMode!=='hide'&&c.memberMode!=='regular'&&Number.isInteger(rate)&&rate>0&&rate<100;
+  const needSign=!!c?.needSign;
+  return {tier,rate:enabled?rate:100,signed,enabled,eligible:!isNew()&&enabled&&(!needSign||signed),needSign};
+ }
+ const rounded=(p,r)=>Math.floor((p.old*r+50)/100);
+ function ruleError(p,r){
+  if(!r||r.type==='auto')return '';
+  if(!p||!Number.isSafeInteger(p.old)||p.old<=0)return '缺少本店日常价';
+  if(r.type==='rate'){
+   if(!Number.isInteger(r.value)||r.value<1||r.value>99)return '请输入 0.1 至 9.9 折，最多一位小数';
+   if(rounded(p,r.value)<=0||rounded(p,r.value)>=p.old)return '折后须低于日常价且至少 0.01 元';
+  }else if(r.type==='minus'){
+   if(!Number.isSafeInteger(r.value)||r.value<1||r.value>=p.old)return '每件直减须大于 0 且小于 '+money(p.old);
+  }else return '请选择新人优惠方式';
+  return '';
+ }
+ const proposed=(p,r)=>ruleError(p,r)?p.old:r?.type==='rate'?rounded(p,r.value):r?.type==='minus'?p.old-r.value:p.promo>0&&p.promo<p.old?p.promo:p.old;
+ const quoted=(p,r)=>Math.min(p.special,proposed(p,r));
+ const fmt=r=>r/10+'折';
+ function price(p,id){
+  const c=demo?.cfg||published(id),s=p.special;
+  const fallback={price:s,kind:s<p.old?'wow':'regular',label:s<p.old?'超值价':''};
+  if(!c?.ids?.includes(p.id))return fallback;
+  if(isNew()){
+   const v=proposed(p,c.promoRules?.[p.id]);
+   return v>0&&v<p.old&&v<=s?{price:v,kind:'first',label:'新人专享'}:fallback;
+  }
+  const member=profile(id,c);
+  if(!member.eligible)return fallback;
+  const v=rounded(p,member.rate);
+  return v>0&&v<p.old&&v<=s?{price:v,kind:'member',label:'会员'+fmt(member.rate)}:fallback;
+ }
+ function signStrip(c,preview=false){
+   if(isNew()||c.returnMode==='hide')return '';
+   const m=profile(store().id,c);
+   if(!m.enabled&&!c.showSign)return '';
+   const link=c.showSign!==false||m.needSign;
+   return `<div class="mp-strip"><span>${icon('circle-user-round',16)}<b>${m.tier}</b>${m.enabled?(!m.eligible?'签到后享':'精选享')+fmt(m.rate):'每日签到'}</span>${link?`<button ${preview?'data-mp-toggle':'data-mine="'+(m.signed?'每日签到':'sign')+'"'}>${icon(m.signed?'check':'calendar-check',14)}${m.signed?'已签到':'去签到'}</button>`:''}</div>`;
+ }
+ function message(){
+  const m=profile();
+  if(isNew())return '首单享新人价，特价商品不叠加商品券';
+  if(!m.enabled)return '本店精选好物，查看活动规则';
+  return m.tier+(m.eligible?'享':'签到后享')+fmt(m.rate)+'，已有更低活动价的商品按低价结算';
+ }
+ window.MemberPricing={defaults,tiers,profile,price,ruleError,quoted,proposed,simulate,fmt,signStrip,message};
+})();
+
+;
 
 function mast(){
  return `<div class="mast"><div class="loc">
@@ -3725,7 +3896,7 @@ const photo=(key,cls='')=>`<img class="${cls}" src="${img(key)}" alt="" draggabl
 const cost=p=>`<span class="price"><strong><small>¥</small>${money(p.price).slice(1)}</strong>${p.price!==p.old?`<s>${money(p.old)}</s>`:`<small>/ ${p.unit}</small>`}</span>`;
 const more=(view,text='查看更多')=>`<button class="next" data-go="${view}">${text}${icon('chevron-right',15)}</button>`;
 function tile(p,small=false,i=0,key="",cfg={}){
- const label=p.promotional?(cfg.tag??'新人专享'):mode()==='ship'?'全国可寄':p.cat<=3?'今日鲜选':'门店精选';
+ const label=p.promotional?(cfg.tag??'新人专享'):p.memberDeal?p.deal.label:key==='promo'&&p.price<p.old?'超值价':mode()==='ship'?'全国可寄':p.cat<=3?'今日鲜选':'门店精选';
  return `<article class="sku ${small?'sku-small':'sku-full'}" data-sku="${p.id}"><button ${small&&key==="promo" ? 'data-deal="'+p.id+'"':'data-item="'+p.id+'"'} class="sku-link">
  <div class="photo" ${small?'':`style="aspect-ratio:${[1.14,.96,1.05,1.21,.94,1.13][i%6]}"`}>${photo(p.image)}${(small||p.promotional)&&label?`<em>${h(label)}</em>`:''}</div>
  <b class="sku-name">${p.name} <span style="white-space:nowrap">${p.unit}</span></b>
@@ -3762,7 +3933,7 @@ function featureSlides(){
 function waterCard(p,i){
  const highlights=i%5===1||i%5===3,low=p.stock>0&&p.stock<=5;
  const tags=PDP.copy?.[p.id]?.slice(1).join('｜')||p.category;
- const info=p.promotional?`新人减${money(p.old-p.price)}`:'';
+ const info=p.promotional?`新人减${money(p.old-p.price)}`:p.memberDeal?p.deal.label:'';
  return `<article class="water-tile" data-sku="${p.id}"><button class="w-open" data-item="${p.id}">
    <div class="w-pic">${photo(p.image)}</div>
    ${highlights?'<div class="w-crown"><i>月中鲜价日</i> 本店精选</div>':''}
@@ -3775,7 +3946,7 @@ function waterCard(p,i){
 }
 function feed(m){
  const tabs=[!m.title||m.title==='逛逛好物'?'为你推荐':m.title,'疯狂折扣','哇！超值','贵州味道','时令鲜果','全国好物'];
- const tests=[()=>true,p=>p.promotional,p=>p.price<=500,p=>['chili','chicken','sea','rice','lotus'].includes(p.id),p=>p.cat===1,p=>p.ship];
+ const tests=[()=>true,p=>p.price<p.old,p=>p.price<=500,p=>['chili','chicken','sea','rice','lotus'].includes(p.id),p=>p.cat===1,p=>p.ship];
  let items=chosen(m);
  if(!m.ids){const top=['chips','tomato','candy','orange','egg','pork','berry','milk'];items=[...top.map(id=>items.find(p=>p.id===id)).filter(Boolean),...items.filter(p=>!top.includes(p.id))]}
  const filtered=items.filter(tests[S.tab]||tests[0]),list=filtered.slice(0,S.more);
@@ -3798,7 +3969,7 @@ function home(){
  return `<div class="freshhome">${mast()}${!store().open?'<button class="trial-store" data-do="location">门店筹备中 · 仅可预览，点此切换门店 ›</button>':''}${layout().filter(m=>m.visible).map(m=>`<div class="chunk ${S.edit===m.id?'inspecting':''}" data-block="${m.id}">${parts[m.type](m)}</div>`).join('')}</div>`
 }
 function goodsRow(p){
- return `<article class="row-item"><button data-item="${p.id}">${photo(p.image)}</button><div><button data-item="${p.id}"><strong>${p.name} ${p.unit}</strong><small>${p.promotional?'新人专享 · ':''}${p.ship?'全国可寄':'本店鲜送'}</small></button><footer>${cost(p)}${qty(p)}</footer></div></article>`
+ return `<article class="row-item"><button data-item="${p.id}">${photo(p.image)}</button><div><button data-item="${p.id}"><strong>${p.name} ${p.unit}</strong><small>${p.promotional?'新人专享 · ':p.memberDeal?p.deal.label+' · ':p.price<p.old?'超值价 · ':''}${p.ship?'全国可寄':'本店鲜送'}</small></button><footer>${cost(p)}${qty(p)}</footer></div></article>`
 }
 function browse(){
  const search=S.view==='search',deal=S.view==='deals',list=deal?chosen(layout().find(m=>m.id==='promo')):available().filter(p=>search?(p.name+p.category+p.unit).includes(S.query):(!S.cat||p.cat===S.cat));
@@ -3818,14 +3989,17 @@ function pickSections(m){return Templates.customer(m)}
 function deals(){
  const m=layout().find(x=>x.id==='promo'),list=chosen(m);
  const cards=Templates.bound(Templates.config(m)),cc=cards.find(c=>c.id==='first')||cards[0];
- let pp=S.dealCat?available().filter(p=>p.cat===S.dealCat):list.slice();
+ const dept=filteredCats().filter(c=>list.some(p=>p.cat===c.id));
+ if(!dept.some(c=>c.id===S.dealCat))S.dealCat=0;
+ let pp=S.dealCat?list.filter(p=>p.cat===S.dealCat):list.slice();
  if(S.focus)pp.sort((a,b)=>(b.id===S.focus)-(a.id===S.focus));
  if(!list.length)return '<div class="blank">本店暂无此活动商品<br><button data-do="back">返回选购</button></div>';const min=Math.min(...list.map(p=>p.price));
  return `<div class="dealpage"><div class="dbanner"><button class="dback" data-do="back" aria-label="返回">${icon('chevron-left',24)}</button><button data-do="menu" class="capsule">${icon('ellipsis',22)}<i></i>${icon('circle-dot',18)}</button>
  ${photo('logo')}<h1>${h(titleFor(m))}<br><em>${money(min).slice(1)} 元起</em></h1><div class="dfruit">${photo('cat1')}</div></div>
- <button class="dinfo" data-do="rules">${icon('volume-2',16)} ${isNew()?'首单享新人价，特价商品不叠加商品券':'本店精选好物，查看活动规则'} ${icon('chevron-right',14)}</button>
+ <button class="dinfo" data-do="rules">${icon('volume-2',16)} ${MemberPricing.message()} ${icon('chevron-right',14)}</button>
+ ${MemberPricing.signStrip(Templates.config(m))}
  ${cc?`<button class="dcoupon" data-voucher="${cc.id}"><b>${cc.face}</b><span>${h(cc.title)}<small>${h(cc.condition)}</small></span><em>${cc.claimed?'去使用':'立即领取'}</em></button>`:''}
- <div class="dcats" data-scroll="dcats">${[{label:'精选特惠',id:0},...filteredCats()].map(c=>`<button data-dcat="${c.id}" class="${c.id===(S.dealCat||0)?'on':''}">${c.id?photo('cat'+c.id):icon('ticket',39)}<span>${c.label}</span></button>`).join('')}</div>
+ <div class="dcats" data-scroll="dcats">${[{label:'精选特惠',id:0},...dept].map(c=>`<button data-dcat="${c.id}" class="${c.id===(S.dealCat||0)?'on':''}">${c.id?photo('cat'+c.id):icon('ticket',39)}<span>${c.label}</span></button>`).join('')}</div>
  ${pp.map(p=>`<div class="drow">${goodsRow(p).replace('class="price"', 'class="price"').replace('</strong><small>',`</strong><small>${p.cat<=3?'生鲜精选':'便民好物'} · `).replace('</strong><s>',`</strong>${p.promotional?`<i>新人减${money(p.old-p.price)}</i>`:''}<s>`)}</div>`).join('')}
  </div>`
 }
@@ -3899,7 +4073,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   // 'all' 为跨店通用券，单店沿用旧 ID，区域与多店以发券时的门店名单为准。
   const storeIds=t=>t.store==='all'?app().stores.map(s=>s.id):Array.isArray(t.store)?t.store:[t.store??app().store().id];
   const storeMatches = (t, storeId) => t.store === 'all' || storeIds(t).some(id=>String(id)===String(storeId??app().store().id));
-  const isFirst = () => app().state.audience!=='return' && !app().state.orders.some(o => !/已退款|已取消/.test(o.status));
+  const isFirst = () => isNew();
   function memberStore(t){
     if(t.store==='all')return '全部门店';
     const rows=app().stores.filter(s=>storeMatches(t,s.id));
@@ -4180,7 +4354,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       if (universalOnly && c.store!=='all') continue;
       const discount = saving(c,lines,mode,fee,storeId);
       if (discount>0 && (!best || discount>best.discount))
-        best = {discount,label:c.title,id:c.id,store:c.store};
+        best = {type:c.type,discount,label:c.title,id:c.id,store:c.store};
     }
     return best;
   }
@@ -4687,7 +4861,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
 ;
 ;(() => {
   'use strict';
-  const events={first:'新人专享',wow:'哇！超值',fair:'月中鲜价日',live:'直播及回放',flash:'直播秒杀'};
+  const events={first:'新人专享',member:'会员精选',wow:'哇！超值',fair:'月中鲜价日',live:'直播及回放',flash:'直播秒杀'};
   const master=()=>M.master();
   const product=id=>master().find(p=>String(p.id)===String(id));
   const cats=()=>Object.fromEntries(master().map(p=>[String(p.cat),p.category]));
@@ -4733,6 +4907,8 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
     const acts=Array.isArray(line.activities)?line.activities:[];
     const conflict=acts.find(key=>t.excludeActivities?.includes(key));
     if(conflict)return (events[conflict]||conflict)+'不参与';
+    if(t.type!=='freight'&&acts.includes('member'))return '会员价不叠商品券';
+    if(t.type!=='freight'&&acts.includes('first'))return '新人价不叠商品券';
     if(special(t)&&line.promotional)return '特价商品';
     if(t.scope==='only'&&String(t.sku)!==id)return '仅限'+n(t.sku);
     return '';
@@ -6182,6 +6358,8 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       if(hq){l.activities=l.flash?['live','flash']:['live'];continue}
       const flags=[];
       if(p?.promotional)flags.push('first');
+      if(p?.memberDeal)flags.push('member');
+      l.priceLabel=p?.deal?.label||'';
       if(p?.special<p?.old && p.price===p.special)flags.push('wow');
       if((mode()!=='ship'&&window.Fair?.assigned(l.id,storeId)) || (l.fair && mode()!=='ship'))flags.push('fair');
       l.activities=flags;
@@ -6211,7 +6389,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
         : `<small>× ${line.qty}</small>`;
       return `<div class="f-line${ineligible ? ' is-muted' : ''}">
         <img src="${host().img(p.image)}" alt=""><div><strong>${h(p.name)}</strong>
-        <small>${h(p.unit)} ${ineligible ? ' · 暂不支持快递' : ''}</small>
+        <small>${h(p.unit)} ${line.priceLabel?' · '+h(line.priceLabel):''} ${ineligible ? ' · 暂不支持快递' : ''}</small>
         <footer><b>${money(line.price)}</b>${quantity}</footer></div></div>`;
     }).join('');
   }
@@ -6261,7 +6439,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       ${itemLink(p,thumb(p),'f-cphoto')}
       <div class="f-bag-desc">
         ${itemLink(p,'<b>'+h(p.name)+'</b> <span>'+h(p.unit)+'</span>','f-item-name')}
-        ${reason?'<small>'+reason+'</small>':p.promotional?'<em>新人专享</em>':p.price<p.old?'<em>哇！超值</em>':'<small>'+(p.ship?'全国可寄':'门店鲜选')+'</small>'}
+        ${reason?'<small>'+reason+'</small>':p.promotional?'<em>新人专享</em>':p.memberDeal?'<em>'+h(p.deal.label)+'</em>':p.price<p.old?'<em>哇！超值</em>':'<small>'+(p.ship?'全国可寄':'门店鲜选')+'</small>'}
         <div class="f-quantity">
           <span>${priceText(l.price)}${p.old>l.price?'<s>'+money(p.old)+'</s>':''}</span>
           ${issue || !p.stock ? btn('remove','移除 ×'+l.qty,'f-remove',l.id) : `<div class="f-stepper">${btn('dec','−','',l.id)}<b>${l.qty}</b>${btn('inc','+','',l.id,!!reason||l.qty>=p.stock)}</div>`}
@@ -6271,7 +6449,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   function cartGroup(key) {
     const lines=sectionLines(key);
     if (!lines.length) return '';
-    const promo=key==='promo', name=promo?'新人专享':'日常好物';
+    const promo=key==='promo', name=promo?(lines.every(l=>product(l.id).promotional)?'新人专享':'优惠商品'):'日常好物';
     return `<section class="f-bag-group">
       <header>${groupCheck(key,'全选'+name)}<b>${name}</b>
       ${promo?'<small>特价商品不可使用商品券</small>':btn('go','去领券 ›','f-link','coupons')}</header>
@@ -6470,7 +6648,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       lines:total.lines.map(line => {
         const { name,unit,image } = product(line.id);
         return {...line,snapshot:{name,unit,image}};
-      }), total:total.total, fee:total.fee, discount:total.discount, subtotal:total.subtotal,
+      }), total:total.total, fee:total.fee, discount:total.discount, voucherType:total.discount?total.coupon?.type:null, subtotal:total.subtotal,
       address:currentAddress(), time:now.toLocaleTimeString('zh-CN',{hour12:false}),
       slot:appointments[mode()][deliveryPrefs().appointment], appointment:deliveryPrefs().appointment, paidAt:now.getTime(), stage:0, printed:0, printFailed:false
     };
@@ -7680,7 +7858,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
         <button data-item="${p.id}" class="a-name"><strong>${h(p.name)} ${h(p.unit)}</strong><small>${h(message)}</small>
           <span class="a-tags"><i>${mode()==='ship'?'全国快递':mode()==='pickup'?'门店自提':'外卖到家'}</i>${p.stock>0&&p.stock<10?`<i>仅剩${p.stock}份</i>`:''}</span>
         </button>
-        <div class="a-cost"><div><b><small>¥</small>${money(p.price).slice(1)}</b>${p.promotional?`<em>新人减${money(p.old-p.price)}</em>`:''}</div>
+        <div class="a-cost"><div><b><small>¥</small>${money(p.price).slice(1)}</b>${p.promotional?`<em>新人减${money(p.old-p.price)}</em>`:p.memberDeal?`<em>${p.deal.label}</em>`:''}</div>
         ${p.promotional?`<span class="a-normal">${money(p.old)}</span>`:''}${qty(p)}</div>
       </div>
     </article>`;
@@ -7810,7 +7988,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       (p.price>=p.old||t.type==='freight') &&
       (t.scope==='all'||(String(t.sku)===String(p.id))===(t.scope==='only')));
     if (!best) return {
-      main:p.price<p.old?(p.promotional?'新人专享价':'活动价')+'不叠加商品券':'去领券中心看看门店优惠',
+      main:p.price<p.old?(p.promotional?'新人专享价':p.memberDeal?'会员价':'活动价')+'不叠加商品券':'去领券中心看看门店优惠',
       note:p.price<p.old?`本件立省 ${money(p.old-p.price)}`:'发现更多门店好券',
       action:'领券中心'
     };
@@ -7835,7 +8013,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
     return `<section class="pd-summary">
       <div class="pd-price">
         <strong><small>¥</small>${money(p.price).slice(1)}</strong>
-        ${p.promotional?`<b>新人减${money(p.old-p.price)}</b><del>${money(p.old)}</del>`:`<span>/ ${h(p.unit)}</span>`}
+        ${p.promotional||p.memberDeal?`<b>${p.memberDeal?p.deal.label:'新人减'+money(p.old-p.price)}</b><del>${money(p.old)}</del>`:`<span>/ ${h(p.unit)}</span>`}
       </div>
       <button class="pd-more" data-go="deals">${newcomer?'更多新人专享':'更多精选好物'}${icon('chevron-right',14)}</button>
       <button class="pd-voucher" data-go="coupons"><span>券</span><b>${h(coupon.main)}</b>${coupon.action}${icon('chevron-right',14)}</button>
@@ -8005,7 +8183,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       } else if(button.hasAttribute('data-pdp-share')){
         M.sheet(`<div class="pane"><div class="pophead"><b>好友卡片预览</b><button data-do="close" aria-label="关闭">${icon('x')}</button></div>
           <div class="pd-share"><strong>${h(p.name)} ${h(p.unit)}</strong><div>${photo(p.image)}</div>
-          <span>便民欢 · ${h(store().name)}　${money(p.price)}${page.classList.contains('pdw')?' 超值价':p.promotional?' 新人价':''}</span></div>
+          <span>便民欢 · ${h(store().name)}　${money(p.price)}${page.classList.contains('pdw')?' 超值价':p.promotional?' 新人价':p.memberDeal?' '+p.deal.label:''}</span></div>
           <button class="pd-receive" ${page.classList.contains('pdw')?'data-wow-id':'data-item'}="${h(p.id)}">模拟好友打开商品</button></div>`);
       } else if(button.hasAttribute('data-pdp-spec')){
         const full=Fulfill.countFor(p.id)>=p.stock;
@@ -9105,19 +9283,65 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
 
 ;(() => {
   'use strict';
-  function open({title='选择商品', ids=[], max=Infinity, min=1, accept, onDone}={}) {
+  function open({title='选择商品', ids=[], max=Infinity, min=1, accept, onDone, promoRules}={}) {
     const single=Number(max)===1;
+    const pricing=promoRules!=null;
     const sale=()=>available().filter(p=>p.stock>0 && (!accept||accept(p)));
     const pool=sale();
     const eligible=new Set(pool.map(p=>p.id));
     const choice=[...new Set(ids)];
+    // 每个商品独立保存原始输入，筛选、排序和临时移除均不会清空未提交的设置。
+    const inputs=new Map();
+    function draft(id){
+      if(!inputs.has(id)){
+        const r=promoRules?.[id],type=r?.type||(ids.includes(id)?'auto':'rate');
+        inputs.set(id,{type,rate:type==='rate'&&r?String(r.value/10):'9',minus:type==='minus'?String(r.value/100):''});
+      }
+      return inputs.get(id);
+    }
+    function rule(id){
+      const d=draft(id),type=d.type;
+      if(type==='auto')return {type,value:0};
+      const raw=d[type].trim(), ok=(type==='rate'?/^(?:\d+|\d*\.\d)$/:/^(?:\d+|\d*\.\d{1,2})$/).test(raw);
+      return {type,value:ok?Math.round(Number(raw)*(type==='rate'?10:100)):0};
+    }
+    function quote(p){
+      const r=rule(p.id),error=MemberPricing.ruleError(p,r);
+      if(error)return {error};
+      const price=MemberPricing.quoted(p,r),target=MemberPricing.proposed(p,r);
+      const special=price<target;
+      return {price,special,target};
+    }
+    function form(p){
+      const id=h(p.id),name=h(p.name),d=draft(p.id),isRate=d.type==='rate';
+      return `<div class="pt-pricing" data-pt-pricing="${id}">
+        <select data-pt-rule="${id}" aria-label="${name}新人优惠方式">${[['auto','原有规则'],['rate','打折'],['minus','每件直减']].map(([value,label])=>`<option value="${value}" ${value===d.type?'selected':''}>${label}</option>`).join('')}</select>
+        ${d.type==='auto'?'<span class="pt-daily">按本店设置</span>':`<label><input aria-label="${name}${isRate?'折扣':'每件优惠金额'}" inputmode="decimal" maxlength="9" data-pt-value="${id}" value="${h(d[d.type])}" placeholder="${isRate?'如 8.5':'如 2.00'}">${isRate?'折':'元'}</label>`}
+        <span class="pt-quote" aria-live="polite"></span>
+        <small class="pt-hint" hidden></small>
+      </div>`;
+    }
+    function catalogPrice(p,q){
+      return q.error?'待设置':(q.special?'活动 ':q.price===p.old?'':'新人 ')+(q.price===p.old?'':money(q.price));
+    }
+    function fillQuote(p,box){
+      const {price,special,target,error}=quote(p);
+      const hint=box.querySelector('.pt-hint'), output=box.querySelector('.pt-quote');
+      output.innerHTML=(special?'活动价':price===p.old?'日常价':'新人价')+' <strong>'+(error?'—':money(price))+'</strong>';
+      hint.textContent=error||(special?(target<p.old?'新人试算 '+money(target)+'，':'')+'按更低活动价结算':'');
+      hint.hidden=!hint.textContent;
+      hint.classList.toggle('pt-alert',!!error);
+      box.querySelector('input')?.setAttribute('aria-invalid',String(!!error));
+      const el=[...results.querySelectorAll('[data-pt-sku]')].find(b=>b.dataset.ptSku===p.id);
+      if(el)el.querySelector('em').textContent=catalogPrice(p,{price,special,error});
+    }
     const heading=()=>choice.length+(Number.isFinite(max)?' / '+max:'')+' 件';
     const shop=store().id, channel=mode();
     const label=(channel==='ship'?'全国快递 · ':'')+store().name;
-    sheet(`<section class="pt-root" data-pt-pane="catalog" aria-label="${h(title)}">
-      <header><div><h2>${h(title)}</h2><small>${h(label)}　·　${single?'点商品直接更换':'勾选商品后可调整展示顺序'}</small></div>
+    sheet(`<section class="pt-root${pricing?' pt-promo':''}" data-pt-pane="catalog" aria-label="${h(title)}">
+      <header><div><h2>${h(title)}</h2><small>${h(label)}　·　${pricing?'新增商品默认 9 折，可逐件修改':single?'点商品直接更换':'勾选商品后可调整展示顺序'}</small></div>
       <button class="pt-close" aria-label="关闭选品" data-pt-cancel>${icon('x',20)}</button></header>
-      <nav><button data-pt-tab="catalog">在售商品</button><button data-pt-tab="chosen">已选与排序 <b data-pt-count></b></button></nav>
+      <nav><button data-pt-tab="catalog">在售商品</button><button data-pt-tab="chosen">${pricing?'新人定价与排序':'已选与排序'} <b data-pt-count></b></button></nav>
       <div class="pt-columns">
         <section class="pt-catalog">
           <div class="pt-search">
@@ -9127,12 +9351,12 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
           <div class="pt-results"></div>
         </section>
         <section class="pt-order">
-          <div class="pt-title"><b>${single?'当前商品':'已选与排序'}</b><span data-pt-count></span></div>
+          <div class="pt-title"><b>${pricing?'新人定价与排序':single?'当前商品':'已选与排序'}</b><span data-pt-count></span></div>
           <div class="pt-picked"></div>
         </section>
       </div>
       <footer><small aria-live="polite" data-pt-tip></small>
-        <div><button data-pt-cancel>取消</button><button class="pt-save" data-pt-apply>确定选品</button></div>
+        <div><button data-pt-cancel>取消</button>${pricing?'<button class="pt-save" data-pt-next>去设新人价</button>':''}<button class="pt-save" data-pt-apply>${pricing?'确认选品与价格':'确定选品'}</button></div>
       </footer>
     </section>`);
     const root=modal.querySelector('.pt-root'), find=selector=>root.querySelector(selector);
@@ -9142,37 +9366,72 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       const matches=pool.filter(p=>(!category.value||category.value===p.category)&&[p.id,p.name,p.unit,p.category].join(' ').toLowerCase().includes(key));
       results.innerHTML=matches.map(p=>{
         const n=choice.indexOf(p.id);
-        const price=p.promo && p.promo<p.old ? money(p.promo) : '';
+        const price=pricing?'':p.promo && p.promo<p.old ? money(p.promo) : '';
         return `<button class="pt-item" data-pt-sku="${h(p.id)}" aria-pressed="${n!==-1}">
           ${photo(p.image)}
-          <span class="pt-description"><b>${h(p.name)}</b><small>${h(p.unit)}　库存 ${p.stock}</small><span>常规 ${money(p.old)}${price?`<em>新人 ${price}</em>`:''}</span></span>
+          <span class="pt-description"><b>${h(p.name)}</b><small>${h(p.unit)}　库存 ${p.stock}</small><span>常规 ${money(p.old)}${price?`<em>新人 ${price}</em>`:pricing&&n!==-1?'<em></em>':''}</span></span>
           <span class="pt-index">${n===-1?icon('plus',15):n+1}</span>
         </button>`;
       }).join('')||`<div class="pt-zero">${pool.length?'没有匹配的商品<br><button data-pt-clear>重置筛选</button>':'当前范围没有符合条件的在售商品'}</div>`;
+      if(pricing)for(const el of results.querySelectorAll('[aria-pressed=true]')){
+        const p=get(el.dataset.ptSku);
+        el.querySelector('em').textContent=catalogPrice(p,quote(p));
+      }
       if(reset)results.scrollTop=0;
     }
     function fillOrder(){
-      const invalid=choice.filter(id=>!eligible.has(id));
       picked.innerHTML=choice.map((id,i)=>{
         const p=get(id), name=h(p?.name||id);
         const reason=!p?'商品资料缺失':!listed(p)?'当前货架未上架':!p.stock?'暂时售罄':!eligible.has(id)?'不符合选品条件':'';
         const arrow=(key,txt,ico,disabled)=>`<button aria-label="${txt}${name}" data-pt-${key}="${i}" ${disabled?'disabled':''}>${icon(ico,16)}</button>`;
         return `<div class="pt-row"><span>${i+1}</span>${p?photo(p.image):'<i></i>'}
-          <div><b>${name}</b><small class="${reason?'pt-alert':''}">${h(reason||p.unit)}</small></div>
+          <div><b>${name}</b><small class="${reason?'pt-alert':''}">${h(reason||p.unit+(pricing?' · 常规 '+money(p.old):''))}</small></div>
           ${single?'':arrow('up','上移','arrow-up',i===0)+arrow('down','下移','arrow-down',i===choice.length-1)}
-          ${arrow('remove','移除','x',false)}</div>`;
+          ${arrow('remove','移除','x',false)}${pricing&&!reason?form(p):''}</div>`;
       }).join('')||'<div class="pt-zero">还未选择商品</div>';
+      if(pricing)for(const box of picked.querySelectorAll('[data-pt-pricing]'))fillQuote(get(box.dataset.ptPricing),box);
       root.querySelectorAll('[data-pt-count]').forEach(n=>n.textContent=heading());
-      const reason=invalid.length?'请移除或替换 '+invalid.length+' 件不可选商品':choice.length<min?'请至少选择 '+min+' 件':choice.length>max?'最多选择 '+max+' 件':'';
+      check();
+    }
+    function check(){
+      const invalid=choice.filter(id=>!eligible.has(id));
+      const errors=pricing?choice.filter(id=>eligible.has(id)&&MemberPricing.ruleError(get(id),rule(id))).length:0;
+      const reason=invalid.length?'请移除或替换 '+invalid.length+' 件不可选商品':choice.length<min?'请至少选择 '+min+' 件':choice.length>max?'最多选择 '+max+' 件':errors?errors+' 件商品价格有误':'';
       find('[data-pt-apply]').disabled=!!reason;
       find('[data-pt-tip]').textContent=reason||'已选 '+heading();
       find('[data-pt-tip]').classList.toggle('pt-alert',!!reason);
+      return !reason;
     }
     function apply(value) {
       if(value.length<min||value.length>max)return;
       const now=new Set(sale().map(p=>p.id));
       if(shop!==store().id||channel!==mode()||value.some(id=>!now.has(id)))return toast('货架已变更，请重新打开选品');
-      close();onDone?.([...value]);
+      if(pricing){
+        if(!check())return;
+        const saved=Object.fromEntries(value.map(id=>[id,rule(id)]));
+        close();onDone?.([...value],saved);
+      }else{close();onDone?.([...value])}
+    }
+    if(pricing){
+      picked.onchange=e=>{
+        const id=e.target.dataset.ptRule;
+        if(!id)return;
+        draft(id).type=e.target.value;
+        const box=e.target.closest('[data-pt-pricing]'),row=box.parentElement;
+        box.outerHTML=form(get(id));
+        const updated=row.querySelector('[data-pt-pricing]');
+        fillQuote(get(id),updated);check();
+        const input=updated.querySelector('input');
+        if(input){input.focus();input.select()}
+        else updated.querySelector('select').focus();
+      };
+      picked.oninput=e=>{
+        const id=e.target.dataset.ptValue;
+        if(!id)return;
+        const data=draft(id);
+        data[data.type]=e.target.value;
+        fillQuote(get(id),e.target.closest('[data-pt-pricing]'));check();
+      };
     }
     search.oninput=category.onchange=()=>fillCatalog(true);
     root.onclick=e=>{
@@ -9183,19 +9442,28 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       if('ptCancel' in d)return close();
       if('ptClear' in d){search.value=category.value='';return fillCatalog(true)}
       if('ptTab' in d){root.dataset.ptPane=d.ptTab;return}
+      if('ptNext' in d){
+        if(!choice.length)return toast('请先添加商品');
+        root.dataset.ptPane='chosen';
+        const firstError=picked.querySelector('[aria-invalid=true]');
+        (firstError||picked.children[choice.indexOf(lastAdded)])?.scrollIntoView({block:'nearest'});
+        return;
+      }
       if('ptApply' in d)return apply(choice);
       let focus=-1;
       if('ptSku' in d){
         const id=d.ptSku;
         if(!eligible.has(id))return;
-        if(single)return apply([id]);
+        if(single&&!pricing)return apply([id]);
         const ix=choice.indexOf(id);
         if(ix>=0)choice.splice(ix,1);
+        else if(single){choice.splice(0,choice.length,id);focus=0}
         else if(choice.length>=max){
           const bad=choice.findIndex(k=>!eligible.has(k));
           if(bad===-1)return toast('最多可选 '+max+' 件，请先移除一件');
           choice[bad]=id;focus=bad;
         }else{choice.push(id);focus=choice.length-1}
+        if(focus>=0)lastAdded=id;
       }else if('ptRemove' in d)choice.splice(Number(d.ptRemove),1);
       else if('ptUp' in d||'ptDown' in d){
         const from=Number(d.ptUp??d.ptDown);
@@ -9206,6 +9474,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       fillCatalog();fillOrder();
       if(focus>=0)picked.children[focus]?.scrollIntoView({block:'nearest'});
     };
+    let lastAdded;
     fillCatalog();fillOrder();
   }
   window.PickTpl={open};
@@ -9213,18 +9482,21 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
 
 
 ;
-// 便民欢 · 首页模块。SKU 只存标识，价格、可售状态、库存与领券资格按访问现场计算。
+// 便民欢 · 首页模块。选品存规格编号及优惠规则，价格、可售状态、库存与领券资格按访问现场计算。
 ;(()=>{
  const copy=x=>structuredClone(x), names={picks:'今日精选',promo:'新人商品与领券',regional:'区域图文'};
  const tones={red:['欢享红','#e7191d','#ff6128','#fff0e6'],orange:['鲜橙黄','#e84707','#ff8a14','#fff4d9'],wine:['节庆红','#ae101d','#e72520','#ffe8dd']};
  const key=()=>scope()+'-'+ui.kind, shadow={},memory={};
- const ui={kind:'picks',tab:'items',aud:'new',range:'store'};
+ const ui={kind:'picks',tab:'items',aud:'new',range:'store',tier:'邻里会员',signed:false};
+ function start(tab){
+   ui.kind='promo';ui.aud=tab==='member'?'return':'new';ui.tab=tab==='member'?'member':'items';ui.range='store';
+ }
  function theme(cfg){const [,a,b,c]=tones[cfg.tone]||tones.red;return `--tm-a:${a};--tm-b:${b};--tm-c:${c}`}
  function config(m){
    const shared={tone:'red',from:'',to:'',enabled:true};
    if(m.type==='regional')return {...shared,title:m.title,cta:m.cta||'全部分类',more:m.more||'category',ids:m.ids||[],focus:m.focus||'',cover:m.cover||'cover',custom:m.custom||'',...m.tpl};
    if(m.type==='picks')return {...shared,...GridTpl.defaults(),title:m.title||'今日精选',...m.tpl};
-   return {...shared,title:m.title||'新人限时专享',ids:m.ids||[],tag:'新人专享',minPrice:true,compare:true,more:'deals',returnMode:'regular',normalTitle:'今日会员精选',couponTitle:'新人专享券',couponIds:['delivery','first','week'],coupons:true,float:true,...m.tpl};
+   return {...shared,...MemberPricing.defaults,title:m.title||'新人限时专享',ids:m.ids||[],tag:'新人专享',minPrice:true,compare:true,more:'deals',returnMode:'regular',normalTitle:'今日会员精选',couponTitle:'新人专享券',couponIds:['delivery','first','week'],coupons:true,float:true,...m.tpl};
  }
  const stateNow=cfg=>!cfg.enabled?'已暂停':cfg.from&&Date.now()<Date.parse(cfg.from+':00+08:00')?'未开始':cfg.to&&Date.now()>=Date.parse(cfg.to+':00+08:00')?'已结束':'生效中';
  const displayable=cfg=>stateNow(cfg)==='生效中';
@@ -9247,20 +9519,20 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
    const list=promoProducts(cfg);if(!list.length)return '';
    const low=Math.min(...list.map(p=>p.price)),cards=bound(cfg,preview),first=isNew();
    return `<section class="promo tm-promo ${cfg.compare?'':'tm-single'}" style="${theme(cfg)}"><div class="p-head"><strong>${h(first?cfg.title:cfg.normalTitle)}</strong>${cfg.minPrice?`<b>${money(low).slice(1)}元起</b>`:''}${cfg.more!=='none'?more(cfg.more):''}</div>
-   <div class="swipe" data-scroll="promo">${list.map((p,i)=>tile(p,true,i,'promo',cfg)).join('')}</div>
+   ${MemberPricing.signStrip(cfg,preview)}<div class="swipe" data-scroll="promo">${list.map((p,i)=>tile(p,true,i,'promo',cfg)).join('')}</div>
    ${cards.length?`<div class="p-head second"><strong>${h(first?cfg.couponTitle:'今日好券')}</strong><b>${cards.some(c=>c.type==='freight')?'外卖免运券':'限量领取'}</b>${cfg.float?`<button class="tm-pocket" data-go="coupons">${icon('ticket',15)}领券${icon('chevron-right',12)}</button>`:''}</div>
    <div class="tickets" data-scroll="tickets">${cards.map(couponCard).join('')}</div>`:''}</section>`;
  }
  function customer(m){return paint(config(m),m.type)}
  function inPreview(fn,idx=S.store){
-   const original=[S.store,S.audience];S.store=idx;S.audience=ui.aud;
-   try{return fn()}finally{[S.store,S.audience]=original}
+   const viewConfig=ui.kind==='promo'?current():null;const original=[S.store,S.audience];S.store=idx;S.audience=ui.aud;
+   try{return ui.kind==='promo'?MemberPricing.simulate(viewConfig,ui.tier,ui.signed,fn):fn()}finally{[S.store,S.audience]=original}
  }
  const read=k=>{try{return JSON.parse(localStorage.getItem(memoryKey+'tm-'+k))??memory[k]}catch{return memory[k]}};
  const persist=(k,v)=>{memory[k]=copy(v);try{localStorage.setItem(memoryKey+'tm-'+k,JSON.stringify(v));return true}catch{return false}};
  const moduleAt=()=>layout().find(m=>m.id===ui.kind);
  function current(){
-   const k=key();if(!shadow[k])shadow[k]=copy(read(k)?.draft||config(moduleAt()));
+   const k=key();if(!shadow[k]){const c=read(k)?.draft||config(moduleAt());shadow[k]=copy(ui.kind==='promo'?{...MemberPricing.defaults,...c}:c)}
    return shadow[k]
  }
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -9281,20 +9553,71 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   if(!moduleAt().visible)notes.push('首页装修已隐藏该模块，应用后需在首页装修中显示。');
   return notes
  }
- const err=c=>!c.title.trim()?'请填写模块标题':ui.kind==='regional'&&(!c.ids.length||c.more!=='none'&&!c.cta.trim())?'请检查右侧入口和选品':c.from&&c.to&&c.to<=c.from?'结束时间须晚于开始时间':ui.kind==='picks'&&c.enabled&&!c.groups.some(g=>g.enabled)?'请保留至少一个分区或暂停模块':ui.kind==='promo'&&(!c.ids.length||(c.coupons&&(!c.couponTitle.trim()||!c.couponIds.length))||(c.returnMode==='regular'&&!c.normalTitle.trim()))?'请核对选品、优惠券及标题':'';
+ const err=c=>ui.kind==='promo'&&promoError(c)?promoError(c):!c.title.trim()?'请填写模块标题':ui.kind==='regional'&&(!c.ids.length||c.more!=='none'&&!c.cta.trim())?'请检查右侧入口和选品':c.from&&c.to&&c.to<=c.from?'结束时间须晚于开始时间':ui.kind==='picks'&&c.enabled&&!c.groups.some(g=>g.enabled)?'请保留至少一个分区或暂停模块':ui.kind==='promo'&&(!c.ids.length||(c.coupons&&(!c.couponTitle.trim()||!c.couponIds.length))||(c.returnMode==='regular'&&!c.normalTitle.trim()))?'请核对选品、优惠券及标题':'';
  function opts(list,v){return list.map(([k,t])=>`<option value="${h(k)}" ${v===k?'selected':''}>${h(t)}</option>`).join('')}
  const field=(c,k,l,n=6,type='text')=>`<label class="tpl-field"><span>${l}</span><input type="${type}" data-tm-field="${k}" maxlength="${n}" value="${h(c[k])}"></label>`;
  const select=(c,k,l,choices)=>`<label class="tpl-field"><span>${l}</span><select data-tm-field="${k}">${opts(choices,c[k])}</select></label>`;
  const tick=(c,k,l)=>`<label class="tm-tick"><input type="checkbox" data-tm-field="${k}" ${c[k]?'checked':''}>${l}</label>`;
+
+ function pickedRow(p,c,index){
+   const r=c.promoRules?.[p.id]||{type:'auto'},num=r.type==='minus'?100:10;
+   return `<div class="mp-entry" data-mp-sku="${p.id}">
+    <select data-mp-rule="${p.id}" aria-label="${h(p.name)} 新人优惠">${opts([['auto','沿用原规则'],['rate','打折'],['minus','每件直减']],r.type)}</select>
+    ${r.type!=='auto'?`<label><input aria-label="${h(p.name)} ${num===100?'直减金额':'折数'}" type="number" step="${1/num}" min="${1/num}" max="${num===100?(p.old-1)/100:9.9}" inputmode="decimal" data-mp-value="${p.id}" value="${r.value==null?'':r.value/num}"><span>${num===100?'元':'折'}</span></label>`:''}
+    <output>${quoteText(p,r)}</output>
+   </div>`
+ }
+ function quoteText(p,r){
+  const error=MemberPricing.ruleError(p,r);if(error)return `<em>${h(error)}</em>`;
+  const price=MemberPricing.quoted(p,r),base=MemberPricing.proposed(p,r),better=base>price;
+  return `${better?'超值价更低':price<p.old?'新人到手':'日常价'} <b>${money(price)}</b>${better?`<small>新人试算 ${money(base)}</small>`:''}`
+ }
+ function promoError(c){
+  if(!c.enabled)return '';
+  for(const id of c.ids){
+    const p=get(id);if(!p||!listed(p)||!p.stock)continue;
+    const error=MemberPricing.ruleError(p,c.promoRules?.[id]);
+    if(error)return p.name+' · '+error;
+  }
+  if(c.returnMode!=='hide'&&c.memberMode==='event'&&Object.keys(MemberPricing.tiers).some(t=>!Number.isInteger(c.memberRates?.[t])||c.memberRates[t]<1||c.memberRates[t]>99))return '各等级请输入 0.1 至 9.9 折，最多一位小数';
+  return '';
+ }
+ function demoFields(c){
+  if(ui.kind!=='promo'||ui.aud!=='return'||c.returnMode==='hide')return '';
+  return `<div class="mp-demo"><select data-mp-tier aria-label="预览会员等级">${opts(Object.keys(MemberPricing.tiers).map(t=>[t,t]),ui.tier)}</select><div class="tm-switch">${tabs('signed',[['no','未签到'],['yes','已签到']],ui.signed?'yes':'no')}</div></div>`;
+ }
+ function memberPanel(c){
+   const custom=c.memberMode==='event',regular=c.memberMode==='regular';
+   return `<div class="tm-line mp-heading"><h3>老客会员权益</h3><small>与新人共用选品，优惠分开算</small></div>
+   <div class="tpl-line">${select(c,'returnMode','完成商城首单后',[['regular','展示会员精选'],['hide','隐藏整个模块']])}${c.returnMode==='regular'?field(c,'normalTitle','老客标题'):''}</div>
+   ${c.returnMode==='hide'?'<p class="tpl-slim">老客不展示此模块，也不使用本模块会员折扣。</p>':`
+   ${select(c,'memberMode','折扣来源',[['sync','跟随门店会员等级'],['event','为本次活动设置各等级折扣'],['regular','仅展示日常价及已有活动价']])}
+   ${regular?'':`<div class="mp-rates">${Object.entries(MemberPricing.tiers).map(([t,r])=>`<label>${t}<span>${custom?`<input type="number" min="0.1" step="0.1" max="9.9" aria-label="${t}折扣" data-mp-rate="${t}" value="${c.memberRates?.[t]==null?'':c.memberRates[t]/10}">`:`<strong>${r/10}</strong>`} 折</span></label>`).join('')}</div>
+   <p class="tpl-slim mp-caption">${custom?'仅覆盖已选门店的本期精选商品，原会员等级设置保持不变。':'演示折扣。正式上线由会员系统按门店、渠道和会员等级返回，缺少权益时按现有售价。'}</p>
+   <div class="tpl-field"><span>享受折扣的条件</span><div class="mp-options">${[['direct','会员直接享'],['sign','当天签到后享']].map(([v,n])=>`<button data-mp-gate="${v}" aria-pressed="${!!c.needSign===(v==='sign')}">${n}${!!c.needSign===(v==='sign')?icon('check',15):''}</button>`).join('')}</div></div>`}
+   ${c.needSign&&!regular?'<p class="tpl-slim mp-caption">未签到时显示当前售价。首页与「我的」共用签到记录，当天换店无需再签。</p>':tick(c,'showSign','在会员精选展示每日签到入口')}
+   <div class="tm-inline"><h3>老客到手价 <small>${ui.tier} · ${ui.signed?'已签到':'未签到'}</small></h3><button class="tm-text" data-tm-tab="items">调整选品 ${icon('chevron-right',14)}</button></div>
+   <div class="mp-table" data-scroll="pricelist">${priceList(c)}</div>
+   <p class="tpl-slim">各店使用本店日常价试算。已有活动价更低时取低价，会员折扣不再叠加商品券。</p>`}`
+ }
+ function priceList(c){
+   return promoProducts(c).map(p=>`<div>${photo(p.image)}<span>${h(p.name)}<small>${h(p.unit)} · 日常 ${money(p.old)}</small></span><i>${p.deal.label||'日常价'}</i><b>${money(p.price)}</b></div>`).join('')||'<p class="tpl-slim">暂无可售商品</p>';
+ }
+ function decimal(v,unit){
+   const n=Number(v)*unit;
+   return v!==''&&Number.isSafeInteger(Math.round(n))&&Math.abs(n-Math.round(n))<1e-7?Math.round(n):null;
+ }
+
+
  function ordered(c,k){
-   const goods=k==='ids',pool=goods?[]:Vouchers.catalog();
-   return `<div class="tm-order">${c[k].map((id,i)=>{
+   const goods=k==='ids',pool=goods?[]:Vouchers.catalog(),pricing=goods&&ui.kind==='promo';
+   return `<div class="tm-order" data-scroll="tm-order-${ui.kind}-${k}">${c[k].map((id,i)=>{
     const p=goods?get(id):pool.find(t=>id===t.id);
     const unavailable=goods?!p||!listed(id)||!p.stock:!p||!p.selectable;
-    return `<div class="tm-row ${unavailable?'tm-off':''}"><span class="tm-ix">${String(i+1).padStart(2,'0')}</span>${goods?photo(p?.image):`<strong class="tm-value">${h(p?.face||'—')}</strong>`}
+    return `${pricing?'<div class="mp-wrap">':''}<div class="tm-row ${unavailable?'tm-off':''}"><span class="tm-ix">${String(i+1).padStart(2,'0')}</span>${goods?photo(p?.image):`<strong class="tm-value">${h(p?.face||'—')}</strong>`}
      <div class="tm-desc"><b>${h(goods?p?.name:p?.title)||'已失效'}</b><small>${h(goods?p?.unit+(unavailable?' · 本店不可售':' · 库存 '+p.stock):p?.condition+' · '+(unavailable?p?.status:p?.storeName))}</small></div>
-     ${goods&&p?`<div class="tm-cost">${money(p.price)}${p.promotional?`<small>${money(p.old)}</small>`:''}</div>`:''}
-     <div class="tm-controls">${[['up','上移','arrow-up',!i],['down','下移','arrow-down',i===c[k].length-1],['remove','移除','x',false]].map(([a,t,n,d])=>`<button data-tm-idx="${i}" data-tm-order="${a}" title="${t}" ${d?'disabled':''}>${icon(n,14)}</button>`).join('')}</div></div>`
+     ${pricing&&p?`<div class="mp-base">日常 ${money(p.old)}</div>`:goods&&p?`<div class="tm-cost">${money(p.price)}${p.promotional?`<small>${money(p.old)}</small>`:''}</div>`:''}
+     <div class="tm-controls">${[['up','上移','arrow-up',!i],['down','下移','arrow-down',i===c[k].length-1],['remove','移除','x',false]].map(([a,t,n,d])=>`<button data-tm-idx="${i}" data-tm-order="${a}" title="${t}" ${d?'disabled':''}>${icon(n,14)}</button>`).join('')}</div></div>${pricing?(p?pickedRow(p,c,i):'')+'</div>':''}`
    }).join('')||'<p class="tpl-slim">尚未选择，请点击上方按钮添加。</p>'}</div>`
  }
  function focusTarget(c,editor=false){
@@ -9320,6 +9643,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
     <button class="tm-text" data-tm="branches">修改门店名称与所属区域 ${icon('chevron-right',14)}</button>`
  }
  function promoPanel(c){
+   if(ui.tab==='member')return memberPanel(c);
    if(ui.tab==='coupons')return `<div class="tm-inline"><h3>券区设置</h3>${tick(c,'coupons','显示券区')}</div>
     ${c.coupons?`<div class="tpl-line">${field(c,'couponTitle','新人券区标题')}<div class="tpl-field"><span>领券入口</span>${tick(c,'float','显示领券中心')}</div></div>
     <div class="tm-inline"><h3>关联优惠券 <small>${c.couponIds.length} 张</small></h3><button class="tpl-btn" data-tm="coupons">${icon('ticket',15)} 选择优惠券</button></div>
@@ -9327,15 +9651,16 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
     <button class="tm-text" data-tm="admin">去优惠券设置修改门槛和有效期 ${icon('chevron-right',15)}</button>`;
    return `<div class="tpl-line">${field(c,'title','活动标题')}${field(c,'tag','商品角标',5)}</div>
     <div class="tpl-line">${select(c,'more','查看更多跳转',[['deals','新人商品会场'],['fair','月中鲜价日'],['category','全部分类'],['live','便民欢直播间'],['wow','哇！超值'],['none','隐藏入口']])}<div class="tpl-field"><span>价格展示</span><div class="tm-checks">${tick(c,'minPrice','最低价起')}${tick(c,'compare','原价')}</div></div></div>
-    <div class="tm-inline"><h3>横滑商品 <small>${c.ids.length} 件</small></h3><button class="tpl-btn" data-tm="products">${icon('plus',15)} 选择商品</button></div>
-    ${ordered(c,'ids')}<p class="tpl-slim">仅关联商品编号。图、规格、原价、活动价及库存按顾客所在门店读取。首单价只对符合资格的商品生效。</p>
+    <div class="tm-inline"><h3>横滑商品 <small>${c.ids.length} 件</small></h3><button class="tpl-btn" data-tm="products">${icon('plus',15)} 添加商品并设价</button></div>
+    <p class="tpl-slim mp-caption">按本店日常价逐件试算。8 折填 8，每件减 2 元填 2。已有更低活动价时自动取低。</p>
+    ${ordered(c,'ids')}<p class="tpl-slim">「沿用原规则」使用商品原有新人价。没有新人价时使用当前售价。</p>
     <button class="tm-text" data-tm="listing">管理商品上架与门店价格 ${icon('chevron-right',15)}</button>`
  }
  function rules(c){
    return `<div class="tm-inline"><h3>展示时段</h3>${tick(c,'enabled','启用模块')}</div>
     <div class="tpl-line">${field(c,'from','开始时间',16,'datetime-local')}${field(c,'to','结束时间',16,'datetime-local')}</div>
-    <p class="tpl-slim">按北京时间判断，留空表示不限。到期后首页自动隐藏模块，已领取的券仍按原有效期使用。</p>
-    ${ui.kind==='promo'?`<div class="tpl-line">${select(c,'returnMode','首单完成后',[['regular','改为常规价与通用券'],['hide','隐藏整个模块']])}${c.returnMode==='regular'?field(c,'normalTitle','老客标题'):''}</div>`:'<p class="tpl-slim">新人和老客共用分区，价格按顾客资格自动切换。</p>'}
+    <p class="tpl-slim">按北京时间判断，留空表示不限。到期后模块隐藏，专属折扣停止，已领取的券仍按原有效期使用。</p>
+    ${ui.kind==='promo'?'<button class="tm-text" data-tm-tab="member">设置老客会员折扣与签到 ›</button>':'<p class="tpl-slim">新人和老客共用分区，价格按顾客资格自动切换。</p>'}
     ${ui.kind==='regional'?'':`<h3>便民欢配色</h3><div class="tm-colors-list">${Object.entries(tones).map(([k,[n,a,b]])=>`<button data-tm-tone="${k}" aria-pressed="${k===c.tone}"><i style="background:linear-gradient(115deg,${a},${b})"></i>${n}${k===c.tone?icon('check',14):''}</button>`).join('')}</div>
     <p class="tpl-slim">${ui.kind==='picks'?'用于标题标识和价格底色，各分区的文字标签可独立配色。':'用于商品与领券区的背景。'} 品牌红 #E7191D，暖橙 #F59A00，奶油白 #FFF9EE。</p>`}
     <div class="tm-inline"><h3>版本记录</h3><button class="tm-text" data-tm="history">查看和还原 ${icon('chevron-right',14)}</button></div>`
@@ -9352,22 +9677,22 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   const c=current(),g=ui.kind==='picks',r=ui.kind==='regional',kind=ui.kind,ship=mode()==='ship';
   return inPreview(()=>`<section class="tm-page">
    <header class="tm-head"><div><h2>首页模板</h2><span data-tm-status>${state()}</span></div>
-    <div class="tm-actions"><button class="tpl-btn" type="button" data-liveicon-edit>${icon('image',15)}直播图标</button>${action('history','版本记录','','refresh-cw')}${action('save','保存草稿')}${action('apply','应用到首页','tm-primary','check')}</div></header>
+    <div class="tm-actions"><button class="tpl-btn" type="button" data-liveicon-edit>${icon('image',15)}直播图标</button>${ui.kind==='promo'?'<button class="tpl-btn" data-book="33">折扣说明</button>':''}${action('history','版本记录','','refresh-cw')}${action('save','保存草稿')}${action('apply','应用到首页','tm-primary','check')}</div></header>
    <div class="tm-strip"><div class="tm-kinds">${tabs('kind',Object.entries(names),kind)}<button data-go="hotspot">海报热区 ${icon('arrow-right',13)}</button></div>
      <div class="tm-places">${icon('map-pin',16)}<select aria-label="预览门店" data-tm-shop>${opts(stores.map((s,i)=>[String(i),s.city+' · '+s.name+(s.open?'':'（筹备）')]),String(S.store))}</select>
       <select aria-label="预览渠道" data-tm-mode>${opts(Object.entries(modes),mode())}</select></div></div>
    <div class="tm-columns">
     <div class="tm-preview"><div class="tm-previewbox">
       <div class="tm-inline"><h3>顾客端预览</h3><div class="tm-switch">${tabs('aud',[['new','新人'],['return','老客']],ui.aud)}</div></div>
-      <div class="device tpl-phone"><div class="tm-mount">${preview(c)}</div></div>
-      <div class="tm-hint">${icon('eye',15)}${r?'横幅与货架按本店商品预览，支持左右滑动。':g?'点击任一分区，定位到对应的编辑项。':'点商品区或券区编辑，可左右滑动预览。'}</div>
+      ${demoFields(c)}<div class="device tpl-phone"><div class="tm-mount">${preview(c)}</div></div>
+      <div class="tm-hint">${icon('eye',15)}${r?'横幅与货架按本店商品预览，支持左右滑动。':g?'点击任一分区，定位到对应的编辑项。':'点商品区或券区编辑。老客预览可模拟签到。'}</div>
       <div class="tm-notes">${warnings(c)}</div></div>
       <div class="tm-helper"><h4>${ship?'全国快递专区':h(store().name)+' · 到家与自提共用排版'}</h4>
-       <p>${r?'标题和入口文字均可修改。可按区域批量应用，各家门店只展示自己有货且在售的商品。':g?'每格最多 2 件主商品。缺货时优先用本格备选商品，整格无货自动隐藏。':'商品取门店在售价，优惠券取已启用的券模板。展示顺序可独立调整。'}</p>
-       <div><button data-tm="listing">商品上架 ${icon('chevron-right',14)}</button><button data-tm="admin">优惠券设置 ${icon('chevron-right',14)}</button><button data-tm="see">查看当前首页 ${icon('chevron-right',14)}</button></div>
+       <p>${r?'标题和入口文字均可修改。可按区域批量应用，各家门店只展示自己有货且在售的商品。':g?'每格最多 2 件主商品。缺货时优先用本格备选商品，整格无货自动隐藏。':'老客预览可切换等级和签到状态。试逛使用已应用的设置及当前演示会员，预览不会改变会员资料。'}</p>
+       <div><button data-tm="listing">商品上架 ${icon('chevron-right',14)}</button><button data-tm="admin">优惠券设置 ${icon('chevron-right',14)}</button>${!g&&!r?'<button data-tm="try-member">老客试逛 ↗</button>':''}<button data-tm="see">查看当前首页 ${icon('chevron-right',14)}</button></div>
       </div>
     </div>
-    <section class="tm-settings"><nav class="tm-custom">${tabs('tab',r?[['items','横幅与选品'],['rules','展示时间']]:g?[['items','分区与商品'],['rules','展示与配色']]:[['items','商品区'],['coupons','领券区'],['rules','展示与配色']],ui.tab)}</nav>
+    <section class="tm-settings"><nav class="tm-custom">${tabs('tab',r?[['items','横幅与选品'],['rules','展示时间']]:g?[['items','分区与商品'],['rules','展示与配色']]:[['items','新人商品'],['member','会员与签到'],['coupons','领券区'],['rules','展示设置']],ui.tab)}</nav>
     <div class="tm-panel">${ui.tab==='rules'?rules(c):g?GridTpl.panel(c):r?regionPanel(c):promoPanel(c)}</div></section>
    </div>
    <div class="tm-footer">${icon('code-xml',16)}本机演示 · 应用后可在首页装修导出。查看字段与验收要求，请点右上角「开发标注」。</div>
@@ -9379,6 +9704,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
    inPreview(()=>{
      const positions=all('[data-scroll]',mount).map(el=>[el.dataset.scroll,el.scrollLeft]);
      mount.innerHTML=preview(c);
+     const pl=$('.mp-table');if(pl){const t=pl.scrollTop;pl.innerHTML=priceList(c);pl.scrollTop=t}
      for(let [k,x] of positions){const el=$('[data-scroll="'+k+'"]',mount);if(el)el.scrollLeft=x}
      if(selected!==undefined)$('[data-gt-group="'+selected+'"]',mount)?.classList.add('gt-focus');
      $('.tm-notes').innerHTML=warnings(c);$('[data-tm-status]').textContent=state()
@@ -9412,6 +9738,8 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
    if(!stores[i]||(!stores[i].open&&mode()!=='ship'))return {ok:false,desc:'门店未营业'};
    return inPreview(()=>{
      const grid=ui.kind==='picks';
+     const invalid=ui.kind==='promo'&&promoError(c);
+     if(invalid)return {name:store().name,qty:'请改价',msg:invalid,ok:false,desc:invalid};
      const n=grid?(GridTpl.render(c).match(/data-gt-group=/g)||[]).length:promoProducts(c).length;
      const qty=grid?n+' 个分区':n+' 件商品'+(ui.kind==='promo'&&c.coupons?' · '+bound(c,true).length+' 张券':'');
      const missing=ui.kind==='regional'&&c.focus&&(!listed(c.focus)||!get(c.focus)?.stock);
@@ -9441,7 +9769,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
    pop('应用首页模板',`<div class="tm-dialog"><p>仅替换「${names[ui.kind]}」模块。保留其他模块的顺序、门店售价、库存和总部直播货架。</p>
      ${ship?'':`<div class="tm-ranges">${tabs('range',[['store','仅当前门店'],['city',h(store().region)+'区域'],['all','所有营业门店'],['multi','指定多店']],ui.range)}</div>`}
      <div class="tm-checklist">${checks.map(r=>`<div><b>${h(r.name)}</b><span>${!c.enabled?'暂停展示':r.qty}</span><em>${h(r.msg)}</em></div>`).join('')}</div>
-     <p>${blocked?'部分门店无可售商品或横幅目标不可售，请更换选品或指定多店。':(ui.aud==='new'?'新人':'老客')+'视角 · '+modes[mode()]+'。'+(ship?'快递专区独立应用。':'到家和自提共用，按门店重新匹配商品与可领券。')}${ui.range!=='store'&&!ship?'本次将覆盖所列门店的同名模块。':''}</p>
+     <p>${blocked?'部分门店未通过检查，请核对商品、目标及优惠金额，或改为指定多店。':(ui.aud==='new'?'新人':'老客')+'视角 · '+modes[mode()]+'。'+(ship?'快递专区独立应用。':'到家和自提共用，按门店重新匹配商品与可领券。')}${ui.range!=='store'&&!ship?'本次将覆盖所列门店的同名模块。':''}</p>
      <div class="tm-actions"><button data-do="close" class="tpl-btn">取消</button><button class="tpl-btn tm-primary" data-confirm-tm ${blocked?'disabled':''}>${ship?'确认应用到快递专区':'确认应用到 '+idx.length+' 家店'}</button></div></div>`,'tm');
    $('.tm-dialog').onclick=e=>{
     const btn=e.target.closest('button');if(!btn)return;
@@ -9482,15 +9810,23 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  }
  function activate(){
    const page=$('.tm-page'),root=$('.tm-panel'),c=current();
-   const pick=options=>PickTpl.open({...options,onDone:ids=>{options.onDone(ids);draw()}});
+   const pick=options=>PickTpl.open({...options,onDone:(ids,rules)=>{options.onDone(ids,rules);draw()}});
    if(ui.kind==='picks'&&ui.tab==='items')GridTpl.activate(c,{root,pick,draw,update});
    const refreshTab=t=>{ui.tab=t;draw();if(matchMedia('(max-width: 760px)').matches)$('.tm-settings').scrollIntoView({block:'start',behavior:'smooth'})};
    $('.tpl-phone').addEventListener('click',e=>{
     e.stopPropagation();e.preventDefault();
-    if(ui.kind==='promo')return refreshTab(e.target.closest('.tickets,.second')?'coupons':'items');
+    if(e.target.closest('[data-mp-toggle]')){ui.signed=!ui.signed;return draw()}
+    if(ui.kind==='promo')return refreshTab(e.target.closest('.tickets,.second')?'coupons':ui.aud==='return'?'member':'items');
     if(ui.tab!=='items')refreshTab('items')
    });
    page.oninput=e=>{
+    const {mpValue,mpRate}=e.target.dataset;
+    if(mpValue){
+     const r=c.promoRules[mpValue];r.value=decimal(e.target.value,r.type==='minus'?100:10);
+     e.target.closest('.mp-entry').querySelector('output').innerHTML=quoteText(get(mpValue),r);
+     return update()
+    }
+    if(mpRate){c.memberRates[mpRate]=decimal(e.target.value,10);return update()}
     let k=e.target.dataset.tmField;if(!k||e.target.tagName!=='INPUT')return;
     c[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
     if(k==='coupons')return draw();update()
@@ -9504,6 +9840,11 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
       return
     }
     const d=e.target.dataset,v=e.target.value;
+    if(d.mpRule){
+      c.promoRules[d.mpRule]={type:v,value:v==='rate'?90:v==='minus'?Math.min(100,get(d.mpRule).old-1):null};
+      draw();$('[data-mp-value="'+d.mpRule+'"]')?.select();return
+    }
+    if('mpTier'in d){ui.tier=v;return draw()}
     if('tmShop' in d||'tmMode' in d){
       save(true);if('tmShop'in d)S.store=+v;else setMode(v);
       ui.range='store';return draw()
@@ -9513,32 +9854,36 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
    page.onclick=e=>{
      const b=e.target.closest('button');if(!b||b.disabled)return;
      const d=b.dataset,a=d.tm;
-     if(d.tmKind){ui.kind=d.tmKind;ui.tab='items';return draw()}
-     if(d.tmAud){ui.aud=d.tmAud;return draw()}
-     if(d.tmTab)return refreshTab(d.tmTab);
+     if(d.tmKind){ui.kind=d.tmKind;ui.tab='items';ui.aud='new';return draw()}
+     if('tmSigned'in d){ui.signed=d.tmSigned==='yes';return draw()}
+     if(d.mpGate){c.needSign=d.mpGate==='sign';if(c.needSign)c.showSign=true;return draw()}
+     if(d.tmAud){ui.aud=d.tmAud;if(ui.kind==='promo'&&['items','member'].includes(ui.tab))ui.tab=ui.aud==='return'?'member':'items';return draw()}
+     if(d.tmTab){if(ui.kind==='promo'&&['items','member'].includes(d.tmTab))ui.aud=d.tmTab==='member'?'return':'new';return refreshTab(d.tmTab)}
      if(d.tmTone){c.tone=d.tmTone;return draw()}
      if(d.tmOrder){
        const arr=ui.tab==='coupons'?c.couponIds:c.ids,i=+d.tmIdx;
-       const [removed]=arr.splice(i,1);if(d.tmOrder!=='remove')arr.splice(i+(d.tmOrder==='up'?-1:1),0,removed);
+       const [removed]=arr.splice(i,1);if(d.tmOrder==='remove'&&arr===c.ids&&c.promoRules)delete c.promoRules[removed];if(d.tmOrder!=='remove')arr.splice(i+(d.tmOrder==='up'?-1:1),0,removed);
        return draw()
      }
      if(a==='focus')return pick({title:'横幅跳转商品',ids:c.focus?[c.focus]:[],max:1,onDone:ids=>c.focus=ids[0]});
      if(a==='auto-focus'){c.focus='';return draw()}
+     if(a==='try-member'){S.audience='return';go('home');return toast('老客试逛 · 使用已应用的首页规则')}
+     if(a==='products'&&ui.kind==='promo')return pick({title:'新人选品与定价',ids:c.ids,max:24,promoRules:c.promoRules,onDone:(ids,rules)=>{c.ids=ids;c.promoRules=rules;ui.aud='new'}});
      if(a==='products')return pick({title:names[ui.kind]+' · 选择与排序',ids:c.ids,max:24,onDone:ids=>c.ids=ids});
      if(a==='coupons')return couponDialog();
      if(a==='save')return save();
      if(a==='apply'){ui.range='store';return confirmPublish()}
      if(a==='history')return showHistory();
      if(a==='admin'||a==='listing'||a==='branches'){save(true);return go(a)}
-     if(a==='see'){go('home');$('[data-block="'+ui.kind+'"]')?.scrollIntoView({block:'start'});return}
+     if(a==='see'){if(ui.kind==='promo')S.audience='auto';go('home');$('[data-block="'+ui.kind+'"]')?.scrollIntoView({block:'start'});return}
    }
  }
- function open(kind){ui.kind=kind;ui.tab='items';ui.range='store';go('templates')}
+ function open(kind){ui.kind=kind;ui.tab='items';ui.aud='new';ui.range='store';go('templates')}
  function snapshot(){
    const {custom,...cfg}=current();
    return {kind:ui.kind,scope:scope(),...cfg,...(custom?{assetId:'上传资源 ID'}:{})}
  }
- window.Templates={focusTarget,snapshot,render:renderPage,activate,customer,open,config,bound,displayable,promoProducts};
+ window.Templates={start,focusTarget,snapshot,render:renderPage,activate,customer,open,config,bound,displayable,promoProducts};
 })();
 
 
@@ -10975,7 +11320,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
 
 ;
 ;(()=>{
- const chapters=[{"title": "便民欢商城二期运营与开发手册", "short": "使用指南", "links": ["home", "branches", "studio", "fairadmin"], "sections": [["p", "改版先读第 30、31 章。第 16 至 22 章对照原后台和前台样式。第 23 至 33 章含数据、直播、企微、抽奖、分类图标和活动底栏。金额与活动均为演示。"], ["table", [["任务", "原型入口", "要核对的结果"], ["开新店、铺货", "门店与区域、商品上架", "按价格来源取价，库存不串店。"], ["调整首页", "首页装修、首页模板、图片热区", "图、商品、跳转目标与发布名单一致。"], ["更换活动", "鲜价日设置、超值活动", "一个控制陈列，一个设置促销价。"], ["直播卖货", "直播中控台、同步区域", "逐店预览首场，再按商品查可提门店。"], ["线上线下用券", "优惠券设置、收银互通", "同一张券不能被两端重复使用。"], ["新单与配送", "店员工作台、店员配送", "一人领配货，送达者单独计补贴。"], ["处理超时", "我的订单、优惠券设置", "查送达时间、客服入口与补贴券。"], ["核对补贴", "配送设置与补贴", "按送达日期和员工核对应计金额。"], ["查看数据", "商城经营分析、直播中控台", "筛选区域与门店，按场次查往期成交。"], ["配置企微", "企微福利设置、门店企微福利", "核对群码、客服码和分享后进入的门店。"]]], ["head", "怎么用这份原型"], ["p", "电脑用左侧菜单，手机点首页右上角的三个点。「开发标注」查看当前页规则和配色，手册标题下可打开对应页面。"], ["head", "本次交付的边界"], ["p", "导出副本保留页面和业务配置。演示订单、店员名单和补贴明细不随文件发送。"], ["p", "文中的接口名称是建议，供两方评估。账号权限、真实直播、定位、支付、门店收银、打印机及补贴发放需另行开发或联调。原型通过不等于生产验收通过。"], ["check", ["交付版本", "2026 年 12 月 12 日。用配套原型与本版手册共同评审，新增范围、工期和报价由双方确认。"]]]}, {"title": "门店与商品怎样分开管理", "short": "开店与铺货", "links": ["branches", "listing", "templates"], "sections": [["p", "总部只维护一次商品资料。以同一款红提为例，绿都店可卖 11.80 元，大关城市花园店可卖 12.50 元，碧海店可暂停日常销售。调整一家店不应覆盖其他店。"], ["head", "运营操作"], ["p", "1. 在「门店与区域」新增筹备店。填写门店名、运营区域、所在城市、地址和定位。运营区域决定哪个中心管理它，城市用于顾客找店。"], ["p", "2. 复制已有首页或使用初始排版。新店库存从零开始，日常商品默认下架。在「商品上架」按店核对价格来源、库存及上下架，再预览并启用门店。"], ["p", "3. 区域批量铺货先选范围，检查店名和件数。到家与自提用本店货架，全国快递另设开关，直播按场次独立选品。"], ["table", [["角色", "可管理内容", "服务端必须拦截"], ["总部", "商品源、区域和可授权门店", "用装修批量改写各店实物库存。"], ["区域运营中心", "辖区门店、活动与本区直播", "越区勾店、用他区账号发布内容。"], ["店长", "本店货架、自播、配送和核销", "跨店改价、查看别店员工明细。"], ["店员", "本店履约、单独授权的自播", "借用别人的身份接单或确认送达。"]]], ["head", "开发约定"], ["p", "商品规格编号 skuId 全局唯一。门店编号 storeId 不随改名变化。regionId 关联运营区域，cityCode 用于查找门店。按 storeId 与 skuId 保存门店价、可售量、上架开关和版本。"], ["p", "建议用 GET /stores 查询授权门店，用 PATCH /stores/{id}/items 修改指定商品。批量提交要逐店验权并返回成功和失败原因。生产环境须从登录身份推导权限。"], ["check", ["共同验收", "新店复制贵阳模板后应无可售库存。只给该店上架一款商品，切回原店检查价格和数量未变。将门店调区后，历史订单仍保留原归属。"]]]}, {"title": "首页装修、图文货架与热区", "short": "首页模板", "links": ["home", "templates", "hotspot"], "sections": [["p", "排版、内容和商品资料由三个入口分别维护。只想统一各店首页结构时，在首页装修同步顺序与显隐。要统一某块内容时，进对应模板选店发布。"], ["head", "运营操作"], ["p", "1. 在「商城首页」右侧拖动模块或用箭头排序，调整显隐。点「保存排版」保存本店，点「应用排版到门店」核对名单。到家和自提共用排版，快递单独装修。"], ["p", "2. 打开「首页模板」修改内容。先看新人和老客预览，再点「应用到首页」。可选本店、本区、所有营业店或指定多店。历史版本先还原到编辑区，再确认应用。"], ["table", [["模块", "运营能改什么", "顾客看到什么"], ["今日精选", "各格标题、标签、商品和顺序", "主品没货时按备选补位，无货隐藏。"], ["新人活动", "新人商品、优惠券、档期、老客展示", "有效首单后停止显示首单专属权益。"], ["区域图文", "地区标题、横幅、商品及图文跳转", "同一排版可显示本地不同货架。"], ["图片热区", "上传图，在图片上画框并看图选商品", "点不同商品图进入对应商品详情。"], ["推荐瀑布流", "模块位置、显隐和活动入口", "两列商品和活动海报，向下继续加载。"]]], ["head", "开发约定"], ["p", "模板存模块编号、顺序、显隐、图片、跳转类型及目标编号。热区按图片原始宽高保存相对坐标。预览与发布用同一套裁切方式，替换图片后重新校验边界与目标商品。"], ["p", "建议用 POST /pages/preview 返回每店可售数、无效目标和冲突版本。POST /pages/publish 接收版本、目标店清单与同步字段。保留历史和操作人，不用源店售价覆盖目标店。"], ["check", ["共同验收", "把同一张图上的两个热区分别指到红提和苹果。手机宽度下点击核对。红提未上架的店应被提示或禁止应用，未勾门店应保留原图。"]]]}, {"title": "月中鲜价日怎样换图、换品和同步", "short": "鲜价日设置", "links": ["fair", "fairadmin", "listing"], "sections": [["p", "贵阳片区做周末水果活动，清镇继续使用原来的会场。改会场图和选品即可保留各店独立售价，无需改商品库原图。"], ["head", "运营操作"], ["p", "1. 在「月中鲜价日」右侧点「编辑月中鲜价日」，或从后台进「鲜价日设置」。先在预览上方选一家门店作为编辑样板。"], ["p", "2. 点「替换主图」。建议 820 × 740 像素，顶部给导航留白。可上传 8 MB 以内的 JPG、PNG 或 WebP。查看左侧真机比例预览。"], ["p", "3. 点分区，修改名称，点「选品与排序」。用缩略图、名称、规格确认商品。在商品行点「换图」只改该商品的会场展示图。点「恢复默认」回到商品库图。"], ["p", "4. 点「应用到区域 / 门店」。可一键选本店所在区域，或先清空，再筛选区域勾店。检查底部完整名单、分区数和可售件数，确认后切店复核。"], ["table", [["操作", "同步到所选门店", "保留不动"], ["替换主图", "会场顶部画面", "其他页面横幅、商品库主图。"], ["重新选品", "分区名、选品规则、商品顺序", "每店售价、库存和上架状态。"], ["某商品换图", "当前会场中该规格的展示图", "同款在详情、其他活动的图。"], ["只应用底栏", "五个入口的名称、图片和目标，详见第 33 章。", "会场主图、分区、选品和单价。"]]], ["head", "开发约定"], ["p", "按活动、门店和版本保存头图、分区、排序及按 skuId 绑定的展示图。自动模式按店选货，手选模式过滤未上架和缺货品。空分区隐藏，无可售商品的门店不能发布。图片文件去重，改图时更新引用。"], ["check", ["共同验收", "将贵阳五店主图同时换掉，清镇不变。把红提换成苹果，不能沿用红提图。随后只恢复绿都店的默认图，其他四店仍使用活动图。"]]]}, {"title": "哇！超值与新人促销怎样计价", "short": "超值活动", "links": ["wow", "wowadmin", "deals", "cart"], "sections": [["p", "「月中鲜价日」管理会场陈列。「超值活动」管理活动价和档期。商品在详情、购物车和结算页的金额要能对上，海报上的字不能决定顾客实付。"], ["head", "运营操作"], ["p", "1. 打开「超值活动」，选择样板门店和档期，填写标题和副标题。在商品行配置活动价及卖点。主推商品支持换图和改标题，最多设四个自定义分区。"], ["p", "2. 预览顶部主推大图、横向商品小图、分区和降价列表。点「应用到本店」或「应用到门店」。批量发布会带活动价，请先确认其他门店能接受该价格。"], ["p", "3. 在顾客端点「哇！超值」，切换主推款、进详情、加购。回到会场和购物车，检查同一商品的日常价、到手价和节省额。"], ["table", [["情况", "演示处理", "运营复核"], ["本店日常价 9.90 元", "活动价 5.99 元，立省 3.91 元", "节省额由价格计算。"], ["另店日常价 5.50 元", "不套用 5.99 元活动价", "无有效价差时跳过。"], ["主推款在另店无货", "取该店可售商品并重置主推素材", "不能让旧图指向新品。"], ["新人价低于活动价", "按更低有效价成交", "特价商品不再叠商品券。"]]], ["head", "开发约定"], ["p", "建议用 POST /pricing/quote 统一试算。传门店、渠道、规格、数量和活动版本。返回日常价、成交价、优惠来源、有效期及不可用原因。金额按分计算，优惠与库存都要在支付前再校验。"], ["p", "活动到期、切店、切规格或新人资格变化，提示顾客确认新价格。正常货架活动仅用于到家、自提。直播价和全国快递单独取价。"], ["check", ["共同验收", "新用户与老用户各走一次。检查活动区间外、门店无价差、库存归零时的显示。确认运费券最多抵扣实际配送费。"]]]}, {"title": "总部、运营中心与门店怎样同时开播", "short": "直播分场", "links": ["studio", "sync", "branches", "live"], "sections": [["p", "本版按一个运营区域对应一个运营中心演示。每个中心可自行选择参与店，各店也能独立开播。首页优先展示本店直播，其次是已参加的区域场，再到已同步的总部场。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」选择区域，也可细选区域内的门店。点「保存总部同步范围」。全选模式可含新增门店，指定名单只覆盖已选门店。"], ["p", "2. 在「直播中控台」选贵阳运营中心，点「选择参与门店」。可选本区全部营业店，或按名称、城市、编号筛选后指定门店。保存后立即生效，下场沿用，可再调整。"], ["p", "3. 需要自播的店在「单店自播」搜索并选店，也可在「门店与区域」进入门店自播。各场分别改标题、选商品、设价格、开播和下播。在「同步区域」点「按店预览」核对。"], ["table", [["同一时间", "首页首场", "场次结束后"], ["绿都店自播且参加贵阳场", "绿都店自播", "贵阳仍开播就接回贵阳场。"], ["大关城市花园店参加贵阳场", "贵阳运营中心", "区域下播后接已同步的总部场。"], ["碧海店未参加贵阳场", "已同步的总部场", "没有直播再找可见回放。"], ["未同步且本地未开播", "优先本店或本区回放", "无回放可约下场，无内容隐藏。"]]], ["head", "开发约定"], ["p", "频道区分总部、运营中心、门店。保存归属编号、场次编号、总部覆盖区域、区域参与店、名单模式和版本。每场独立记录主播、货架、价格、福袋、回放。参与店与可提店分别保存。"], ["p", "建议用 GET /live/visible 按当前门店返回有权观看的场次。所有正在直播的场次优先于回放，同类按本店、本区、总部排序。指定名单不自动纳入新店。"], ["check", ["共同验收", "按上表同时开三场，逐店核对。依次结束绿都店和贵阳场，绿都店首页应先回贵阳、再回总部。未选店不得进入该区域场。"]]]}, {"title": "边看边买与门店核销", "short": "直播交易", "links": ["listing", "studio", "live", "orders", "merchant"], "sections": [["p", "总部能跨区选提货店，区域场只能在参与店中选，门店自播暂按本店自提演示。能看到直播的顾客，仍需查看每款商品的实际可提范围。"], ["head", "运营操作"], ["p", "1. 在「商品上架」进入直播货架，选频道和商品，设置本场是否上架及自提门店。总部直播独立选品，店员自播仅选本店在售有货款。未营业或库存不足的店不能接新预留。"], ["p", "2. 主播在便民欢小程序内开播，场控推讲解卡、调本场价、开秒杀或发福袋。顾客点分享卡返回同一场，看购物袋并在本商城下单。下播后可设置回放。"], ["p", "3. 顾客选择提货店，授权定位时优先显示附近可提店，拒绝时手动查找。支付后出示提货码。实际门店进「门店核销与打单」查验，核对商品后完成交付。"], ["table", [["场景", "库存与订单", "不得发生"], ["绿都店预留红提一份", "可售量减一，保存原提货店和成交价", "其他店同时扣减。"], ["碧海店在允许名单且有货", "释放绿都预留，扣碧海库存并记核销店", "按碧海日常价重新收款。"], ["未授权店、目标店缺货", "拒绝换店，原预留仍有效", "先释放再发现无法提货。"], ["两个店同时扫同一码", "只允许一次成功，返回核销凭证", "两张核销单、两次扣库存。"]]], ["head", "开发约定"], ["p", "建议 POST /live/orders 保存 channelId、sessionId、skuId、实付、价格版本、可提店快照、预留店和来源。多商品同单取可提店交集。提交时重验价格、秒杀名额和库存，变价须重新确认。"], ["p", "POST /pickup/verify 应在一个事务中校验提货码、订单状态、实际店、权限、券范围与库存，再转移预留、登记核销。订单归属与履约门店分列统计，退款单禁止核销。"], ["check", ["共同验收", "付款后调整参与名单，已付订单仍按原范围处理。门店自播订单去别店必须被拒绝。真实推流、录制和分享需用两台真机及中控验证。"]]]}, {"title": "优惠券与线下收银怎样共用", "short": "优惠券互通", "links": ["admin", "coupons", "pos", "checkout"], "sections": [["p", "先用一张两端通用的满减券试点。商城与门店收银共用同一张券的编号和状态，核销一次后另一端不可再用。先约定由哪一方保存最终券状态。"], ["head", "运营操作"], ["p", "1. 在「优惠券设置」选主动领取、商城首单或直播福袋，配置发放总量、使用渠道和门店。指定门店保存本次名单，全部门店模式包含新店。"], ["p", "2. 选券型和商品范围，设领取当日、次日、延迟或固定日期生效，再选每天或每周及时间段。确认预览后发券，切换到其他区域验证领取与使用限制。"], ["table", [["券型", "核对方法", "示例与限制"], ["满减、阶梯满减", "只算符合条件的商品金额", "满 49 减 4，满 79 减 8，取最高可用优惠。"], ["折扣、兑换", "校验折扣上限、指定规格", "兑换券只抵符合规则的商品。"], ["第 N 件折扣、买赠", "同款数量需达到规则要求", "买二赠一需要加购三件。"], ["配送费券", "只用于外卖，最多抵实际运费", "3 元券抵 2 元运费，最多省 2 元。"]]], ["head", "开发约定"], ["p", "联调前双方交换会员、门店、商品规格、券模板、券实例和原单号的对应表。规则带版本，已领券保留发放时规则。推荐按试算、锁定、核销、解锁、撤销和日对账分别提供能力。"], ["p", "POST /coupons/redeem 使用唯一请求号，重复请求返回原结果。超时先查状态，避免二次核销。撤销关联原交易，记录原因。对方不支持的规则应限制渠道或阻止发布。"], ["head", "与门店参考界面的差异"], ["p", "原型按主动领券每人每模板一张、每单用一张、关闭转赠和叠加演示。每月周期、多张共用、每日张数、转赠、充值返券等需收银方确认字段与可用能力后再定范围。"], ["check", ["共同验收", "小程序领券，门店核销，再回商城重复使用应失败。撤销后查券状态与流水，过期券不得重新可用。"]]]}, {"title": "订单打单与本店员工接单", "short": "订单履约", "links": ["merchant", "dispatch", "labor", "orders"], "sections": [["p", "门店完成拣货后，外卖订单进入本店的待配送列表。A、B、C 均可见，谁先用本人账号接单就由谁负责。店长可改派，顾客不需要重新下单。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选本店。绑定员工账号编号和姓名，启用配送权限。设本店每单金额。向其他店应用补贴只复制单价，不复制员工。"], ["p", "2. 从店员工作台或门店端接单拣货，核对小票，点「完成拣货」。员工在「店员配送」点「立即接单」。也可点「生成演示单」直接试接一笔。"], ["p", "3. 切到其他账号检查任务已被接走。接单员工送到后点「确认送达」。如途中换人，店长选择改派对象并填写原因，也可退回待接列表。"], ["table", [["订单类型", "门店操作", "完成条件"], ["员工配送", "接单、拣货、本人认领、送达", "最终配送人确认，生成一笔补贴。"], ["外部骑手", "交给外部骑手，跟踪配送", "完成送达，不产生本店员工补贴。"], ["门店自提", "备货并查验提货码", "核销成功，不能重复扫码。"], ["全国快递", "选可寄商品，按发货与签收处理", "订单完成，不进入员工待配送池。"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/claim 从登录信息读取员工与门店。只更新门店一致、状态待配送、无人接单且版本相符的记录。仅一行成功才算接到，其他人收到已接单提示。"], ["p", "确认送达时校验当前配送人。退回、改派、异常都保留原负责人、操作人、时间及原因。接单前只展示大致区域。接单自动打单按订单号去重，打印失败可重试，补打要留次数。"], ["check", ["共同验收", "模拟打印机离线，订单应保留。恢复后重试小票。两个员工同时接同一单，限一人成功。员工在途时不得直接停用其账号。"]]]}, {"title": "员工补贴怎样计算与核对", "short": "补贴结算", "links": ["labor", "dispatch", "merchant"], "sections": [["p", "补贴按最终配送人确认送达的有效单计算。示例设为每单 3 元，实际金额由各店设置。顾客支付的配送费单独记录，免运费也可以给员工计补贴。"], ["head", "店长与财务操作"], ["p", "1. 在「配送设置与补贴」选择门店，按送达日期、店员和结算状态筛选。先对员工汇总，再核对订单号、送达时间、锁定单价和金额。"], ["p", "2. 选择待结算记录，确认笔数和总金额后点「模拟结算」。遇到未结异常单，在门店订单详情填写原因后冲销，保留原始记录。原型不打款。"], ["table", [["订单举例", "员工归属", "应计金额"], ["A 接单后门店调价至 4 元", "A 送达，沿用接单时的 3 元", "3 元"], ["A 按 3 元接单，店长改派 B", "B 送达，只给 B 计一单", "3 元"], ["订单退回，C 按新价重接", "C 送达，按重接时单价", "4 元"], ["外部骑手或未送达", "无员工补贴", "0 元"], ["上述前三笔均有效", "三人合计三单", "10 元"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/complete 在同一事务中更新送达状态和补贴明细。明细以订单号唯一，保存门店、员工、单价快照、送达时间、状态和结算批次。重复送达不能重复入账。"], ["p", "POST /settlements 接收本店待结算明细编号和幂等号，重新校验状态与合计。补贴汇总按有效明细求和。已结算后发生退款或投诉，建议走单独调整记录和审批，规则由财务确认。"], ["check", ["共同验收", "让 A 接单后改价，再改派 B。A 应计零，B 只得原单价一次。冲销未结记录后再筛选，应计金额减少，历史仍能查询。"]]]}, {"title": "开发联调与上线验收", "short": "联调清单", "links": ["sync", "fairadmin", "pos", "dispatch"], "sections": [["p", "先以贵阳两家参与店和一家未参与店做试点。每个场景记录门店、账号、时间、版本、输入、预期、实际结果和截图。缺少实机或外部回执时标为待联调。"], ["head", "开发交接"], ["p", "以下是建议接口和约束，开发可复用现有命名。配置提交须带来源、目标门店、版本和操作编号。服务端校验权限与版本，返回每店结果及失败原因，不能静默跳过。"], ["table", [["联调项目", "双方要做的动作", "通过标准"], ["门店配置", "跨区尝试发布，分别修改图和售价", "越权被拒，未选门店无变动。"], ["门店直播", "同时开总部、区域、门店三场", "逐店首场与切换顺序正确。"], ["音视频", "真机开播、分享、断网重连、回放", "回原场，回放不沿用过期秒杀。"], ["订单库存", "并发抢最后一件，重复支付回调", "不超卖，订单、库存各更新一次。"], ["跨店核销", "两店同时扫码，目标店再模拟缺货", "仅一次成功，失败不丢原预留。"], ["收银共券", "线上领、线下用、重复核销、撤销", "两端券号、状态和金额一致。"], ["外卖履约", "断开打印机，换账号抢单与送达", "可重试，只有一名配送人计费。"], ["补贴结算", "重复提交、冲销并导出对账", "明细与汇总一致，不能重复结算。"]]], ["head", "评审会上需要确认"], ["p", "运营确认一个区域是否有多个运营中心、门店自播是否允许跨店提货、名单是否每场重选。当前演示为一地一个中心、单店自播本店提货、参与名单沿用到下一场。"], ["p", "开发确认小程序真实音视频能力、并发目标、回放存储和费用。收银方确认券账归属、支持的券型和故障补偿。财务确认补贴单价、结算周期、送达凭证及退款调整规则。"], ["check", ["上线依据", "本手册是需求评审稿。真实设备、实机支付与外部系统联调通过后，再把验收记录、正式报价、运维费用和交付日期写入双方确认单。"]]]}, {"title": "店员开通、新单提醒与配货", "short": "店员工作台", "links": ["labor", "me", "staff", "dispatch"], "sections": [["p", "顾客付款后，绿都店三名在岗店员都能看见新单。A 点「我来配货」，B、C 能看到任务已有负责人。A 配齐后，B 可以认领配送。配货和配送各记一次负责人。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选店，填写姓名和微信会员编号。启用店员账号，按人开关新单提醒。需要直播的店员另开权限，见第 14 章。"], ["p", "2. 用本人账号进「我的 → 店员工作台」。点「订阅微信提醒」模拟同意，然后模拟顾客下单。点「绿都店，陈女士下单啦！」查看订单。测试完整链路时，从商城购买商品并模拟支付。"], ["p", "3. 认领后按名称、规格和数量核对商品，配齐后点「完成配货」。顾客信息按岗位展示，通知不带电话、门牌和提货码。模拟单仅用于演练，不扣真实库存。"], ["table", [["情形", "店员看到的内容", "处理方式"], ["未订阅或没收到", "待配货列表和未处理单数", "仍可认领，前台恢复时补拉。"], ["同事已接或已退款", "配货人或订单已关闭的提示", "禁重复接单。店长可退回重派。"], ["已完成配货", "外卖待配送、自提待提、快递待发", "配货人不自动领取配送补贴。"], ["直播提货单", "统一预留后进入提货码流程", "不进入普通配货池，避免重复占货。"]]], ["head", "开发约定"], ["p", "POST /staff/bind 关联会员、任职门店和工号。按支付回执创建任务，以订单号、员工、通知种类去重。进入工作台、点击消息、提交配货时均复核身份和状态。"], ["p", "POST /picks/{id}/claim 仅允许一人更新待接单状态。按规格记录应拣量、实拣量、配货人和时间。打印失败单独重试。转派前暂停原任务，保留历史，重置勾选。"], ["p", "微信订阅消息需本人授权。一次性授权按一条通知处理，开发须核实账号是否有适用模板。正式版应保留站内待办、重试记录和无人接单告警。"], ["check", ["共同验收", "A、B 同抢一单，仅首人成功。调到别店、账号停用或退款后，从旧消息进入不能操作。完成配货一次只能生成一个配送任务。"]]]}, {"title": "顾客看配送进度、取消与领取超时券", "short": "外卖超时", "links": ["orders", "staff", "merchant", "admin", "coupons"], "sections": [["p", "顾客在「我的订单」只看进度和时间，不展示员工姓名、位置或路线。结算时明确预计最晚送达时间、超时补贴条件和金额。示例为即时单 30 至 45 分钟送达。"], ["head", "同一笔外卖订单"], ["table", [["时间或状态", "顾客能做什么", "门店和系统怎么处理"], ["10:15 已付款", "看到预计 11:00 前送达，可取消退款。", "待接单。取消成功后退券、回补库存，关闭待办。"], ["门店首次接单", "看到已接单或配货中，取消须联系客服。", "记录首次接单时间，重派不恢复自助退款。"], ["10:43 配送中", "看到预计还有 17 分钟。可催单或提交取消请求。", "店员确认送达，客服待处理列表保留诉求。"], ["11:10 仍未送达", "「我的优惠券」收到 3 元超时券。", "宽限 10 分钟，按原订单只补一次。"], ["送达或发生争议", "看送达时间和客服回复。", "员工补贴与顾客补偿分别核算。"]]], ["head", "运营操作"], ["p", "1. 「优惠券设置 → 到家超时补贴」选择门店，设置开关、分钟数、金额和有效期。示例为超出承诺时间 10 分钟，也可选 15 分钟或自定义。新配置只对新单生效。"], ["p", "2. 订单中点「模拟超时」，查看券包和原单号。示例券限本店下一笔外卖抵商品款，7 天有效，特价商品除外。达标前取消、退款不补，已发券暂按继续有效处理。"], ["p", "3. 接单后点「联系客服」。门店在「客服待处理」回复。申请取消不会直接退款，正式版由有权限的客服核实备货与配送状态后执行退款并通知顾客。"], ["head", "开发约定"], ["p", "下单保存承诺时间、宽限、券规则和版本。预约单以预约时段结束为准。服务端定时扫描未送达单，送达事件再补查一次。用原单号和补贴类型去重，失败可重试。"], ["check", ["共同验收", "同时发起取消与接单，只能一方成功。分别在宽限前、达到时、送达后重查，核对不漏发、不重复。自提、快递、直播提货单不补外卖券。"]]]}, {"title": "员工开播、回放与下场预约", "short": "回放与预约", "links": ["studio", "sync", "labor", "staff", "live"], "sections": [["p", "总部、运营中心和门店分别管理场次。先确认谁有开播权限，再看这家店是否已有直播。直播覆盖店、直播商品提货店、主播所属店分别记录。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」内逐区勾店，运营中心在「选择参与门店」内选本区门店。两份名单互相独立。「配送设置与补贴 → 店员账号」按人开启本店开播权限。"], ["p", "2. 店员用本人账号进工作台。已接收总部场就看到「总部直播中」。没有上级实播覆盖且本店空闲，有权限的人才能开本店场。总部中控与员工端分角色管理。"], ["p", "3. 进「直播中控台 → 回放与预约」，填写下场主题、北京时间，发布预告。下播后有录制素材时默认发布回放，也能关闭自动发布，审核后再上架。"], ["table", [["状态", "顾客首页与直播间", "权限与提醒"], ["正在直播或暂停", "按本店、区域、总部看直播。", "暂停保留场次，其他店员不能抢播。"], ["员工先播，上级后覆盖", "保留本店场，结束后再跟播。", "仅本人在员工端结束，后台保留记录。"], ["无人直播，有回放", "继续看上场，能预约下一场。", "可选开播时或提前 5、10、30 分钟。"], ["仅有预告", "显示主题和开播时间。", "可取消或修改提醒，改期须重新约。"], ["暂无内容", "隐藏首页直播栏。", "无录像不能显示虚假回放。"]]], ["head", "开发约定"], ["p", "开播时服务端校验员工、门店、直播权限、冲突和场次版本，记录实际主播。实播中先完成交接再停号。回放转码完成且审核通过后方可见，回放不可参加已结束的福袋和秒杀。"], ["p", "按会员、场次、门店保存预约。开播前复核范围、取消状态和授权。提前提醒与实际开播按授权额度发送，不能把一次授权用两次。排期不会自动开启摄像头。"], ["check", ["共同验收", "总部勾选和移除绿都店各试一次。A 有权限、B 无权限，核对按钮和后台校验。下播后能看回放，取消预约不再提醒。改期、停播、无录像分别验证。"]]]}, {"title": "直播福袋与优惠券排除规则", "short": "福袋与用券", "links": ["admin", "studio", "live", "coupons", "cart"], "sections": [["p", "每轮福袋送券或积分。原型模拟一人中奖，正式开发前核定预算、开奖和补发规则。"], ["head", "运营操作"], ["p", "1. 先在「优惠券设置」选择「直播福袋」，设置有效期、渠道、适用门店和排除范围。中控只列出覆盖所有参与门店且仍能发放的小程序可用券。"], ["p", "2. 中控或主播端选择奖品、份数和倒计时。开奖后券进券包，积分按自然年清零。赠分与消费每 100 元积 1 分分开记账。"], ["p", "3. 默认排除特价。活动、类目、子类和单品可多选，命中任一项不凑门槛、不抵扣。例中每单择优用一张券。"], ["table", [["设置示例", "结算规则", "核对结果"], ["排除活动", "可选新人、超值、鲜价日、直播及回放、直播秒杀。", "命中被排除活动，即使按日常价销售也不算。"], ["排除类目与单品", "排除肉禽蛋，再单独排除蓝莓。", "鸡蛋、蓝莓均不能凑满减，其他商品单独计算。"], ["满 50 减 10", "普通商品 40 元，排除品 20 元。", "实付前合计 60 元，合格 40 元，还差 10 元。"], ["再加普通商品 10 元", "合格额达到 50 元。", "只减一次 10 元，商品实付 60 元。"]]], ["head", "开发约定"], ["p", "以场次、福袋轮次和会员号防止重复发奖，开轮锁定券版本和预算。积分流水写入奖励来源、到账和失效时间。失败时记录原因，补发不能重复入账。"], ["p", "计价服务根据活动编号、成交价、类目和规格逐行过滤，结算页返回未参与原因和差额。核销前再试算。收银若不能识别活动或商品明细，先限制使用渠道，禁止按整单总额误抵。"], ["check", ["共同验收", "改模板后老券规则不变。混合购物车只算合格商品，重复开奖只发一份。"]]]}, {"title": "现有后台如何接入二期原型", "short": "后台融合", "links": ["listing", "templates", "admin", "studio", "merchant"], "sections": [["p", "前台按本版原型验收，「我的」沿用便民欢现有会员页。后台保留现有菜单和数据关系，按下表扩展。以下基于登录界面核对，接口、权限和表结构由开发确认。"], ["table", [["现有入口", "已看到的能力", "二期需要增加或调整"], ["商品管理 → 商品列表", "总部商品源、批量铺货、门店商品、自营商品、价格与库存模式。", "增加渠道开关、活动引用、展示图和标签。保留收银绑定。"], ["页面装修", "已有页面设计器、图片、轮播、宫格、精选商品、预览和保存。", "加新人券区、今日精选、瀑布流、热区和直播图标。按店预览和发布。"], ["营销组件 → 营销活动", "邻里拼团、限时秒杀、每周上新，包含门店、档期和库存。", "会场引用活动编号，沿用库存占用规则。新增券互斥判断。"], ["营销组件 → 优惠券", "通用、门店、单品、商城分类、店铺分类。已有满减和折扣。", "保留原适用范围，扩展优惠方式、排除条件、福袋和超时发券。"], ["店铺、用户和权限管理", "门店区域、会员、角色和权限。", "增加运营中心与所辖店、会员与雇员绑定，单独授予开播权。"], ["订单管理 → 线上订单", "有店铺、买家、支付、配送、活动、售后和导出。", "增场次、提货店、核销店、配货人、送达时间、小票及补贴。"]]], ["head", "直播和收银的边界"], ["p", "当前账号菜单未见独立直播中控台，先按新增评估。直播商品引用商城规格，订单回到线上订单。收银接口、视频传输及录制、打印设备分别列出依赖与费用。"], ["check", ["开发反馈", "每行标明可复用项、改造项、新增项、负责人、费用及联调时间。仅看到菜单不能认定后台服务已具备。"]]]}, {"title": "「我的」在原会员页上增加什么", "short": "我的页面", "links": ["me", "orders", "coupons", "staff", "labor"], "sections": [["p", "以现有小程序截图为底稿。按 408 宽标注，单位为逻辑像素。底色 #F8F6F4，白卡圆角 13，卡间距 9。保留老会员账户和已有业务入口，昵称、余额和订单数从服务端读取。"], ["table", [["由上至下", "文字、尺寸与颜色", "点击与数据变化"], ["个人资料", "头像 50，昵称 20 粗体。下行 12 灰字「当前门店 · 绿都店」。", "点店名切换，设置键进个人设置。切店刷新任职和活动资格。"], ["会员等级", "388 × 109 红卡。#D52B20 至 #991711。等级 20，金额用 #FFE9AD。", "显示近 90 天有效消费、单数和升级差额。点「查看权益」查条件。"], ["三项资产", "等分三栏，数字 19 粗体，标签 12。余额、可用积分、优惠券。", "余额查充值，积分查明细，优惠券直达未使用。余额不含赠券面额。"], ["会员码与提货码", "白底双列，图标底框 34，主字 15，说明 12。", "会员码识别身份。提货码只列待自提订单，退款或核销后移除。"], ["我的订单", "五列保留待付款、待发货/自提、待收货、待评价、退款售后。", "角标按本人订单计数，零隐藏。配送中归待收货，备好自提仍归第二项。"], ["店员与常用服务", "有权限才插入工作台。增加本店企微福利。原四列服务下加我的直播、领券中心、配送进度、我的预约。", "店员待办按任职店计数，不能混入个人订单。无权限整行收起。"]]], ["head", "旧功能怎么接"], ["p", "每日红包、签到、充值、地址、收藏、推广、线下订单、物业费等沿用已有页面。原型对部分入口只演示空状态。示例升级条件为满 300 元且 3 单，正式读取既有等级规则。"], ["check", ["共同验收", "切换普通会员和本店员工，比较服务入口与角标。充值后核对本金与赠券，提货后复查码已消失。"]]]}, {"title": "底栏直播入口怎样换图和动图", "short": "直播图标", "links": ["templates", "studio", "home", "me"], "sections": [["p", "运营可在「首页模板」或「直播中控台」打开直播图标设置。两处共用一条配置，修改底栏中间的圆形图片。主播头像、直播画面、首页预告封面和商品主图分别维护。"], ["head", "运营怎样上传"], ["p", "1. 先查看当前门店效果。选本地 JPG、PNG 或 GIF，建议 216 × 216 或 300 × 300 像素，正方形，单张不超过 2 MB，宽高各不超过 4096 像素。"], ["p", "2. 检查圆形裁切。脸和标志居中，四角留空，右上留出状态角标。先在五项底栏中预览播放和文字，再选区域或指定门店，核对店名后应用。"], ["p", "3. 恢复默认时也要选择门店。只恢复所选门店，其他店的图不动。更换图片不改变直播间、开播权限或可提货范围。"], ["table", [["区域", "显示规格", "开发动作"], ["圆图", "直径为屏宽的 11.3%，390 宽约 44，414 宽约 47。边框 1，#FC8C5D。", "居中等比裁切，保留 GIF 帧。加载失败回退默认主播图。"], ["状态角标", "右上红底 #FF3128，白字约 10。直播、回放、预告或直播间。", "读取当前店可见场次。素材中不要写死状态，换店或下播后刷新。"], ["点击区域", "整格宽度占 20%，含圆图和角标。", "进入当前店有权观看的场次。无开播时优先回放，可预约已发布的预告。"]]], ["head", "正式实现"], ["p", "保存素材编号、类型、宽高、版本和目标门店。客户端按版本刷新缓存。上传失败保留原图，换图不影响已分享场次。须用真机验证 GIF 播放与首帧回退。"], ["check", ["共同验收", "给一个区域换动图，再单独恢复一家店。切换首页与「我的」核对。开播、下播后角标变化，点击仍到正确场次。"]]]}, {"title": "首页从上到下怎样排版", "short": "首页分区", "links": ["home", "templates", "category", "hotspot"], "sections": [["p", "以下按 414 宽原型实测，尺寸取整。字号后斜线表示字重。优先用系统中文字体，苹果端用苹方，桌面回退微软雅黑。正文 #171717，页面底色 #F8F6F2，白色商品卡。"], ["table", [["位置与文案", "尺寸、字重与配色", "点击和内容来源"], ["顶部定位和搜索", "顶栏高 120，左右留 8。#FFF9EE 渐变到 #FFE7CA。店名 15/700。", "点定位选店或履约方式。长店名省略，给系统胶囊留空间。搜索限当前货架。"], ["搜索框", "白底高 44，红边 1。搜索键 66 × 35，#E7191D，白字 15/750。", "输入商品名或品类，清空可重搜。无结果提示换词。"], ["新人限时专享", "外框宽 397、圆角 16。#E7191D 至 #FF6128。白字 22/850。", "起价取可购商品最低价。「查看更多」进新人会场。老客切常规货架。"], ["横滑商品", "图 100 方，品名 14/750，行高 21，最多两行。现价 17/800，原价 14。", "图文到商品页，加号留在当前页。售罄替换加号，切店重查价格和库存。"], ["新人专享券", "券卡约 209 × 88，金额和门槛在左，有效期和领取键在右。", "领取后进券包，过期或不适用时给原因。运费券只抵配送费。"], ["分类与精选", "分类五列，图 56 方。今日精选四格，分区名 17/700，商品图约 83 × 75。", "分类定位货架。每格可改标题、标签、两件商品和跳转。价格读门店规格。"]]], ["head", "图片热区"], ["p", "按原图宽高比例存左、上、宽、高。目标选择器显示商品图、品名、规格和所属店。换图后复查全部热区，预览可点，顾客端隐藏编辑框。"], ["check", ["共同验收", "用 320、390、414 宽比较同一组长品名和大金额。价格、角标和加号不重叠，底栏不遮最后一行。"]]]}, {"title": "从推荐到商品详情，怎样保持一致", "short": "商品与会场", "links": ["home", "category", "fair", "wow", "detail"], "sections": [["p", "同一规格在列表、详情、加购和结算都读取同一门店、渠道及活动。顾客点图片进入详情，点加号只更新数量。返回保留栏目和浏览位置。以下按 414 宽实测。"], ["table", [["页面", "图文与价格排版", "交互与异常"], ["为你推荐", "双列各宽 194，列距 10，圆角 13。标题 15/750，行高 20。价格 20/900。", "两列按内容自然错落。海报进会场，商品卡进详情。缺图保留原比例。"], ["优惠与余量", "现价 #E7191D。余量文字 #A74808 配 #FFF1D9。加号直径 26。", "新人减免只对符合资格的人显示。余量以可售量为准，售罄不能加购。"], ["分类页", "左栏宽 99，商品图 99 方。品名 14.5/700，价格 16/800。", "切大类重置子类，缺货置灰。相同门店各入口共享购物车数量。"], ["月中鲜价日", "#EB3538 红底，吸顶分区高 55。白卡 396 × 156，图 130，价 21，绿加号 #13CE7C。", "换活动图不改日常价。点分类锚定分区，停用后旧链接提示活动已结束。"], ["哇！超值", "浅底 #F6ECFF。卡 401 × 218，左图六成、右价四成。按钮 #5421AD。", "主推缩略图切换。差额按日常价减成交价，展示有效期。过期提示重新计价。"], ["普通详情", "方图 414。标题 22/800，价 33/800。加购键高 44，#FF5B26 至 #E7191D。", "切规格联动图、价格、库存和券资格。收藏可从「我的」回访。"], ["超值详情", "紫色价带高 85，#722DD1 至 #7B39D3，价格 36/900，标题 18/800。", "保留活动来源，提交前重验。价格变更请顾客确认，不静默按高价扣款。"]]], ["check", ["共同验收", "同一商品逐页比对规格、单位、优惠、实付和库存。海报与商品的点击范围分离。"]]]}, {"title": "直播、订单和店员端各显示什么", "short": "直播与履约界面", "links": ["live", "orders", "staff", "dispatch"], "sections": [["p", "直播开播、分享回流、选品、结算和提货都在便民欢小程序内完成。原型用内嵌样片演示。下表以 414 宽画布为准，视频按设备实际高度铺满。"], ["table", [["界面区域", "文字、配色与布局", "页面逻辑"], ["直播顶部", "顶部高 58，白字。状态红 #F83539，字 11。未加载底色 #1A2822。", "右上角可清屏、还原和预约。福袋置于频道下方，距左 13、距顶 103。"], ["画面下方", "仅一条评论，12 白字。左上福袋带倒计时，右侧点赞、分享。", "购物袋弹层内搜商品、切品类。福袋展示奖品和份数，结束后查券或积分。"], ["讲解商品", "白卡 392 × 78，圆角 12，图片 64 方。价 18/700，#ED3E1F。", "讲解与秒杀保持同一规格。自提标签显示可提门店，点开看距离、库存和门店范围。"], ["顾客订单", "白卡宽 394，商品图 69 方。预计时间框宽 368，底色 #FFF7EE，圆角 12。", "只展示状态、预计时间与剩余时间。接单前可取消，接单后转客服。超时补券见第 13 章。"], ["店员待办", "卡宽 390，圆角 15。提醒标题 18/700，正文 #32231E，配货按钮约高 49。", "点新单到本店明细，逐件勾选。其他人已接或订单退款时刷新，禁止继续拣货。"], ["店员配送", "卡宽 390，按钮 106 × 44，白字 15/750，#FF5827 至 #E7191D。", "本人抢单后其他人不能重复接。送达才计补贴，打单重试和转派不多计。"]]], ["head", "上下层不要互相遮挡"], ["p", "弹层出现时锁住下层滚动。关闭后回到原直播场次。底部输入区避开键盘和安全区，商品卡与购物袋单独响应。"], ["check", ["共同验收", "两台手机分别扮顾客和员工。模拟弱网重入、两人抢单、退款、重复扫码，逐项查订单和账单。"]]]}, {"title": "先用两家门店做出可验收的版本", "short": "开发试做与验收", "links": ["listing", "templates", "me", "cart", "merchant"], "sections": [["p", "选择绿都店和碧海店作样例。先交首页、商品详情、结算和「我的」真机截图，再核对后台订单。图、价、库存、优惠和履约分别核验。"], ["head", "同一商品怎样从后台到顾客端"], ["p", "总部商品源或门店自营商品 → 门店规格 → 适用活动 → 页面装修 → 购物车试算 → 支付快照 → 门店履约。商品名称不能充当关联编号，排骨 500 克与按千克计价的商品必须区分规格和计量单位。"], ["table", [["测试步骤", "运营实际操作", "开发提交的证据"], ["1　价格来源", "选同一规格。甲店跟随收银，乙店授权自主定价。仅改乙店售价。", "两端价源、库存来源、版本和更新时间。收银字段只读。数据失效先停卖再复核。"], ["2　只发一家", "在页面装修选新人区、区域图、推荐或活动，换图选品，预览甲店，仅发布甲店。", "比对两店发布前后。乙店原图原价不变。回滚页面版本不回滚订单。"], ["3　同单用券", "普通商品和排除品混买，分别核对首单资格、活动价和券。", "列明门槛金额、排除原因和实付。原注册天数券与新首单券分开判断。"], ["4　顾客端对图", "同机同门店比对文字、边距、图片比例、色值、按钮及返回位置。", "给出原型与真机同宽截图，注明差异。胶囊沿用微信原生能力，排除演示侧栏。"], ["5　交易与售后", "直播选店核销，普通到家单让两人同时接，接单后测试客服与超时补贴。", "提供脱敏订单号、核销或送达时间、小票状态、券流水及补贴记录。"]]], ["head", "开发怎样看标注"], ["p", "电脑打开原型，点右上「开发标注」，选择区域并定位。字号、尺寸、色值来自当前画布。以 414 宽对图，等比尺寸可按像素值乘 750 再除 414 转为 rpx，安全区另算。"], ["check", ["交付要求", "把尚待确认的收银、推流、订阅和打单能力单列。未完成联调的功能只签界面验收。"]]]}, {"title": "直播中控台怎样查本场和往期", "short": "直播数据", "links": ["studio", "live", "merchant"], "sections": [["p", "先选开播频道，进「数据分析」。本场看在线人数和转化，复盘点「往期场次」，按北京时间选起止日，再点一场。上方指标、趋势、商品、提货门店和 CSV 应始终指向同一场。"], ["table", [["看什么", "统计口径", "运营怎么用"], ["观看与支付", "累计观看按会员或访客去重。观看支付率等于支付买家数除以观看人数。", "多次进房只计一人。支付两单只计一位买家。"], ["流量趋势", "本场看当前在线，往期看峰值。在线、支付订单和金额可切换。", "对照讲解与改价时间，复核点击和成交变化。"], ["交易与售后", "净支付等于支付金额减已退款金额。回放成交记回原场。", "取消未付不算支付。补录退款后刷新历史汇总。"], ["提货与核销", "核销率等于已核销单数除以未全额退款的支付单数。", "按提货门店看待履约量。异店核销另记实际核销店，整场不重复计单。"]]], ["head", "开发与存档"], ["p", "场次编号独立于频道号。新开播生成新编号，保存起止时间、范围、商品版本、成交与核销记录。历史场次和回放视频分开管理，回放下架仍能查账。正式环境应按权限长期留存，按开播日筛选。"], ["p", "原型分「示例场次」与「本次体验」。总部有四场往期样例。体验只统计当前网页内的操作，按首次记录日筛选，刷新会清空。分享只统计点击。"], ["check", ["共同验收", "总部开播下单、跨店核销、下播后开新场。回查上一场，核对金额、核销数及导出文件。换到门店频道不能看到总部账。"]]]}, {"title": "开播设备与直播贴片", "short": "开播与贴片", "links": ["studio", "staff", "live"], "sections": [["p", "总部、区域或有权限的店员在商城内准备直播。顾客看播、选品与下单都在便民欢完成。直播间共用本场货架，开播设备不改变价格、库存和可提门店。"], ["table", [["入口", "运营操作", "开发与验收"], ["手机 / OBS", "手机选前后摄像头和麦克风，点「开始预览」再授权。主播端由「音视频」进入。", "预览默认静音防回声。拒绝授权可重试，关闭窗口后停止采集。"], ["OBS 推流", "建议竖屏 1080 × 1920，30 帧，H.264 视频和 AAC 音频。", "原型只模拟接收。正式按场次发临时推流凭证，验证来流、断线与重连。"], ["直播贴片", "每频道上传一张成稿。建议 1080 × 1920 透明 PNG，支持 JPG，最多 6 MB。", "原比例居中完整预览。JPG 不透明。替换或移除后保存才生效，取消保留原图。"], ["顾客画面", "顶部预约只留小按钮。下方保留一条最新评论和讲解商品。", "默认没有贴片。点清屏收起互动层，保留还原和退出。还原后可继续购买。"]]], ["head", "接入前验证"], ["p", "小程序音视频组件权限需用便民欢实际账号核验。先选一店做真机试播，核查播放延迟、声音、字幕、弱网、回放和并发费用。"], ["p", "OBS 推流说明供技术选型参考。中控台的样片、服务器地址、密钥均为模拟，不能用于正式推流。直播贴片与首页底栏图标分开设置。"], ["check", ["共同验收", "首次打开不申请设备权限。切换频道检查贴片互不影响，上传透明图检查主播、福袋、门店和抢购键未被遮住。"]]]}, {"title": "商城怎样分区域、分门店看经营", "short": "商城经营分析", "links": ["analytics", "branches", "orders", "studio"], "sections": [["p", "打开「商城经营分析」，选择日期、区域、门店和履约渠道。先看净实收和退款，再点区域看门店，切到「按日」找出变化日期。直播成交单独到直播中控台查看。"], ["table", [["筛选或指标", "口径", "核对方式"], ["时间", "按北京时间原支付日归集，含起止日，最长 90 天。对比紧邻的等长上期。", "跨日退款记回原订单支付日。按退款日看资金流需另出报表。"], ["区域与门店", "可搜索门店、编号和区域，多店合看。原型按当前区域归属。", "正式系统保留交易时归属。总部看全量，区域看辖区，店长只看本店。"], ["支付与客单", "支付金额含配送费，已扣优惠。按已支付订单去重，已全退仍计支付。", "客单价等于支付金额除以支付单数，未支付、未付取消和直播订单不计。"], ["净实收", "支付金额减退款金额。外卖到家、门店自提、全国快递按净实收算占比。", "支付 100 元和 60 元，第二单全退。支付 2 单，客单 80 元，净实收 100 元。"]]], ["head", "导出与对账"], ["p", "模拟样本覆盖六家店。本次体验只看当前网页产生的商城订单，刷新清空。两者分开，无数据时显示空白原因。导出含全部分页，按日期、门店和履约渠道汇总，不含顾客个人资料。"], ["check", ["共同验收", "选三家门店，分别查单店和合计。核对支付、退款及净实收与导出一致。新店无订单时不能出现别店的数据。"]]]}, {"title": "优惠券怎样只排除部分子类", "short": "排除子类目", "links": ["admin", "coupons", "cart", "pos"], "sections": [["p", "在「优惠券设置」新建或调整券。到「排除类目」，点大类旁的箭头展开，勾选要排除的子类。小横线表示部分选中。勾大类即可整类排除。"], ["table", [["操作", "哪些商品不参加", "哪些仍能参加"], ["展开水果鲜花，只勾葡萄提类", "红提和青提不计入门槛，也不能用券抵扣。", "苹果和梨仍按其他用券条件计算。"], ["勾选水果鲜花整类", "该大类下的所有商品都排除。", "其他大类不受影响。取消其中一项子类后父类应改为半选。"], ["叠加排除项", "同时排除直播秒杀、肉禽蛋和指定单品。命中任意条件即可排除。", "全部合格行单独计算，重复命中只排一次。"], ["仅限某款商品", "该商品又在排除类目下，或排除后无可用商品。", "保存时说明冲突，运营先改范围。"]]], ["head", "给商城和收银双方"], ["p", "使用统一商品编码及类目父子编号。模板分开存整类、子类、活动和单品，正式多级目录按祖先路径匹配。领券保留当时的券规则版本，调整模板不改老券。"], ["p", "试算、锁券、核销和退券均按同一份明细判断。缺少必要类目映射时标出原因，禁止按整单金额直接抵扣。门店收银无法识别时先限制渠道。"], ["check", ["共同验收", "普通苹果 40 元加红提 20 元，满 50 减 10 的券排除葡萄提类。合格金额只有 40 元，应提示还差 10 元。再加 10 元合格品才可减。"]]]}, {"title": "企微福利怎样分店运营", "short": "企微福利与分享", "links": ["contactdesk", "welfare", "home", "me"], "sections": [["p", "每家店维护自己的活动、门店群和客服号。顾客从首页、「我的」或朋友分享进入，先看店名，再选择抽奖、进群或加客服。三项可分别操作。"], ["table", [["位置", "运营操作", "页面与数据"], ["企微福利设置", "按店名、区域或编号选店。设置开关、活动标题和本期奖池。", "每店独立保存，切换到别店不能带入上一家的客服码。"], ["门店群", "上传本店客户群二维码，填写群名称，点预览核对。", "顾客点进群只看群码。正式版建议有到期提示、满群替换及停用处理。"], ["本店客服", "单独填写客服名称和二维码。建议正方形、保留白边。", "PNG、JPG、WebP 每张不超过 3 MB。缺码显示未配置，不回退到其他门店。"], ["活动抽奖", "每店每期限抽、限中。可配券、折扣、免单、积分，详见第 32 章。", "不要求先分享、进群或加好友。改标题或码图不重置机会。"]]], ["head", "开发与运营交接"], ["p", "正式版按门店和活动期设置起止、额度与规则。服务端锁定资格和奖品，记录中奖、发券、积分及使用流水。原型仅在本机模拟发放。"], ["p", "上传后先用真机确认两张码的对象与有效性。分享页不直接带出码图。导出完整原型副本可能包含已上传的图片，外发前先核对。"], ["check", ["共同验收", "两店分别配置不同码。用好友分享打开第一店后切到第二店，群和客服同时更新。关闭第一店后旧活动入口提示失效，不能串店。"]]]}, {"title": "好友和社群收到什么卡片", "short": "分享与回流", "links": ["welfare", "live", "fair", "wow", "detail"], "sections": [["p", "点商品、活动或直播间的分享按钮，分别预览好友对话与门店群聊。由预览卡片打开接收页。网页版可复制演示链接，不向任何好友或群自动发送。"], ["table", [["来源", "卡片显示", "点击后回到"], ["门店企微福利", "门店、活动标题、抽奖奖品与活动封面。", "原门店的福利页。可参加抽奖、查看群码或添加本店客服。"], ["普通商品", "商品主图、品名、规格和参考价格。", "原店同一商品，重新判断渠道、上架、库存、活动与新人资格。"], ["直播间", "频道名称、直播状态和画面。", "同一场直播，校验频道、场次和门店权限。原场失效时给提示。"], ["购物袋分享单品", "直播商品图片、规格和本场价。", "打开原场购物袋定位商品，重新核对本场价和可提货店。"], ["活动会场", "月中鲜价日或哇！超值的图片与标题。", "同店当期会场，过期时按有效规则重新取数。"]]], ["head", "开发约定"], ["p", "正式小程序按业务类型传门店、活动版本、规格、频道、场次及来源标识。链接不携带用户隐私、提货码或密钥。打开时服务端确认状态，统计卡片点击、到达、抽奖和支付，不能以点击分享推算实际发送量。"], ["p", "公开原型中，临时调价、试播场次、上传码图及个人抽奖结果保存在本机。复制链接仅携带页面定位信息，不能跨设备同步这些临时修改。"], ["check", ["共同验收", "用另一台手机开分享卡，核对原店与商品。模拟门店停用、商品下架、直播结束，禁止静默跳到别店或其他场次。"]]]}, {"title": "店员怎样给自己的直播选品", "short": "店员直播选品", "links": ["labor", "staff", "live", "studio", "listing"], "sections": [["p", "本店主播在手机上选品。一次选多款，指定其中一款主推，顾客在购物袋看全部，在讲解卡看主推款。绿都店的选品只对本店自播生效。"], ["head", "运营操作"], ["p", "1. 管理员进「配送设置与补贴 → 店员账号」，为指定员工开启直播权限。该员工从「我的 → 店员工作台」进入。总部或区域正在覆盖本店时可先预选，不能抢播。"], ["p", "2. 点「选商品」，按名称、编码、规格或分类查找。核对图片、规格、本店库存和价格，在「已选商品」设主推并保存。首次演示预选 5 款，运营可增减。"], ["p", "3. 点「开始直播」。临时换品时在手机主播台点「选品 / 主推」，增减商品、切换主推后保存。正在讲解的商品移除时，须确认下一款主推。取消编辑则保持原样。"], ["table", [["何时检查", "允许的操作", "拦截与提示"], ["开播前", "按员工、门店保存下场草稿。", "本店已下架、无库存、不可提货或非本店商品均不可选。"], ["开播时", "重验账号、营业、占用与已选商品。", "没有可售款，或已选商品失效，先重新选品再开播。"], ["直播中", "仅本场主播调整选品，保留至少一款。", "移除商品同步撤下讲解卡及本场秒杀。历史订单保持原价。"]]], ["head", "开发约定"], ["p", "建议按门店、场次和版本提交规格清单及主推规格。服务端从登录身份取员工编号，成功后通知中控和观众刷新。门店日常价是默认价，场控改价只作用本场。选品权限不包含修改门店售价和库存。"], ["check", ["共同验收", "绿都店 A 先选蓝莓，开播后换小排。顾客讲解卡和购物袋同步更新。B 不能接管，碧海店、总部及区域货架不变。已付款单仍可按原规则履约。"]]]}, {"title": "原小程序哪些位置换成二期布局", "short": "前台替换清单", "links": ["home", "category", "live", "cart", "me"], "sections": [["p", "请在现有便民欢小程序内改版。沿用会员身份、商品规格、各店价库、购物车、订单、支付和售后记录。演示侧栏、原型菜单、开发标注和测试账号切换只供评审。"], ["table", [["当前页面", "二期怎么改", "沿用的功能与跳转"], ["底部四栏", "改为推荐、分类、直播、购物车、我的。", "原首页进推荐，原商城进分类。保留购物车角标和个人中心，直播放中间。"], ["首页顶部", "以门店、履约方式和搜索开头。新人商品和领券前置，分类图标五列。", "地址与选店沿用。切店后重查价格、库存、券和活动，不清掉上家门店的购物车。"], ["首页中下部", "自营直播、本店福利、今日精选、区域图、图片热区、双列推荐。", "保留旧轮播素材及链接。社区门店、企业介绍、康养游学等旧专题按需挂回图片入口。"], ["商城与商品", "分类切换，卡片标价格、标签和余量。点图进详情，加号直接加购。", "同一规格引用现有商品编号。拼团、秒杀、上新沿用活动编号，新会场只换展示和规则入口。"], ["我的", "保留原红色等级卡、三项资产、会员码、提货码、订单和常用服务。", "增加直播、领券、配送、预约、企微福利。店员身份通过校验才增加工作台。"], ["购物车和订单", "按自提、到家、快递结算，显示预计送达及售后入口。", "沿用支付和订单号。直播单写入原线上订单，核销店、归属店和主播分开记录。"]]], ["head", "旧入口怎样处理"], ["p", "原首页上的会员、积分兑换、红包、签到和领券须保留可达入口。旧分享链接、二维码和收藏按原参数跳转。已停活动要说明原因。原型中未展开的老业务，正式版仍接原功能。"], ["check", ["共同验收", "用升级前已有的会员、券、购物车、待提订单分别登录检查。旧链接进同店同规格，旧订单仍可核销或售后，普通会员看不到店员操作。"]]]}, {"title": "原后台和新页面怎么连起来", "short": "联调与切换", "links": ["listing", "templates", "studio", "merchant", "admin", "analytics"], "sections": [["p", "开发先对照第 16 章的现有菜单。原系统能用的接口继续调用，缺字段才扩展。第 17 至 21 章用于界面对图，第 29 章用于店员试播。以下为建议实施顺序。"], ["table", [["谁先操作", "后端保存什么", "下游看什么"], ["总部与区域", "店铺管理维护区域、所辖店和账号授权。页面装修保存模板、版本及生效门店。", "各店只读本店有效版本。区域改图不改商品价格，门店单独改过的内容需预览差异再覆盖。"], ["商品与营销", "复用总部商品源及门店规格。分别设置本店售卖、全国快递、直播可提店、活动及券的适用和排除条件。", "卡片、详情、购物车、支付前使用同一试算结果。收银同步失败不显示已同步，无法共用的券限制渠道。"], ["直播与分享", "场次记录开播方、观看范围、商品清单、主推款及逐款提货店。分享携带原店和场次。", "分享返回原场，失效给提示。总部场可选全部或指定店，区域场限辖区，员工场限本店。"], ["交易与门店", "支付成功落原订单。保存来源、价格快照、实付、券流水、库存预留和提货店。", "门店按权限接单、打单、核销或配送。取消退款同步释放库存并按规则退券。重复回调不重复扣减。"], ["复盘与对账", "订单保存区域、归属店、履约店、主播、配送员工、核销或送达时间。", "按订单号查本场与往期、门店及区域。跨店核销只算一笔销售，实际履约和补贴另计。"]]], ["head", "先试两店，再扩大范围"], ["p", "建议先给绿都店开启新版，碧海店对照。首轮核对会员和商品，次轮联调一笔直播自提单与一笔到家单。发布前保存旧布局版本，回退只切页面配置，已收款、已发券、待履约记录继续有效。"], ["check", ["开发回执", "逐项写明沿用、改造或新增，附现有接口、补充字段、负责人、排期、报价和验收证据。外部依赖分列，原型通过不能替代真机联调。"]]]}, {"title": "本店转盘怎样发券、打折和免单", "short": "奖池与折扣", "links": ["contactdesk", "welfare", "coupons", "cart"], "sections": [["p", "在「企微福利设置」先选店，再配 1 至 5 个奖项。每项单独填中奖概率与总份数。设置每人可抽次数、最多中奖次数和奖券有效天数，保存后预览。各店分别核算。"], ["table", [["奖项类型", "运营选择", "顾客怎么用"], ["优惠券", "每项从本店可用券中选一张，核对门槛、券期和余量。", "中奖后进券包，按模板条件及本店抽奖限制使用。"], ["类目折扣", "选大类，可继续选子类。用整个范围，或看图勾选其中几款，再填折扣。", "整类按类目编号匹配，指定款按已勾规格编号匹配。符合条件的所有件数参与。"], ["单品折扣或免单", "先筛大类、子类，点一款的图片和规格。折扣另填几折。", "同一单只优惠此规格一件，其他数量照常计费。"], ["整单免单", "填本单商品最高抵扣金额，明确展示上限。", "只抵合格商品款，不返现金。正价商品 38 元，上限 30 元，仍付 8 元及应付运费。"], ["积分", "填写每份积分。", "发到本人积分明细，按抽奖记录号去重。"]]], ["head", "算给双方看"], ["p", "在「蔬菜豆制品」只选金针菇和大白菜，设 8 折。两份金针菇共 5 元、大白菜 2.40 元、土豆 1.98 元，优惠 1.48 元。土豆不参与。仅中奖店小程序到家或自提可用，一单一张，排除特价和活动品。"], ["head", "概率与发奖"], ["p", "各项概率合计不能超过 100%。余量用完的概率转到未中，不提高其他奖项概率。全部发完或已达限中次数就停抽。开新一期才重置机会。正式版由服务端校验、扣名额、发奖和对账，重复请求只发一次。"], ["check", ["共同验收", "整类、子类、指定两款分别试。跨店、改活动和刷新后核对已领范围。免单不抵运费，已用券不可再抵，退款按原订单退券。"]]]}, {"title": "分类小图标和会场底栏怎样设置", "short": "分类与底栏", "links": ["catflags", "category", "fairadmin", "fair"], "sections": [["p", "分类小图标用来提示顾客哪些商品值得看。鲜价日底部五个入口用于跳转。两处分别按门店发布，改其中一处不改变另一处。"], ["head", "分类小图标"], ["p", "「商城首页 → 分类导航 → 设置分类小图标」或左侧「分类小图标」。先选大类，再核对每行图片与匹配结果。可手动指定、隐藏或恢复自动。应用时选本店、区域或多店。"], ["table", [["位置", "规则", "样式和点击"], ["顶部分类图", "按已有类目编号取图。没有专图时取当前渠道可售商品图。", "上传素材应为方图，414 宽显示约 48 像素。点击切换当前大类。"], ["左侧分类名", "先看手动设置。自动按主题、会员推荐、上新、热卖和有效优惠依次判断。", "白色火焰、新、惠配 #FF3845 底，皇冠配 #512714 底。图标约 15 像素，离文字 3 像素。"], ["商品变更", "按本店上架、库存和活动重算。同类自动图标只保留一个。缺少匹配时留白。", "图标不授予折扣或会员资格。点击图文均筛选本组商品，空活动组隐藏。"]]], ["head", "鲜价日底栏"], ["p", "1. 打开「鲜价日设置 → 底栏导航」，选择五个入口中的任意一个。改 1 至 6 字名称，上传或恢复图标。建议用 216 × 216 透明 PNG，支持 JPG、PNG、WebP，最大 2 MB。"], ["p", "2. 选择会场分区、商城内页或指定商品。按图片、品名和规格核对跳转，查看手机底栏预览。目标在某店不可用时，先换目标或移出该店。"], ["p", "3. 点「只应用底栏」保留各店主图、分区和商品。整套会场都要更新时再用「应用到区域 / 门店」。按活动、店、位置保存名称、素材、目标类型、编号和版本。"], ["check", ["共同验收", "只给绿都店改第二项名称、图片和目标商品。顾客点击后进入该店此规格，另四项不动。切到碧海店核对仍是原底栏。"]]]}];
+ const chapters=[{"title": "便民欢商城二期运营与开发手册", "short": "使用指南", "links": ["home", "branches", "studio", "fairadmin"], "sections": [["p", "改版先读第 30、31 章。第 16 至 22 章对照原后台和前台样式。第 23 至 34 章含直播、企微、抽奖、分类、底栏与会员折扣。金额与活动均为演示。"], ["table", [["任务", "原型入口", "要核对的结果"], ["开新店、铺货", "门店与区域、商品上架", "按价格来源取价，库存不串店。"], ["调整首页", "首页装修、首页模板、图片热区", "图、商品、跳转目标与发布名单一致。"], ["更换活动", "鲜价日设置、超值活动", "一个控制陈列，一个设置促销价。"], ["直播卖货", "直播中控台、同步区域", "逐店预览首场，再按商品查可提门店。"], ["线上线下用券", "优惠券设置、收银互通", "同一张券不能被两端重复使用。"], ["新单与配送", "店员工作台、店员配送", "一人领配货，送达者单独计补贴。"], ["处理超时", "我的订单、优惠券设置", "查送达时间、客服入口与补贴券。"], ["核对补贴", "配送设置与补贴", "按送达日期和员工核对应计金额。"], ["查看数据", "商城经营分析、直播中控台", "筛选区域与门店，按场次查往期成交。"], ["配置企微", "企微福利设置、门店企微福利", "核对群码、客服码和分享后进入的门店。"]]], ["head", "怎么用这份原型"], ["p", "电脑用左侧菜单，手机点首页右上角的三个点。「开发标注」查看当前页规则和配色，手册标题下可打开对应页面。"], ["head", "本次交付的边界"], ["p", "导出副本保留页面和业务配置。演示订单、店员名单和补贴明细不随文件发送。"], ["p", "文中的接口名称是建议，供两方评估。账号权限、真实直播、定位、支付、门店收银、打印机及补贴发放需另行开发或联调。原型通过不等于生产验收通过。"], ["check", ["交付版本", "2026 年 12 月 12 日。用配套原型与本版手册共同评审，新增范围、工期和报价由双方确认。"]]]}, {"title": "门店与商品怎样分开管理", "short": "开店与铺货", "links": ["branches", "listing", "templates"], "sections": [["p", "总部只维护一次商品资料。以同一款红提为例，绿都店可卖 11.80 元，大关城市花园店可卖 12.50 元，碧海店可暂停日常销售。调整一家店不应覆盖其他店。"], ["head", "运营操作"], ["p", "1. 在「门店与区域」新增筹备店。填写门店名、运营区域、所在城市、地址和定位。运营区域决定哪个中心管理它，城市用于顾客找店。"], ["p", "2. 复制已有首页或使用初始排版。新店库存从零开始，日常商品默认下架。在「商品上架」按店核对价格来源、库存及上下架，再预览并启用门店。"], ["p", "3. 区域批量铺货先选范围，检查店名和件数。到家与自提用本店货架，全国快递另设开关，直播按场次独立选品。"], ["table", [["角色", "可管理内容", "服务端必须拦截"], ["总部", "商品源、区域和可授权门店", "用装修批量改写各店实物库存。"], ["区域运营中心", "辖区门店、活动与本区直播", "越区勾店、用他区账号发布内容。"], ["店长", "本店货架、自播、配送和核销", "跨店改价、查看别店员工明细。"], ["店员", "本店履约、单独授权的自播", "借用别人的身份接单或确认送达。"]]], ["head", "开发约定"], ["p", "商品规格编号 skuId 全局唯一。门店编号 storeId 不随改名变化。regionId 关联运营区域，cityCode 用于查找门店。按 storeId 与 skuId 保存门店价、可售量、上架开关和版本。"], ["p", "建议用 GET /stores 查询授权门店，用 PATCH /stores/{id}/items 修改指定商品。批量提交要逐店验权并返回成功和失败原因。生产环境须从登录身份推导权限。"], ["check", ["共同验收", "新店复制贵阳模板后应无可售库存。只给该店上架一款商品，切回原店检查价格和数量未变。将门店调区后，历史订单仍保留原归属。"]]]}, {"title": "首页装修、图文货架与热区", "short": "首页模板", "links": ["home", "templates", "hotspot"], "sections": [["p", "排版、内容和商品资料由三个入口分别维护。只想统一各店首页结构时，在首页装修同步顺序与显隐。要统一某块内容时，进对应模板选店发布。"], ["head", "运营操作"], ["p", "1. 在「商城首页」右侧拖动模块或用箭头排序，调整显隐。点「保存排版」保存本店，点「应用排版到门店」核对名单。到家和自提共用排版，快递单独装修。"], ["p", "2. 打开「首页模板」修改内容。先看新人和老客预览，再点「应用到首页」。可选本店、本区、所有营业店或指定多店。历史版本先还原到编辑区，再确认应用。"], ["table", [["模块", "运营能改什么", "顾客看到什么"], ["今日精选", "各格标题、标签、商品和顺序", "主品没货时按备选补位，无货隐藏。"], ["新老客活动", "按规格设新人折扣或直减，按等级设会员价和签到条件。", "商城首单后进入会员精选，详见第 34 章。"], ["区域图文", "地区标题、横幅、商品及图文跳转", "同一排版可显示本地不同货架。"], ["图片热区", "上传图，在图片上画框并看图选商品", "点不同商品图进入对应商品详情。"], ["推荐瀑布流", "模块位置、显隐和活动入口", "两列商品和活动海报，向下继续加载。"]]], ["head", "开发约定"], ["p", "模板存模块编号、顺序、显隐、图片、跳转类型及目标编号。热区按图片原始宽高保存相对坐标。预览与发布用同一套裁切方式，替换图片后重新校验边界与目标商品。"], ["p", "建议用 POST /pages/preview 返回每店可售数、无效目标和冲突版本。POST /pages/publish 接收版本、目标店清单与同步字段。保留历史和操作人，不用源店售价覆盖目标店。"], ["check", ["共同验收", "把同一张图上的两个热区分别指到红提和苹果。手机宽度下点击核对。红提未上架的店应被提示或禁止应用，未勾门店应保留原图。"]]]}, {"title": "月中鲜价日怎样换图、换品和同步", "short": "鲜价日设置", "links": ["fair", "fairadmin", "listing"], "sections": [["p", "贵阳片区做周末水果活动，清镇继续使用原来的会场。改会场图和选品即可保留各店独立售价，无需改商品库原图。"], ["head", "运营操作"], ["p", "1. 在「月中鲜价日」右侧点「编辑月中鲜价日」，或从后台进「鲜价日设置」。先在预览上方选一家门店作为编辑样板。"], ["p", "2. 点「替换主图」。建议 820 × 740 像素，顶部给导航留白。可上传 8 MB 以内的 JPG、PNG 或 WebP。查看左侧真机比例预览。"], ["p", "3. 点分区，修改名称，点「选品与排序」。用缩略图、名称、规格确认商品。在商品行点「换图」只改该商品的会场展示图。点「恢复默认」回到商品库图。"], ["p", "4. 点「应用到区域 / 门店」。可一键选本店所在区域，或先清空，再筛选区域勾店。检查底部完整名单、分区数和可售件数，确认后切店复核。"], ["table", [["操作", "同步到所选门店", "保留不动"], ["替换主图", "会场顶部画面", "其他页面横幅、商品库主图。"], ["重新选品", "分区名、选品规则、商品顺序", "每店售价、库存和上架状态。"], ["某商品换图", "当前会场中该规格的展示图", "同款在详情、其他活动的图。"], ["只应用底栏", "五个入口的名称、图片和目标，详见第 33 章。", "会场主图、分区、选品和单价。"]]], ["head", "开发约定"], ["p", "按活动、门店和版本保存头图、分区、排序及按 skuId 绑定的展示图。自动模式按店选货，手选模式过滤未上架和缺货品。空分区隐藏，无可售商品的门店不能发布。图片文件去重，改图时更新引用。"], ["check", ["共同验收", "将贵阳五店主图同时换掉，清镇不变。把红提换成苹果，不能沿用红提图。随后只恢复绿都店的默认图，其他四店仍使用活动图。"]]]}, {"title": "哇！超值与新人促销怎样计价", "short": "超值活动", "links": ["wow", "wowadmin", "deals", "cart"], "sections": [["p", "「月中鲜价日」管理会场陈列。「超值活动」管理活动价和档期。商品在详情、购物车和结算页的金额要能对上，海报上的字不能决定顾客实付。"], ["head", "运营操作"], ["p", "1. 打开「超值活动」，选择样板门店和档期，填写标题和副标题。在商品行配置活动价及卖点。主推商品支持换图和改标题，最多设四个自定义分区。"], ["p", "2. 预览顶部主推大图、横向商品小图、分区和降价列表。点「应用到本店」或「应用到门店」。批量发布会带活动价，请先确认其他门店能接受该价格。"], ["p", "3. 在顾客端点「哇！超值」，切换主推款、进详情、加购。回到会场和购物车，检查同一商品的日常价、到手价和节省额。"], ["table", [["情况", "演示处理", "运营复核"], ["本店日常价 9.90 元", "活动价 5.99 元，立省 3.91 元", "节省额由价格计算。"], ["另店日常价 5.50 元", "不套用 5.99 元活动价", "无有效价差时跳过。"], ["主推款在另店无货", "取该店可售商品并重置主推素材", "不能让旧图指向新品。"], ["新人价低于活动价", "按更低有效价成交", "特价商品不再叠商品券。"]]], ["head", "开发约定"], ["p", "建议用 POST /pricing/quote 统一试算。传门店、渠道、规格、数量和活动版本。返回日常价、成交价、优惠来源、有效期及不可用原因。金额按分计算，优惠与库存都要在支付前再校验。"], ["p", "活动到期、切店、切规格或新人资格变化，提示顾客确认新价格。正常货架活动仅用于到家、自提。直播价和全国快递单独取价。"], ["check", ["共同验收", "新用户与老用户各走一次。检查活动区间外、门店无价差、库存归零时的显示。确认运费券最多抵扣实际配送费。"]]]}, {"title": "总部、运营中心与门店怎样同时开播", "short": "直播分场", "links": ["studio", "sync", "branches", "live"], "sections": [["p", "本版按一个运营区域对应一个运营中心演示。每个中心可自行选择参与店，各店也能独立开播。首页优先展示本店直播，其次是已参加的区域场，再到已同步的总部场。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」选择区域，也可细选区域内的门店。点「保存总部同步范围」。全选模式可含新增门店，指定名单只覆盖已选门店。"], ["p", "2. 在「直播中控台」选贵阳运营中心，点「选择参与门店」。可选本区全部营业店，或按名称、城市、编号筛选后指定门店。保存后立即生效，下场沿用，可再调整。"], ["p", "3. 需要自播的店在「单店自播」搜索并选店，也可在「门店与区域」进入门店自播。各场分别改标题、选商品、设价格、开播和下播。在「同步区域」点「按店预览」核对。"], ["table", [["同一时间", "首页首场", "场次结束后"], ["绿都店自播且参加贵阳场", "绿都店自播", "贵阳仍开播就接回贵阳场。"], ["大关城市花园店参加贵阳场", "贵阳运营中心", "区域下播后接已同步的总部场。"], ["碧海店未参加贵阳场", "已同步的总部场", "没有直播再找可见回放。"], ["未同步且本地未开播", "优先本店或本区回放", "无回放可约下场，无内容隐藏。"]]], ["head", "开发约定"], ["p", "频道区分总部、运营中心、门店。保存归属编号、场次编号、总部覆盖区域、区域参与店、名单模式和版本。每场独立记录主播、货架、价格、福袋、回放。参与店与可提店分别保存。"], ["p", "建议用 GET /live/visible 按当前门店返回有权观看的场次。所有正在直播的场次优先于回放，同类按本店、本区、总部排序。指定名单不自动纳入新店。"], ["check", ["共同验收", "按上表同时开三场，逐店核对。依次结束绿都店和贵阳场，绿都店首页应先回贵阳、再回总部。未选店不得进入该区域场。"]]]}, {"title": "边看边买与门店核销", "short": "直播交易", "links": ["listing", "studio", "live", "orders", "merchant"], "sections": [["p", "总部能跨区选提货店，区域场只能在参与店中选，门店自播暂按本店自提演示。能看到直播的顾客，仍需查看每款商品的实际可提范围。"], ["head", "运营操作"], ["p", "1. 在「商品上架」进入直播货架，选频道和商品，设置本场是否上架及自提门店。总部直播独立选品，店员自播仅选本店在售有货款。未营业或库存不足的店不能接新预留。"], ["p", "2. 主播在便民欢小程序内开播，场控推讲解卡、调本场价、开秒杀或发福袋。顾客点分享卡返回同一场，看购物袋并在本商城下单。下播后可设置回放。"], ["p", "3. 顾客选择提货店，授权定位时优先显示附近可提店，拒绝时手动查找。支付后出示提货码。实际门店进「门店核销与打单」查验，核对商品后完成交付。"], ["table", [["场景", "库存与订单", "不得发生"], ["绿都店预留红提一份", "可售量减一，保存原提货店和成交价", "其他店同时扣减。"], ["碧海店在允许名单且有货", "释放绿都预留，扣碧海库存并记核销店", "按碧海日常价重新收款。"], ["未授权店、目标店缺货", "拒绝换店，原预留仍有效", "先释放再发现无法提货。"], ["两个店同时扫同一码", "只允许一次成功，返回核销凭证", "两张核销单、两次扣库存。"]]], ["head", "开发约定"], ["p", "建议 POST /live/orders 保存 channelId、sessionId、skuId、实付、价格版本、可提店快照、预留店和来源。多商品同单取可提店交集。提交时重验价格、秒杀名额和库存，变价须重新确认。"], ["p", "POST /pickup/verify 应在一个事务中校验提货码、订单状态、实际店、权限、券范围与库存，再转移预留、登记核销。订单归属与履约门店分列统计，退款单禁止核销。"], ["check", ["共同验收", "付款后调整参与名单，已付订单仍按原范围处理。门店自播订单去别店必须被拒绝。真实推流、录制和分享需用两台真机及中控验证。"]]]}, {"title": "优惠券与线下收银怎样共用", "short": "优惠券互通", "links": ["admin", "coupons", "pos", "checkout"], "sections": [["p", "先用一张两端通用的满减券试点。商城与门店收银共用同一张券的编号和状态，核销一次后另一端不可再用。先约定由哪一方保存最终券状态。"], ["head", "运营操作"], ["p", "1. 在「优惠券设置」选主动领取、商城首单或直播福袋，配置发放总量、使用渠道和门店。指定门店保存本次名单，全部门店模式包含新店。"], ["p", "2. 选券型和商品范围，设领取当日、次日、延迟或固定日期生效，再选每天或每周及时间段。确认预览后发券，切换到其他区域验证领取与使用限制。"], ["table", [["券型", "核对方法", "示例与限制"], ["满减、阶梯满减", "只算符合条件的商品金额", "满 49 减 4，满 79 减 8，取最高可用优惠。"], ["折扣、兑换", "校验折扣上限、指定规格", "兑换券只抵符合规则的商品。"], ["第 N 件折扣、买赠", "同款数量需达到规则要求", "买二赠一需要加购三件。"], ["配送费券", "只用于外卖，最多抵实际运费", "3 元券抵 2 元运费，最多省 2 元。"]]], ["head", "开发约定"], ["p", "联调前双方交换会员、门店、商品规格、券模板、券实例和原单号的对应表。规则带版本，已领券保留发放时规则。推荐按试算、锁定、核销、解锁、撤销和日对账分别提供能力。"], ["p", "POST /coupons/redeem 使用唯一请求号，重复请求返回原结果。超时先查状态，避免二次核销。撤销关联原交易，记录原因。对方不支持的规则应限制渠道或阻止发布。"], ["head", "与门店参考界面的差异"], ["p", "原型按主动领券每人每模板一张、每单用一张、关闭转赠和叠加演示。每月周期、多张共用、每日张数、转赠、充值返券等需收银方确认字段与可用能力后再定范围。"], ["check", ["共同验收", "小程序领券，门店核销，再回商城重复使用应失败。撤销后查券状态与流水，过期券不得重新可用。"]]]}, {"title": "订单打单与本店员工接单", "short": "订单履约", "links": ["merchant", "dispatch", "labor", "orders"], "sections": [["p", "门店完成拣货后，外卖订单进入本店的待配送列表。A、B、C 均可见，谁先用本人账号接单就由谁负责。店长可改派，顾客不需要重新下单。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选本店。绑定员工账号编号和姓名，启用配送权限。设本店每单金额。向其他店应用补贴只复制单价，不复制员工。"], ["p", "2. 从店员工作台或门店端接单拣货，核对小票，点「完成拣货」。员工在「店员配送」点「立即接单」。也可点「生成演示单」直接试接一笔。"], ["p", "3. 切到其他账号检查任务已被接走。接单员工送到后点「确认送达」。如途中换人，店长选择改派对象并填写原因，也可退回待接列表。"], ["table", [["订单类型", "门店操作", "完成条件"], ["员工配送", "接单、拣货、本人认领、送达", "最终配送人确认，生成一笔补贴。"], ["外部骑手", "交给外部骑手，跟踪配送", "完成送达，不产生本店员工补贴。"], ["门店自提", "备货并查验提货码", "核销成功，不能重复扫码。"], ["全国快递", "选可寄商品，按发货与签收处理", "订单完成，不进入员工待配送池。"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/claim 从登录信息读取员工与门店。只更新门店一致、状态待配送、无人接单且版本相符的记录。仅一行成功才算接到，其他人收到已接单提示。"], ["p", "确认送达时校验当前配送人。退回、改派、异常都保留原负责人、操作人、时间及原因。接单前只展示大致区域。接单自动打单按订单号去重，打印失败可重试，补打要留次数。"], ["check", ["共同验收", "模拟打印机离线，订单应保留。恢复后重试小票。两个员工同时接同一单，限一人成功。员工在途时不得直接停用其账号。"]]]}, {"title": "员工补贴怎样计算与核对", "short": "补贴结算", "links": ["labor", "dispatch", "merchant"], "sections": [["p", "补贴按最终配送人确认送达的有效单计算。示例设为每单 3 元，实际金额由各店设置。顾客支付的配送费单独记录，免运费也可以给员工计补贴。"], ["head", "店长与财务操作"], ["p", "1. 在「配送设置与补贴」选择门店，按送达日期、店员和结算状态筛选。先对员工汇总，再核对订单号、送达时间、锁定单价和金额。"], ["p", "2. 选择待结算记录，确认笔数和总金额后点「模拟结算」。遇到未结异常单，在门店订单详情填写原因后冲销，保留原始记录。原型不打款。"], ["table", [["订单举例", "员工归属", "应计金额"], ["A 接单后门店调价至 4 元", "A 送达，沿用接单时的 3 元", "3 元"], ["A 按 3 元接单，店长改派 B", "B 送达，只给 B 计一单", "3 元"], ["订单退回，C 按新价重接", "C 送达，按重接时单价", "4 元"], ["外部骑手或未送达", "无员工补贴", "0 元"], ["上述前三笔均有效", "三人合计三单", "10 元"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/complete 在同一事务中更新送达状态和补贴明细。明细以订单号唯一，保存门店、员工、单价快照、送达时间、状态和结算批次。重复送达不能重复入账。"], ["p", "POST /settlements 接收本店待结算明细编号和幂等号，重新校验状态与合计。补贴汇总按有效明细求和。已结算后发生退款或投诉，建议走单独调整记录和审批，规则由财务确认。"], ["check", ["共同验收", "让 A 接单后改价，再改派 B。A 应计零，B 只得原单价一次。冲销未结记录后再筛选，应计金额减少，历史仍能查询。"]]]}, {"title": "开发联调与上线验收", "short": "联调清单", "links": ["sync", "fairadmin", "pos", "dispatch"], "sections": [["p", "先以贵阳两家参与店和一家未参与店做试点。每个场景记录门店、账号、时间、版本、输入、预期、实际结果和截图。缺少实机或外部回执时标为待联调。"], ["head", "开发交接"], ["p", "以下是建议接口和约束，开发可复用现有命名。配置提交须带来源、目标门店、版本和操作编号。服务端校验权限与版本，返回每店结果及失败原因，不能静默跳过。"], ["table", [["联调项目", "双方要做的动作", "通过标准"], ["门店配置", "跨区尝试发布，分别修改图和售价", "越权被拒，未选门店无变动。"], ["门店直播", "同时开总部、区域、门店三场", "逐店首场与切换顺序正确。"], ["音视频", "真机开播、分享、断网重连、回放", "回原场，回放不沿用过期秒杀。"], ["订单库存", "并发抢最后一件，重复支付回调", "不超卖，订单、库存各更新一次。"], ["跨店核销", "两店同时扫码，目标店再模拟缺货", "仅一次成功，失败不丢原预留。"], ["收银共券", "线上领、线下用、重复核销、撤销", "两端券号、状态和金额一致。"], ["外卖履约", "断开打印机，换账号抢单与送达", "可重试，只有一名配送人计费。"], ["补贴结算", "重复提交、冲销并导出对账", "明细与汇总一致，不能重复结算。"]]], ["head", "评审会上需要确认"], ["p", "运营确认一个区域是否有多个运营中心、门店自播是否允许跨店提货、名单是否每场重选。当前演示为一地一个中心、单店自播本店提货、参与名单沿用到下一场。"], ["p", "开发确认小程序真实音视频能力、并发目标、回放存储和费用。收银方确认券账归属、支持的券型和故障补偿。财务确认补贴单价、结算周期、送达凭证及退款调整规则。"], ["check", ["上线依据", "本手册是需求评审稿。真实设备、实机支付与外部系统联调通过后，再把验收记录、正式报价、运维费用和交付日期写入双方确认单。"]]]}, {"title": "店员开通、新单提醒与配货", "short": "店员工作台", "links": ["labor", "me", "staff", "dispatch"], "sections": [["p", "顾客付款后，绿都店三名在岗店员都能看见新单。A 点「我来配货」，B、C 能看到任务已有负责人。A 配齐后，B 可以认领配送。配货和配送各记一次负责人。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选店，填写姓名和微信会员编号。启用店员账号，按人开关新单提醒。需要直播的店员另开权限，见第 14 章。"], ["p", "2. 用本人账号进「我的 → 店员工作台」。点「订阅微信提醒」模拟同意，然后模拟顾客下单。点「绿都店，陈女士下单啦！」查看订单。测试完整链路时，从商城购买商品并模拟支付。"], ["p", "3. 认领后按名称、规格和数量核对商品，配齐后点「完成配货」。顾客信息按岗位展示，通知不带电话、门牌和提货码。模拟单仅用于演练，不扣真实库存。"], ["table", [["情形", "店员看到的内容", "处理方式"], ["未订阅或没收到", "待配货列表和未处理单数", "仍可认领，前台恢复时补拉。"], ["同事已接或已退款", "配货人或订单已关闭的提示", "禁重复接单。店长可退回重派。"], ["已完成配货", "外卖待配送、自提待提、快递待发", "配货人不自动领取配送补贴。"], ["直播提货单", "统一预留后进入提货码流程", "不进入普通配货池，避免重复占货。"]]], ["head", "开发约定"], ["p", "POST /staff/bind 关联会员、任职门店和工号。按支付回执创建任务，以订单号、员工、通知种类去重。进入工作台、点击消息、提交配货时均复核身份和状态。"], ["p", "POST /picks/{id}/claim 仅允许一人更新待接单状态。按规格记录应拣量、实拣量、配货人和时间。打印失败单独重试。转派前暂停原任务，保留历史，重置勾选。"], ["p", "微信订阅消息需本人授权。一次性授权按一条通知处理，开发须核实账号是否有适用模板。正式版应保留站内待办、重试记录和无人接单告警。"], ["check", ["共同验收", "A、B 同抢一单，仅首人成功。调到别店、账号停用或退款后，从旧消息进入不能操作。完成配货一次只能生成一个配送任务。"]]]}, {"title": "顾客看配送进度、取消与领取超时券", "short": "外卖超时", "links": ["orders", "staff", "merchant", "admin", "coupons"], "sections": [["p", "顾客在「我的订单」只看进度和时间，不展示员工姓名、位置或路线。结算时明确预计最晚送达时间、超时补贴条件和金额。示例为即时单 30 至 45 分钟送达。"], ["head", "同一笔外卖订单"], ["table", [["时间或状态", "顾客能做什么", "门店和系统怎么处理"], ["10:15 已付款", "看到预计 11:00 前送达，可取消退款。", "待接单。取消成功后退券、回补库存，关闭待办。"], ["门店首次接单", "看到已接单或配货中，取消须联系客服。", "记录首次接单时间，重派不恢复自助退款。"], ["10:43 配送中", "看到预计还有 17 分钟。可催单或提交取消请求。", "店员确认送达，客服待处理列表保留诉求。"], ["11:10 仍未送达", "「我的优惠券」收到 3 元超时券。", "宽限 10 分钟，按原订单只补一次。"], ["送达或发生争议", "看送达时间和客服回复。", "员工补贴与顾客补偿分别核算。"]]], ["head", "运营操作"], ["p", "1. 「优惠券设置 → 到家超时补贴」选择门店，设置开关、分钟数、金额和有效期。示例为超出承诺时间 10 分钟，也可选 15 分钟或自定义。新配置只对新单生效。"], ["p", "2. 订单中点「模拟超时」，查看券包和原单号。示例券限本店下一笔外卖抵商品款，7 天有效，特价商品除外。达标前取消、退款不补，已发券暂按继续有效处理。"], ["p", "3. 接单后点「联系客服」。门店在「客服待处理」回复。申请取消不会直接退款，正式版由有权限的客服核实备货与配送状态后执行退款并通知顾客。"], ["head", "开发约定"], ["p", "下单保存承诺时间、宽限、券规则和版本。预约单以预约时段结束为准。服务端定时扫描未送达单，送达事件再补查一次。用原单号和补贴类型去重，失败可重试。"], ["check", ["共同验收", "同时发起取消与接单，只能一方成功。分别在宽限前、达到时、送达后重查，核对不漏发、不重复。自提、快递、直播提货单不补外卖券。"]]]}, {"title": "员工开播、回放与下场预约", "short": "回放与预约", "links": ["studio", "sync", "labor", "staff", "live"], "sections": [["p", "总部、运营中心和门店分别管理场次。先确认谁有开播权限，再看这家店是否已有直播。直播覆盖店、直播商品提货店、主播所属店分别记录。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」内逐区勾店，运营中心在「选择参与门店」内选本区门店。两份名单互相独立。「配送设置与补贴 → 店员账号」按人开启本店开播权限。"], ["p", "2. 店员用本人账号进工作台。已接收总部场就看到「总部直播中」。没有上级实播覆盖且本店空闲，有权限的人才能开本店场。总部中控与员工端分角色管理。"], ["p", "3. 进「直播中控台 → 回放与预约」，填写下场主题、北京时间，发布预告。下播后有录制素材时默认发布回放，也能关闭自动发布，审核后再上架。"], ["table", [["状态", "顾客首页与直播间", "权限与提醒"], ["正在直播或暂停", "按本店、区域、总部看直播。", "暂停保留场次，其他店员不能抢播。"], ["员工先播，上级后覆盖", "保留本店场，结束后再跟播。", "仅本人在员工端结束，后台保留记录。"], ["无人直播，有回放", "继续看上场，能预约下一场。", "可选开播时或提前 5、10、30 分钟。"], ["仅有预告", "显示主题和开播时间。", "可取消或修改提醒，改期须重新约。"], ["暂无内容", "隐藏首页直播栏。", "无录像不能显示虚假回放。"]]], ["head", "开发约定"], ["p", "开播时服务端校验员工、门店、直播权限、冲突和场次版本，记录实际主播。实播中先完成交接再停号。回放转码完成且审核通过后方可见，回放不可参加已结束的福袋和秒杀。"], ["p", "按会员、场次、门店保存预约。开播前复核范围、取消状态和授权。提前提醒与实际开播按授权额度发送，不能把一次授权用两次。排期不会自动开启摄像头。"], ["check", ["共同验收", "总部勾选和移除绿都店各试一次。A 有权限、B 无权限，核对按钮和后台校验。下播后能看回放，取消预约不再提醒。改期、停播、无录像分别验证。"]]]}, {"title": "直播福袋与优惠券排除规则", "short": "福袋与用券", "links": ["admin", "studio", "live", "coupons", "cart"], "sections": [["p", "每轮福袋送券或积分。原型模拟一人中奖，正式开发前核定预算、开奖和补发规则。"], ["head", "运营操作"], ["p", "1. 先在「优惠券设置」选择「直播福袋」，设置有效期、渠道、适用门店和排除范围。中控只列出覆盖所有参与门店且仍能发放的小程序可用券。"], ["p", "2. 中控或主播端选择奖品、份数和倒计时。开奖后券进券包，积分按自然年清零。赠分与消费每 100 元积 1 分分开记账。"], ["p", "3. 默认排除特价。活动、类目、子类和单品可多选，命中任一项不凑门槛、不抵扣。例中每单择优用一张券。"], ["table", [["设置示例", "结算规则", "核对结果"], ["排除活动", "可选新人、会员精选、超值、鲜价日、直播及回放、直播秒杀。", "命中被排除活动，即使按日常价销售也不算。"], ["排除类目与单品", "排除肉禽蛋，再单独排除蓝莓。", "鸡蛋、蓝莓均不能凑满减，其他商品单独计算。"], ["满 50 减 10", "普通商品 40 元，排除品 20 元。", "实付前合计 60 元，合格 40 元，还差 10 元。"], ["再加普通商品 10 元", "合格额达到 50 元。", "只减一次 10 元，商品实付 60 元。"]]], ["head", "开发约定"], ["p", "以场次、福袋轮次和会员号防止重复发奖，开轮锁定券版本和预算。积分流水写入奖励来源、到账和失效时间。失败时记录原因，补发不能重复入账。"], ["p", "计价服务根据活动编号、成交价、类目和规格逐行过滤，结算页返回未参与原因和差额。核销前再试算。收银若不能识别活动或商品明细，先限制使用渠道，禁止按整单总额误抵。"], ["check", ["共同验收", "改模板后老券规则不变。混合购物车只算合格商品，重复开奖只发一份。"]]]}, {"title": "现有后台如何接入二期原型", "short": "后台融合", "links": ["listing", "templates", "admin", "studio", "merchant"], "sections": [["p", "前台按本版原型验收，「我的」沿用便民欢现有会员页。后台保留现有菜单和数据关系，按下表扩展。以下基于登录界面核对，接口、权限和表结构由开发确认。"], ["table", [["现有入口", "已看到的能力", "二期需要增加或调整"], ["商品管理 → 商品列表", "总部商品源、批量铺货、门店商品、自营商品、价格与库存模式。", "增加渠道开关、活动引用、展示图和标签。保留收银绑定。"], ["页面装修", "已有页面设计器、图片、轮播、宫格、精选商品、预览和保存。", "加新人券区、今日精选、瀑布流、热区和直播图标。按店预览和发布。"], ["营销组件 → 营销活动", "邻里拼团、限时秒杀、每周上新，包含门店、档期和库存。", "会场引用活动编号，沿用库存占用规则。新增券互斥判断。"], ["营销组件 → 优惠券", "通用、门店、单品、商城分类、店铺分类。已有满减和折扣。", "保留原适用范围，扩展优惠方式、排除条件、福袋和超时发券。"], ["店铺、用户和权限管理", "门店区域、会员、角色和权限。", "增加运营中心与所辖店、会员与雇员绑定，单独授予开播权。"], ["订单管理 → 线上订单", "有店铺、买家、支付、配送、活动、售后和导出。", "增场次、提货店、核销店、配货人、送达时间、小票及补贴。"]]], ["head", "直播和收银的边界"], ["p", "当前账号菜单未见独立直播中控台，先按新增评估。直播商品引用商城规格，订单回到线上订单。收银接口、视频传输及录制、打印设备分别列出依赖与费用。"], ["check", ["开发反馈", "每行标明可复用项、改造项、新增项、负责人、费用及联调时间。仅看到菜单不能认定后台服务已具备。"]]]}, {"title": "「我的」在原会员页上增加什么", "short": "我的页面", "links": ["me", "orders", "coupons", "staff", "labor"], "sections": [["p", "以现有小程序截图为底稿。按 408 宽标注，单位为逻辑像素。底色 #F8F6F4，白卡圆角 13，卡间距 9。保留老会员账户和已有业务入口，昵称、余额和订单数从服务端读取。"], ["table", [["由上至下", "文字、尺寸与颜色", "点击与数据变化"], ["个人资料", "头像 50，昵称 20 粗体。下行 12 灰字「当前门店 · 绿都店」。", "点店名切换，设置键进个人设置。切店刷新任职和活动资格。"], ["会员等级", "388 × 109 红卡。#D52B20 至 #991711。等级 20，金额用 #FFE9AD。", "显示近 90 天有效消费、单数和升级差额。点「查看权益」查条件。"], ["三项资产", "等分三栏，数字 19 粗体，标签 12。余额、可用积分、优惠券。", "余额查充值，积分查明细，优惠券直达未使用。余额不含赠券面额。"], ["会员码与提货码", "白底双列，图标底框 34，主字 15，说明 12。", "会员码识别身份。提货码只列待自提订单，退款或核销后移除。"], ["我的订单", "五列保留待付款、待发货/自提、待收货、待评价、退款售后。", "角标按本人订单计数，零隐藏。配送中归待收货，备好自提仍归第二项。"], ["店员与常用服务", "有权限才插入工作台。增加本店企微福利。原四列服务下加我的直播、领券中心、配送进度、我的预约。", "店员待办按任职店计数，不能混入个人订单。无权限整行收起。"]]], ["head", "旧功能怎么接"], ["p", "每日红包、签到、充值、地址、收藏、推广、线下订单、物业费等沿用已有页面。原型对部分入口只演示空状态。示例升级条件为满 300 元且 3 单，正式读取既有等级规则。"], ["check", ["共同验收", "切换普通会员和本店员工，比较服务入口与角标。充值后核对本金与赠券，提货后复查码已消失。"]]]}, {"title": "底栏直播入口怎样换图和动图", "short": "直播图标", "links": ["templates", "studio", "home", "me"], "sections": [["p", "运营可在「首页模板」或「直播中控台」打开直播图标设置。两处共用一条配置，修改底栏中间的圆形图片。主播头像、直播画面、首页预告封面和商品主图分别维护。"], ["head", "运营怎样上传"], ["p", "1. 先查看当前门店效果。选本地 JPG、PNG 或 GIF，建议 216 × 216 或 300 × 300 像素，正方形，单张不超过 2 MB，宽高各不超过 4096 像素。"], ["p", "2. 检查圆形裁切。脸和标志居中，四角留空，右上留出状态角标。先在五项底栏中预览播放和文字，再选区域或指定门店，核对店名后应用。"], ["p", "3. 恢复默认时也要选择门店。只恢复所选门店，其他店的图不动。更换图片不改变直播间、开播权限或可提货范围。"], ["table", [["区域", "显示规格", "开发动作"], ["圆图", "直径为屏宽的 11.3%，390 宽约 44，414 宽约 47。边框 1，#FC8C5D。", "居中等比裁切，保留 GIF 帧。加载失败回退默认主播图。"], ["状态角标", "右上红底 #FF3128，白字约 10。直播、回放、预告或直播间。", "读取当前店可见场次。素材中不要写死状态，换店或下播后刷新。"], ["点击区域", "整格宽度占 20%，含圆图和角标。", "进入当前店有权观看的场次。无开播时优先回放，可预约已发布的预告。"]]], ["head", "正式实现"], ["p", "保存素材编号、类型、宽高、版本和目标门店。客户端按版本刷新缓存。上传失败保留原图，换图不影响已分享场次。须用真机验证 GIF 播放与首帧回退。"], ["check", ["共同验收", "给一个区域换动图，再单独恢复一家店。切换首页与「我的」核对。开播、下播后角标变化，点击仍到正确场次。"]]]}, {"title": "首页从上到下怎样排版", "short": "首页分区", "links": ["home", "templates", "category", "hotspot"], "sections": [["p", "以下按 414 宽原型实测，尺寸取整。字号后斜线表示字重。优先用系统中文字体，苹果端用苹方，桌面回退微软雅黑。正文 #171717，页面底色 #F8F6F2，白色商品卡。"], ["table", [["位置与文案", "尺寸、字重与配色", "点击和内容来源"], ["顶部定位和搜索", "顶栏高 120，左右留 8。#FFF9EE 渐变到 #FFE7CA。店名 15/700。", "点定位选店或履约方式。长店名省略，给系统胶囊留空间。搜索限当前货架。"], ["搜索框", "白底高 44，红边 1。搜索键 66 × 35，#E7191D，白字 15/750。", "输入商品名或品类，清空可重搜。无结果提示换词。"], ["新人限时专享", "外框宽 397、圆角 16。#E7191D 至 #FF6128。白字 22/850。", "起价取可购商品最低价。「查看更多」进新人会场。老客看会员价和签到。"], ["横滑商品", "图 100 方，品名 14/750，行高 21，最多两行。现价 17/800，原价 14。", "图文到商品页，加号留在当前页。售罄替换加号，切店重查价格和库存。"], ["新人专享券", "券卡约 209 × 88，金额和门槛在左，有效期和领取键在右。", "领取后进券包，过期或不适用时给原因。运费券只抵配送费。"], ["分类与精选", "分类五列，图 56 方。今日精选四格，分区名 17/700，商品图约 83 × 75。", "分类定位货架。每格可改标题、标签、两件商品和跳转。价格读门店规格。"]]], ["head", "图片热区"], ["p", "按原图宽高比例存左、上、宽、高。目标选择器显示商品图、品名、规格和所属店。换图后复查全部热区，预览可点，顾客端隐藏编辑框。"], ["check", ["共同验收", "用 320、390、414 宽比较同一组长品名和大金额。价格、角标和加号不重叠，底栏不遮最后一行。"]]]}, {"title": "从推荐到商品详情，怎样保持一致", "short": "商品与会场", "links": ["home", "category", "fair", "wow", "detail"], "sections": [["p", "同一规格在列表、详情、加购和结算都读取同一门店、渠道及活动。顾客点图片进入详情，点加号只更新数量。返回保留栏目和浏览位置。以下按 414 宽实测。"], ["table", [["页面", "图文与价格排版", "交互与异常"], ["为你推荐", "双列各宽 194，列距 10，圆角 13。标题 15/750，行高 20。价格 20/900。", "两列按内容自然错落。海报进会场，商品卡进详情。缺图保留原比例。"], ["优惠与余量", "现价 #E7191D。余量文字 #A74808 配 #FFF1D9。加号直径 26。", "新人减免只对符合资格的人显示。余量以可售量为准，售罄不能加购。"], ["分类页", "左栏宽 99，商品图 99 方。品名 14.5/700，价格 16/800。", "切大类重置子类，缺货置灰。相同门店各入口共享购物车数量。"], ["月中鲜价日", "#EB3538 红底，吸顶分区高 55。白卡 396 × 156，图 130，价 21，绿加号 #13CE7C。", "换活动图不改日常价。点分类锚定分区，停用后旧链接提示活动已结束。"], ["哇！超值", "浅底 #F6ECFF。卡 401 × 218，左图六成、右价四成。按钮 #5421AD。", "主推缩略图切换。差额按日常价减成交价，展示有效期。过期提示重新计价。"], ["普通详情", "方图 414。标题 22/800，价 33/800。加购键高 44，#FF5B26 至 #E7191D。", "切规格联动图、价格、库存和券资格。收藏可从「我的」回访。"], ["超值详情", "紫色价带高 85，#722DD1 至 #7B39D3，价格 36/900，标题 18/800。", "保留活动来源，提交前重验。价格变更请顾客确认，不静默按高价扣款。"]]], ["check", ["共同验收", "同一商品逐页比对规格、单位、优惠、实付和库存。海报与商品的点击范围分离。"]]]}, {"title": "直播、订单和店员端各显示什么", "short": "直播与履约界面", "links": ["live", "orders", "staff", "dispatch"], "sections": [["p", "直播开播、分享回流、选品、结算和提货都在便民欢小程序内完成。原型用内嵌样片演示。下表以 414 宽画布为准，视频按设备实际高度铺满。"], ["table", [["界面区域", "文字、配色与布局", "页面逻辑"], ["直播顶部", "顶部高 58，白字。状态红 #F83539，字 11。未加载底色 #1A2822。", "右上角可清屏、还原和预约。福袋置于频道下方，距左 13、距顶 103。"], ["画面下方", "仅一条评论，12 白字。左上福袋带倒计时，右侧点赞、分享。", "购物袋弹层内搜商品、切品类。福袋展示奖品和份数，结束后查券或积分。"], ["讲解商品", "白卡 392 × 78，圆角 12，图片 64 方。价 18/700，#ED3E1F。", "讲解与秒杀保持同一规格。自提标签显示可提门店，点开看距离、库存和门店范围。"], ["顾客订单", "白卡宽 394，商品图 69 方。预计时间框宽 368，底色 #FFF7EE，圆角 12。", "只展示状态、预计时间与剩余时间。接单前可取消，接单后转客服。超时补券见第 13 章。"], ["店员待办", "卡宽 390，圆角 15。提醒标题 18/700，正文 #32231E，配货按钮约高 49。", "点新单到本店明细，逐件勾选。其他人已接或订单退款时刷新，禁止继续拣货。"], ["店员配送", "卡宽 390，按钮 106 × 44，白字 15/750，#FF5827 至 #E7191D。", "本人抢单后其他人不能重复接。送达才计补贴，打单重试和转派不多计。"]]], ["head", "上下层不要互相遮挡"], ["p", "弹层出现时锁住下层滚动。关闭后回到原直播场次。底部输入区避开键盘和安全区，商品卡与购物袋单独响应。"], ["check", ["共同验收", "两台手机分别扮顾客和员工。模拟弱网重入、两人抢单、退款、重复扫码，逐项查订单和账单。"]]]}, {"title": "先用两家门店做出可验收的版本", "short": "开发试做与验收", "links": ["listing", "templates", "me", "cart", "merchant"], "sections": [["p", "选择绿都店和碧海店作样例。先交首页、商品详情、结算和「我的」真机截图，再核对后台订单。图、价、库存、优惠和履约分别核验。"], ["head", "同一商品怎样从后台到顾客端"], ["p", "总部商品源或门店自营商品 → 门店规格 → 适用活动 → 页面装修 → 购物车试算 → 支付快照 → 门店履约。商品名称不能充当关联编号，排骨 500 克与按千克计价的商品必须区分规格和计量单位。"], ["table", [["测试步骤", "运营实际操作", "开发提交的证据"], ["1　价格来源", "选同一规格。甲店跟随收银，乙店授权自主定价。仅改乙店售价。", "两端价源、库存来源、版本和更新时间。收银字段只读。数据失效先停卖再复核。"], ["2　只发一家", "在页面装修选新人区、区域图、推荐或活动，换图选品，预览甲店，仅发布甲店。", "比对两店发布前后。乙店原图原价不变。回滚页面版本不回滚订单。"], ["3　同单用券", "普通商品和排除品混买，分别核对首单资格、活动价和券。", "列明门槛金额、排除原因和实付。原注册天数券与新首单券分开判断。"], ["4　顾客端对图", "同机同门店比对文字、边距、图片比例、色值、按钮及返回位置。", "给出原型与真机同宽截图，注明差异。胶囊沿用微信原生能力，排除演示侧栏。"], ["5　交易与售后", "直播选店核销，普通到家单让两人同时接，接单后测试客服与超时补贴。", "提供脱敏订单号、核销或送达时间、小票状态、券流水及补贴记录。"]]], ["head", "开发怎样看标注"], ["p", "电脑打开原型，点右上「开发标注」，选择区域并定位。字号、尺寸、色值来自当前画布。以 414 宽对图，等比尺寸可按像素值乘 750 再除 414 转为 rpx，安全区另算。"], ["check", ["交付要求", "把尚待确认的收银、推流、订阅和打单能力单列。未完成联调的功能只签界面验收。"]]]}, {"title": "直播中控台怎样查本场和往期", "short": "直播数据", "links": ["studio", "live", "merchant"], "sections": [["p", "先选开播频道，进「数据分析」。本场看在线人数和转化，复盘点「往期场次」，按北京时间选起止日，再点一场。上方指标、趋势、商品、提货门店和 CSV 应始终指向同一场。"], ["table", [["看什么", "统计口径", "运营怎么用"], ["观看与支付", "累计观看按会员或访客去重。观看支付率等于支付买家数除以观看人数。", "多次进房只计一人。支付两单只计一位买家。"], ["流量趋势", "本场看当前在线，往期看峰值。在线、支付订单和金额可切换。", "对照讲解与改价时间，复核点击和成交变化。"], ["交易与售后", "净支付等于支付金额减已退款金额。回放成交记回原场。", "取消未付不算支付。补录退款后刷新历史汇总。"], ["提货与核销", "核销率等于已核销单数除以未全额退款的支付单数。", "按提货门店看待履约量。异店核销另记实际核销店，整场不重复计单。"]]], ["head", "开发与存档"], ["p", "场次编号独立于频道号。新开播生成新编号，保存起止时间、范围、商品版本、成交与核销记录。历史场次和回放视频分开管理，回放下架仍能查账。正式环境应按权限长期留存，按开播日筛选。"], ["p", "原型分「示例场次」与「本次体验」。总部有四场往期样例。体验只统计当前网页内的操作，按首次记录日筛选，刷新会清空。分享只统计点击。"], ["check", ["共同验收", "总部开播下单、跨店核销、下播后开新场。回查上一场，核对金额、核销数及导出文件。换到门店频道不能看到总部账。"]]]}, {"title": "开播设备与直播贴片", "short": "开播与贴片", "links": ["studio", "staff", "live"], "sections": [["p", "总部、区域或有权限的店员在商城内准备直播。顾客看播、选品与下单都在便民欢完成。直播间共用本场货架，开播设备不改变价格、库存和可提门店。"], ["table", [["入口", "运营操作", "开发与验收"], ["手机 / OBS", "手机选前后摄像头和麦克风，点「开始预览」再授权。主播端由「音视频」进入。", "预览默认静音防回声。拒绝授权可重试，关闭窗口后停止采集。"], ["OBS 推流", "建议竖屏 1080 × 1920，30 帧，H.264 视频和 AAC 音频。", "原型只模拟接收。正式按场次发临时推流凭证，验证来流、断线与重连。"], ["直播贴片", "每频道上传一张成稿。建议 1080 × 1920 透明 PNG，支持 JPG，最多 6 MB。", "原比例居中完整预览。JPG 不透明。替换或移除后保存才生效，取消保留原图。"], ["顾客画面", "顶部预约只留小按钮。下方保留一条最新评论和讲解商品。", "默认没有贴片。点清屏收起互动层，保留还原和退出。还原后可继续购买。"]]], ["head", "接入前验证"], ["p", "小程序音视频组件权限需用便民欢实际账号核验。先选一店做真机试播，核查播放延迟、声音、字幕、弱网、回放和并发费用。"], ["p", "OBS 推流说明供技术选型参考。中控台的样片、服务器地址、密钥均为模拟，不能用于正式推流。直播贴片与首页底栏图标分开设置。"], ["check", ["共同验收", "首次打开不申请设备权限。切换频道检查贴片互不影响，上传透明图检查主播、福袋、门店和抢购键未被遮住。"]]]}, {"title": "商城怎样分区域、分门店看经营", "short": "商城经营分析", "links": ["analytics", "branches", "orders", "studio"], "sections": [["p", "打开「商城经营分析」，选择日期、区域、门店和履约渠道。先看净实收和退款，再点区域看门店，切到「按日」找出变化日期。直播成交单独到直播中控台查看。"], ["table", [["筛选或指标", "口径", "核对方式"], ["时间", "按北京时间原支付日归集，含起止日，最长 90 天。对比紧邻的等长上期。", "跨日退款记回原订单支付日。按退款日看资金流需另出报表。"], ["区域与门店", "可搜索门店、编号和区域，多店合看。原型按当前区域归属。", "正式系统保留交易时归属。总部看全量，区域看辖区，店长只看本店。"], ["支付与客单", "支付金额含配送费，已扣优惠。按已支付订单去重，已全退仍计支付。", "客单价等于支付金额除以支付单数，未支付、未付取消和直播订单不计。"], ["净实收", "支付金额减退款金额。外卖到家、门店自提、全国快递按净实收算占比。", "支付 100 元和 60 元，第二单全退。支付 2 单，客单 80 元，净实收 100 元。"]]], ["head", "导出与对账"], ["p", "模拟样本覆盖六家店。本次体验只看当前网页产生的商城订单，刷新清空。两者分开，无数据时显示空白原因。导出含全部分页，按日期、门店和履约渠道汇总，不含顾客个人资料。"], ["check", ["共同验收", "选三家门店，分别查单店和合计。核对支付、退款及净实收与导出一致。新店无订单时不能出现别店的数据。"]]]}, {"title": "优惠券怎样只排除部分子类", "short": "排除子类目", "links": ["admin", "coupons", "cart", "pos"], "sections": [["p", "在「优惠券设置」新建或调整券。到「排除类目」，点大类旁的箭头展开，勾选要排除的子类。小横线表示部分选中。勾大类即可整类排除。"], ["table", [["操作", "哪些商品不参加", "哪些仍能参加"], ["展开水果鲜花，只勾葡萄提类", "红提和青提不计入门槛，也不能用券抵扣。", "苹果和梨仍按其他用券条件计算。"], ["勾选水果鲜花整类", "该大类下的所有商品都排除。", "其他大类不受影响。取消其中一项子类后父类应改为半选。"], ["叠加排除项", "同时排除直播秒杀、肉禽蛋和指定单品。命中任意条件即可排除。", "全部合格行单独计算，重复命中只排一次。"], ["仅限某款商品", "该商品又在排除类目下，或排除后无可用商品。", "保存时说明冲突，运营先改范围。"]]], ["head", "给商城和收银双方"], ["p", "使用统一商品编码及类目父子编号。模板分开存整类、子类、活动和单品，正式多级目录按祖先路径匹配。领券保留当时的券规则版本，调整模板不改老券。"], ["p", "试算、锁券、核销和退券均按同一份明细判断。缺少必要类目映射时标出原因，禁止按整单金额直接抵扣。门店收银无法识别时先限制渠道。"], ["check", ["共同验收", "普通苹果 40 元加红提 20 元，满 50 减 10 的券排除葡萄提类。合格金额只有 40 元，应提示还差 10 元。再加 10 元合格品才可减。"]]]}, {"title": "企微福利怎样分店运营", "short": "企微福利与分享", "links": ["contactdesk", "welfare", "home", "me"], "sections": [["p", "每家店维护自己的活动、门店群和客服号。顾客从首页、「我的」或朋友分享进入，先看店名，再选择抽奖、进群或加客服。三项可分别操作。"], ["table", [["位置", "运营操作", "页面与数据"], ["企微福利设置", "按店名、区域或编号选店。设置开关、活动标题和本期奖池。", "每店独立保存，切换到别店不能带入上一家的客服码。"], ["门店群", "上传本店客户群二维码，填写群名称，点预览核对。", "顾客点进群只看群码。正式版建议有到期提示、满群替换及停用处理。"], ["本店客服", "单独填写客服名称和二维码。建议正方形、保留白边。", "PNG、JPG、WebP 每张不超过 3 MB。缺码显示未配置，不回退到其他门店。"], ["活动抽奖", "每店每期限抽、限中。可配券、折扣、免单、积分，详见第 32 章。", "不要求先分享、进群或加好友。改标题或码图不重置机会。"]]], ["head", "开发与运营交接"], ["p", "正式版按门店和活动期设置起止、额度与规则。服务端锁定资格和奖品，记录中奖、发券、积分及使用流水。原型仅在本机模拟发放。"], ["p", "上传后先用真机确认两张码的对象与有效性。分享页不直接带出码图。导出完整原型副本可能包含已上传的图片，外发前先核对。"], ["check", ["共同验收", "两店分别配置不同码。用好友分享打开第一店后切到第二店，群和客服同时更新。关闭第一店后旧活动入口提示失效，不能串店。"]]]}, {"title": "好友和社群收到什么卡片", "short": "分享与回流", "links": ["welfare", "live", "fair", "wow", "detail"], "sections": [["p", "点商品、活动或直播间的分享按钮，分别预览好友对话与门店群聊。由预览卡片打开接收页。网页版可复制演示链接，不向任何好友或群自动发送。"], ["table", [["来源", "卡片显示", "点击后回到"], ["门店企微福利", "门店、活动标题、抽奖奖品与活动封面。", "原门店的福利页。可参加抽奖、查看群码或添加本店客服。"], ["普通商品", "商品主图、品名、规格和参考价格。", "原店同一商品，重新判断渠道、上架、库存、活动与新人资格。"], ["直播间", "频道名称、直播状态和画面。", "同一场直播，校验频道、场次和门店权限。原场失效时给提示。"], ["购物袋分享单品", "直播商品图片、规格和本场价。", "打开原场购物袋定位商品，重新核对本场价和可提货店。"], ["活动会场", "月中鲜价日或哇！超值的图片与标题。", "同店当期会场，过期时按有效规则重新取数。"]]], ["head", "开发约定"], ["p", "正式小程序按业务类型传门店、活动版本、规格、频道、场次及来源标识。链接不携带用户隐私、提货码或密钥。打开时服务端确认状态，统计卡片点击、到达、抽奖和支付，不能以点击分享推算实际发送量。"], ["p", "公开原型中，临时调价、试播场次、上传码图及个人抽奖结果保存在本机。复制链接仅携带页面定位信息，不能跨设备同步这些临时修改。"], ["check", ["共同验收", "用另一台手机开分享卡，核对原店与商品。模拟门店停用、商品下架、直播结束，禁止静默跳到别店或其他场次。"]]]}, {"title": "店员怎样给自己的直播选品", "short": "店员直播选品", "links": ["labor", "staff", "live", "studio", "listing"], "sections": [["p", "本店主播在手机上选品。一次选多款，指定其中一款主推，顾客在购物袋看全部，在讲解卡看主推款。绿都店的选品只对本店自播生效。"], ["head", "运营操作"], ["p", "1. 管理员进「配送设置与补贴 → 店员账号」，为指定员工开启直播权限。该员工从「我的 → 店员工作台」进入。总部或区域正在覆盖本店时可先预选，不能抢播。"], ["p", "2. 点「选商品」，按名称、编码、规格或分类查找。核对图片、规格、本店库存和价格，在「已选商品」设主推并保存。首次演示预选 5 款，运营可增减。"], ["p", "3. 点「开始直播」。临时换品时在手机主播台点「选品 / 主推」，增减商品、切换主推后保存。正在讲解的商品移除时，须确认下一款主推。取消编辑则保持原样。"], ["table", [["何时检查", "允许的操作", "拦截与提示"], ["开播前", "按员工、门店保存下场草稿。", "本店已下架、无库存、不可提货或非本店商品均不可选。"], ["开播时", "重验账号、营业、占用与已选商品。", "没有可售款，或已选商品失效，先重新选品再开播。"], ["直播中", "仅本场主播调整选品，保留至少一款。", "移除商品同步撤下讲解卡及本场秒杀。历史订单保持原价。"]]], ["head", "开发约定"], ["p", "建议按门店、场次和版本提交规格清单及主推规格。服务端从登录身份取员工编号，成功后通知中控和观众刷新。门店日常价是默认价，场控改价只作用本场。选品权限不包含修改门店售价和库存。"], ["check", ["共同验收", "绿都店 A 先选蓝莓，开播后换小排。顾客讲解卡和购物袋同步更新。B 不能接管，碧海店、总部及区域货架不变。已付款单仍可按原规则履约。"]]]}, {"title": "原小程序哪些位置换成二期布局", "short": "前台替换清单", "links": ["home", "category", "live", "cart", "me"], "sections": [["p", "请在现有便民欢小程序内改版。沿用会员身份、商品规格、各店价库、购物车、订单、支付和售后记录。演示侧栏、原型菜单、开发标注和测试账号切换只供评审。"], ["table", [["当前页面", "二期怎么改", "沿用的功能与跳转"], ["底部四栏", "改为推荐、分类、直播、购物车、我的。", "原首页进推荐，原商城进分类。保留购物车角标和个人中心，直播放中间。"], ["首页顶部", "以门店、履约方式和搜索开头。新人商品和领券前置，分类图标五列。", "地址与选店沿用。切店后重查价格、库存、券和活动，不清掉上家门店的购物车。"], ["首页中下部", "自营直播、本店福利、今日精选、区域图、图片热区、双列推荐。", "保留旧轮播素材及链接。社区门店、企业介绍、康养游学等旧专题按需挂回图片入口。"], ["商城与商品", "分类切换，卡片标价格、标签和余量。点图进详情，加号直接加购。", "同一规格引用现有商品编号。拼团、秒杀、上新沿用活动编号，新会场只换展示和规则入口。"], ["我的", "保留原红色等级卡、三项资产、会员码、提货码、订单和常用服务。", "增加直播、领券、配送、预约、企微福利。店员身份通过校验才增加工作台。"], ["购物车和订单", "按自提、到家、快递结算，显示预计送达及售后入口。", "沿用支付和订单号。直播单写入原线上订单，核销店、归属店和主播分开记录。"]]], ["head", "旧入口怎样处理"], ["p", "原首页上的会员、积分兑换、红包、签到和领券须保留可达入口。旧分享链接、二维码和收藏按原参数跳转。已停活动要说明原因。原型中未展开的老业务，正式版仍接原功能。"], ["check", ["共同验收", "用升级前已有的会员、券、购物车、待提订单分别登录检查。旧链接进同店同规格，旧订单仍可核销或售后，普通会员看不到店员操作。"]]]}, {"title": "原后台和新页面怎么连起来", "short": "联调与切换", "links": ["listing", "templates", "studio", "merchant", "admin", "analytics"], "sections": [["p", "开发先对照第 16 章的现有菜单。原系统能用的接口继续调用，缺字段才扩展。第 17 至 21 章用于界面对图，第 29 章用于店员试播。以下为建议实施顺序。"], ["table", [["谁先操作", "后端保存什么", "下游看什么"], ["总部与区域", "店铺管理维护区域、所辖店和账号授权。页面装修保存模板、版本及生效门店。", "各店只读本店有效版本。区域改图不改商品价格，门店单独改过的内容需预览差异再覆盖。"], ["商品与营销", "复用总部商品源及门店规格。分别设置本店售卖、全国快递、直播可提店、活动及券的适用和排除条件。", "卡片、详情、购物车、支付前使用同一试算结果。收银同步失败不显示已同步，无法共用的券限制渠道。"], ["直播与分享", "场次记录开播方、观看范围、商品清单、主推款及逐款提货店。分享携带原店和场次。", "分享返回原场，失效给提示。总部场可选全部或指定店，区域场限辖区，员工场限本店。"], ["交易与门店", "支付成功落原订单。保存来源、价格快照、实付、券流水、库存预留和提货店。", "门店按权限接单、打单、核销或配送。取消退款同步释放库存并按规则退券。重复回调不重复扣减。"], ["复盘与对账", "订单保存区域、归属店、履约店、主播、配送员工、核销或送达时间。", "按订单号查本场与往期、门店及区域。跨店核销只算一笔销售，实际履约和补贴另计。"]]], ["head", "先试两店，再扩大范围"], ["p", "建议先给绿都店开启新版，碧海店对照。首轮核对会员和商品，次轮联调一笔直播自提单与一笔到家单。发布前保存旧布局版本，回退只切页面配置，已收款、已发券、待履约记录继续有效。"], ["check", ["开发回执", "逐项写明沿用、改造或新增，附现有接口、补充字段、负责人、排期、报价和验收证据。外部依赖分列，原型通过不能替代真机联调。"]]]}, {"title": "本店转盘怎样发券、打折和免单", "short": "奖池与折扣", "links": ["contactdesk", "welfare", "coupons", "cart"], "sections": [["p", "在「企微福利设置」先选店，再配 1 至 5 个奖项。每项单独填中奖概率与总份数。设置每人可抽次数、最多中奖次数和奖券有效天数，保存后预览。各店分别核算。"], ["table", [["奖项类型", "运营选择", "顾客怎么用"], ["优惠券", "每项从本店可用券中选一张，核对门槛、券期和余量。", "中奖后进券包，按模板条件及本店抽奖限制使用。"], ["类目折扣", "选大类，可继续选子类。用整个范围，或看图勾选其中几款，再填折扣。", "整类按类目编号匹配，指定款按已勾规格编号匹配。符合条件的所有件数参与。"], ["单品折扣或免单", "先筛大类、子类，点一款的图片和规格。折扣另填几折。", "同一单只优惠此规格一件，其他数量照常计费。"], ["整单免单", "填本单商品最高抵扣金额，明确展示上限。", "只抵合格商品款，不返现金。正价商品 38 元，上限 30 元，仍付 8 元及应付运费。"], ["积分", "填写每份积分。", "发到本人积分明细，按抽奖记录号去重。"]]], ["head", "算给双方看"], ["p", "在「蔬菜豆制品」只选金针菇和大白菜，设 8 折。两份金针菇共 5 元、大白菜 2.40 元、土豆 1.98 元，优惠 1.48 元。土豆不参与。仅中奖店小程序到家或自提可用，一单一张，排除特价和活动品。"], ["head", "概率与发奖"], ["p", "各项概率合计不能超过 100%。余量用完的概率转到未中，不提高其他奖项概率。全部发完或已达限中次数就停抽。开新一期才重置机会。正式版由服务端校验、扣名额、发奖和对账，重复请求只发一次。"], ["check", ["共同验收", "整类、子类、指定两款分别试。跨店、改活动和刷新后核对已领范围。免单不抵运费，已用券不可再抵，退款按原订单退券。"]]]}, {"title": "分类小图标和会场底栏怎样设置", "short": "分类与底栏", "links": ["catflags", "category", "fairadmin", "fair"], "sections": [["p", "分类小图标用来提示顾客哪些商品值得看。鲜价日底部五个入口用于跳转。两处分别按门店发布，改其中一处不改变另一处。"], ["head", "分类小图标"], ["p", "「商城首页 → 分类导航 → 设置分类小图标」或左侧「分类小图标」。先选大类，再核对每行图片与匹配结果。可手动指定、隐藏或恢复自动。应用时选本店、区域或多店。"], ["table", [["位置", "规则", "样式和点击"], ["顶部分类图", "按已有类目编号取图。没有专图时取当前渠道可售商品图。", "上传素材应为方图，414 宽显示约 48 像素。点击切换当前大类。"], ["左侧分类名", "先看手动设置。自动按主题、会员推荐、上新、热卖和有效优惠依次判断。", "白色火焰、新、惠配 #FF3845 底，皇冠配 #512714 底。图标约 15 像素，离文字 3 像素。"], ["商品变更", "按本店上架、库存和活动重算。同类自动图标只保留一个。缺少匹配时留白。", "图标不授予折扣或会员资格。点击图文均筛选本组商品，空活动组隐藏。"]]], ["head", "鲜价日底栏"], ["p", "1. 打开「鲜价日设置 → 底栏导航」，选择五个入口中的任意一个。改 1 至 6 字名称，上传或恢复图标。建议用 216 × 216 透明 PNG，支持 JPG、PNG、WebP，最大 2 MB。"], ["p", "2. 选择会场分区、商城内页或指定商品。按图片、品名和规格核对跳转，查看手机底栏预览。目标在某店不可用时，先换目标或移出该店。"], ["p", "3. 点「只应用底栏」保留各店主图、分区和商品。整套会场都要更新时再用「应用到区域 / 门店」。按活动、店、位置保存名称、素材、目标类型、编号和版本。"], ["check", ["共同验收", "只给绿都店改第二项名称、图片和目标商品。顾客点击后进入该店此规格，另四项不动。切到碧海店核对仍是原底栏。"]]]}, {"title": "新人价、会员价和签到如何联动", "short": "新老客定价", "links": ["templates", "home", "me", "cart"], "sections": [["p", "在「首页模板 → 新人商品与领券」选店与渠道。折扣和金额为演示值。"], ["head", "运营如何设价"], ["p", "1. 点「新人商品 → 添加商品并设价」。按图和规格勾选。新增商品预填 9 折，可改为打折、每件直减或沿用原规则。确认后可在商品行继续修改。草稿不改变顾客价。"], ["p", "2. 点「会员与签到」。默认跟随门店会员等级，也可单独设置本次活动各档折扣、只展示当前售价或隐藏。可选会员直接享或当天签到后享。「我的」仍保留签到。"], ["p", "3. 预览等级和签到状态，逐店核价后「应用到首页」。预览不替会员签到。"], ["table", [["情形", "演示规则", "顾客看到的结果"], ["新人打折", "蜜薯 7.90 元打 8 折。", "每份 6.32 元，四舍五入到分再乘件数。"], ["新人直减", "小排 18.90 元减 5 元。", "每份 13.90 元，直减须小于日常价。"], ["会员精选", "邻里、常购、优享会员", "蜜薯依次享 9.5、9、8.5 折，每份 7.51、7.11、6.72 元。"], ["活动更便宜", "蓝莓 9.90 元打 8 折。", "超值价 5.99 元低于 7.92 元，取 5.99 元且标出来源。"]]], ["head", "开发接入与验收"], ["p", "按原会员编号查询商城有效首单、会员等级、门店折扣和今日签到。到店小票参与等级成长，演示不占商城首单。签到按会员和北京时间自然日去重，换店不重复签。线上与收银用同一份权益记录。会员数据异常时提示重试，不默认发新人优惠。"], ["p", "活动保存适用店、渠道、时段、规格编号、规则类型与值。8.5 折存 85，减 2 元存 200 分。等级折扣只用于所选规格。到家、自提共用，快递单独配，直播价独立。"], ["check", ["联调必测", "首页至付款同价。新人价和会员价不叠商品券，运费券单算。跨日、切店、首单支付和退单重查资格。价变需确认，按成交价退款。"]]]}];
  let index=0;
  const n=i=>String(i+1).padStart(2,'0');
  const paint=s=>h(s).replace(/#[A-Fa-f0-9]{6}/g,k=>'<span class="bk-color"><i style="background:'+k+'"></i>'+k+'</span>');
@@ -10985,15 +11330,16 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   return `<section class="bk-area">
    <nav aria-label="手册章节" data-scroll="bk-toc"><strong>运营开发手册</strong>${chapters.map((c,i)=>`<button data-book="${i}" aria-pressed="${i===index}"><small>${n(i)}</small>${h(c.short)}</button>`).join('')}</nav>
    <article><small>便民欢商城二期　/　需求评审稿　　${n(index)} / ${chapters.length}</small>
-   <h1>${h(ch.title)}</h1><div class="bk-links">${ch.links.map(id=>`<button data-go="${id}">${icon(pages[id][1],15)}${pages[id][0]}${icon('chevron-right',13)}</button>`).join('')}</div>
+   <h1>${h(ch.title)}</h1><div class="bk-links">${ch.links.map(id=>`<button ${index===33&&id==='templates'?'data-bk-price':'data-go="'+id+'"'}>${icon(pages[id][1],15)}${index===33&&id==='templates'?'设置新人和会员价':pages[id][0]}${icon('chevron-right',13)}</button>`).join('')}</div>
    ${index===0||index>=15?'<div class="bk-fast">'+chapters.slice(15).map((c,i)=>'<button data-book="'+(i+15)+'" aria-current="'+(index===i+15)+'">'+c.short+'</button>').join('')+'</div>':''}
    ${index===15?'<a class="bk-old" target="_blank" rel="noopener" href="https://yuany1310-hub.github.io/bianminhuan-member-demo/#listing">查看商品上架交互原型</a>':''}
    ${ch.sections.map(([k,v])=>k==='table'?table(v):k==='head'?'<h2>'+h(v)+'</h2>':k==='check'?'<div class="bk-end"><b>'+h(v[0])+'</b>'+h(v[1])+'</div>':'<p>'+paint(v).replace('小程序音视频组件权限','<a href="https://cloud.tencent.com/document/product/454/34930" target="_blank" rel="noopener">小程序音视频组件权限</a>').replace('OBS 推流说明','<a href="https://cloud.tencent.com/document/product/454/124141" target="_blank" rel="noopener">OBS 推流说明</a>').replace('微信订阅消息','<a href="https://cloud.tencent.com/document/product/1301/103770" target="_blank" rel="noopener">微信订阅消息</a>')+'</p>').join('')}
    <footer><button data-book="${index-1}" ${index?'':'disabled'}>${icon('chevron-left',16)}上一章</button><button data-book="${(index+1)%chapters.length}">${index===chapters.length-1?'返回目录':'下一章　'+h(chapters[index+1].short)}${icon('chevron-right',16)}</button></footer>
    </article></section>`
  }
- const lookup=view=>({handoff:29,catflags:32,welfare:31,contactdesk:31,analytics:24,staff:11,me:16,home:2,category:2,hotspot:2,templates:2,branches:1,listing:1,fair:3,fairadmin:3,wow:4,wowadmin:4,detail:4,deals:4,sync:5,studio:22,live:6,orders:12,merchant:8,coupons:7,admin:25,pos:7,checkout:7,cart:4,dispatch:8,labor:9})[view]??0;
+ const lookup=view=>({handoff:29,catflags:32,welfare:31,contactdesk:31,analytics:24,staff:11,me:16,home:2,category:2,hotspot:2,templates:33,branches:1,listing:1,fair:3,fairadmin:3,wow:4,wowadmin:4,detail:4,deals:4,sync:5,studio:22,live:6,orders:12,merchant:8,coupons:7,admin:25,pos:7,checkout:7,cart:4,dispatch:8,labor:9})[view]??0;
  document.addEventListener('click',e=>{
+  if(e.target.closest('[data-bk-price]'))return Templates.open('promo');
   const b=e.target.closest('[data-book]');if(!b)return;
   const i=Number(b.dataset.book);if(!chapters[i])return;
   index=i;S.dev=false;
@@ -11022,27 +11368,69 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  ];
  const filtered=k=>S.orders.filter(o=>filters[k]?.[2].includes(o.status)&&!(+k===3&&o.reviewed));
  const valid=o=>!['已退款','已取消','待付款'].includes(o.status);
+ const levels=[['邻里会员',0,0],['常购会员',30000,3],['优享会员',80000,8]];
  const levelData=()=>{
-  const done=S.orders.filter(o=>valid(o)&&['已签收','已送达','已核销'].includes(o.status)&&Date.now()-o.paidAt<90*86400000);
-  const cents=99+done.reduce((t,o)=>t+o.total,0),n=1+done.length;
-  return {cents,n,tier:cents>=30000&&n>=3?'常购会员':'邻里会员',rate:Math.min(1,cents/30000,n/3)}
+  // 已关联的 0.99 元门店演示小票计入会员成长，保留商城首单资格。
+  const now=Date.now(),since=Math.floor((now+28800000)/86400000)*86400000-28800000-89*86400000;
+  let cents=99,n=1;
+  for(const o of S.orders){
+   if(o.sample||!['已签收','已送达','已核销'].includes(o.status)||!(o.paidAt>=since&&o.paidAt<=now))continue;
+   const goodsPaid=o.subtotal==null?o.total-(o.fee||0):o.subtotal-(o.voucherType==='freight'?0:o.discount||0);
+   if(goodsPaid>0){cents+=goodsPaid;n++}
+  }
+  const i=levels.findIndex(([_,amount,count])=>cents<amount||n<count);
+  const next=levels[i],tier=levels[(i<0?levels.length:i)-1][0];
+  return {cents,n,tier,next,rate:next?Math.min(cents/next[1],n/next[2]):1}
  };
+ function progressText({cents,n,next}){
+  if(!next)return '已达优享会员条件，查看本期会员权益';
+  const [title,amount,count]=next;
+  const more=[cents<amount?'消费 ¥'+((amount-cents)/100).toFixed(2):'',n<count?'完成 '+(count-n)+' 单':''].filter(Boolean);
+  return '升至'+title+'还需'+more.join('，并')
+ }
  const btn=(key,text,cls='')=>`<button class="${cls}" data-mine="${h(key)}">${text}</button>`;
  const stamp=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
- let signed='';
+ // 签到跟随会员，门店只决定该会员今天可享的商品与折扣。
+ const signKey=()=>'daily-sign:'+String(S.memberId||'demo-小欢同学');
+ const volatileSigns=new Map();
+ const signed=()=>{const key=signKey();return (volatileSigns.get(key)??readLocal(key))===stamp()};
+ function checkIn(){
+  if(!signed()){
+   const key=signKey(),date=stamp();
+   try{localStorage.setItem(memoryKey+key,JSON.stringify(date));volatileSigns.delete(key)}
+   catch{volatileSigns.set(key,date)}
+  }
+  render();
+  open('每日签到')
+ }
+ function benefit(){
+  const m=MemberPricing.profile(),first=isNew();
+  const locked=!first&&m.enabled&&m.needSign&&!m.signed;
+  const offer=m.eligible||locked?(locked?'签到后享':'精选享')+MemberPricing.fmt(m.rate):'';
+  return {...m,first,locked,offer}
+ }
+ function benefitInfo(m){
+  const title=m.first?'新人首单优惠':m.offer||'今日门店好物';
+  const tip=m.first?'首单按新人规则计价，签到不会消耗首单资格。':m.offer?
+   '限本店会员精选指定商品。会员价和特价取低价，不叠加。':'本店当前没有可用的会员精选折扣。';
+  return `<div class="mine-benefit"><small>${h(store().name)} · ${h(m.tier)}</small>
+   <div><strong>${title}</strong><span>${icon(m.signed?'circle-check':'calendar-check',15)}${m.signed?'今日已签到':'今日未签到'}</span></div>
+   <p>${tip}</p></div>`
+ }
+ const shopButton=()=>'<button class="mine-action" data-go="home">去选购</button>';
  function renderMine(){
   ETA.refresh();
-  const {cents,n,tier,rate}=levelData(),cash=Vouchers.balance(),working=StaffDesk.profile();
+  const level=levelData(),{cents,n,rate}=level,m=benefit(),cash=Vouchers.balance(),working=StaffDesk.profile();
   return `<section class="mine">
   <div class="mine-top"><button class="capsule" data-do="menu" aria-label="原型导航">${icon('ellipsis',21)}<i></i>${icon('minus',17)}<i></i>${icon('circle-dot',19)}</button></div>
   <header class="mine-head"><div class="mine-avatar" aria-hidden="true"><i></i></div><div><strong>小欢同学</strong><button data-do="location">${icon('map-pin',11)} 当前门店 · ${h(store().name)}</button></div>${btn('个人设置',icon('sliders-horizontal',18),'mine-set')}</header>
-  <div class="mine-tier"><div><b>${tier}</b>${btn('会员权益','查看权益 '+icon('chevron-right',11))}</div><div>近 90 天有效消费<strong>¥${(cents/100).toFixed(2)} · ${n} 单</strong></div><div class="mine-progress"><i style="width:${rate*100}%"></i></div><span>${rate===1?'已达常购会员条件，查看本期会员权益':'升至常购会员还需'+[cents<30000?'消费 ￥'+((30000-cents)/100).toFixed(2):'',n<3?'完成 '+(3-n)+' 单':''].filter(Boolean).join('，并')}</span></div>
+  <div class="mine-tier"><div><b>${h(m.tier)}${m.offer?`<small>${m.offer}</small>`:''}</b>${btn('会员权益','查看权益 '+icon('chevron-right',11))}</div><div>近 90 天有效消费<strong>¥${(cents/100).toFixed(2)} · ${n} 单</strong></div><div class="mine-progress"><i style="width:${rate*100}%"></i></div><span>${progressText(level)}</span></div>
   <section class="mine-assets">${btn('余额','<b>'+cash.toFixed(2)+'</b>余额')}<button data-pk-ledger><b class="pk-num">${Perks.total()||'0.00'}</b>可用积分</button><button data-v-act="wallet"><b>${Vouchers.owned()}</b>优惠券</button></section>
   <section class="mine-codes">${[['会员码','到店识别身份','scan','red'],['提货码','到店领取订单','store','ochre']].map(([k,desc,ic,c])=>btn(k,`<i class="${c}">${icon(ic,20)}</i><span><b>${k}</b>${desc}</span>${icon('chevron-right',14)}`)).join('')}</section>
   <section class="mine-orders"><div><b>我的订单</b><button data-go="orders">全部订单 ${icon('chevron-right',13)}</button></div><nav>${filters.map(([l,i],k)=>{let n=filtered(k).length;return btn('filter'+k,icon(i,20)+(n?'<em>'+Math.min(n,99)+'</em>':'')+l)}).join('')}</nav></section>
   ${working?'<aside class="mine-work">'+working+'</aside>':''}
   ${neighborhood()}
-  <section class="mine-services"><b>常用服务</b><nav>${services.map(([l,i,c])=>btn(l,`<i class="${c}">${icon(i,19)}</i>${l}`)).join('')}</nav></section>
+  <section class="mine-services"><b>常用服务</b><nav>${services.map(([l,i,c])=>btn(l,`<i class="${c}">${icon(i,19)}</i>${l==='每日签到'&&m.signed?'今日已签':l}`)).join('')}</nav></section>
   <small>便民欢 · 演示会员　所有交易均为模拟</small></section>`
  }
  const redbtn=(k,txt)=>btn(k,txt,'mine-action');
@@ -11059,9 +11447,9 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  function show(key,html){pop(h(key),'<div class="mine-dialog">'+html+'</div>')}
  function open(k){
   if(k.startsWith('filter'))return go('orders',{mineFilter:Number(k.slice(6))});
-  const {cents,n,tier}=levelData();
+  const {cents,n}=levelData(),m=benefit(),tier=h(m.tier);
   if(k==='个人设置')return show(k,`<h3>小欢同学 · ${tier}</h3><p>当前门店　${h(store().name)}</p><button data-do="location" class="mine-action">切换门店</button>${btn('收货地址','管理收货地址','mine-link')}${btn('会员权益','查看等级与权益','mine-link')}`);
-  if(k==='会员权益')return show(k,`<h3>${tier}</h3><p>近 90 天有效消费 ¥${(cents/100).toFixed(2)}，共 ${n} 单。演示按完成订单累计，已退款不计。累计满 300 元且完成 3 单升至常购会员。</p><p>消费每 100 元积 1 分，积分按自然年清零。实际等级和权益以会员后台为准。</p>${redbtn('领券中心','查看本店优惠')}`);
+  if(k==='会员权益')return show(k,`${benefitInfo(m)}<p>近 90 天有效消费 ¥${(cents/100).toFixed(2)}，共 ${n} 单。含门店演示小票 ¥0.99，不占商城首单。按已完成订单的商品实付累计，运费和退款不计。</p><p>近 90 天满 300 元且完成 3 单升至常购会员，满 800 元且完成 8 单升至优享会员。</p><p>消费每 100 元积 1 分，积分按自然年清零。实际等级和权益以会员后台为准。</p>${m.locked?redbtn('sign','立即签到'):shopButton()}${btn('领券中心','查看本店优惠券','mine-link')}`);
   if(k==='会员码')return show(k,`<center><p>小欢同学 · ${tier}</p><div class="mine-bar"></div><h3>BMH 0000 1028</h3><p>仅演示会员身份，不能付款或核销订单</p></center>${btn('提货码','查看我的提货码','mine-link')}`);
   if(k==='提货码'){
    const list=S.orders.filter(o=>o.status==='待自提'&&o.code);
@@ -11079,8 +11467,11 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   if(k==='收货地址')return show(k,`<p>${h(store().name)} · ${mode()==='ship'?'全国快递':'外卖到家'}</p>${Fulfill.mineAddresses().map((a,i)=>btn('addr'+i,h(a.name)+(a.active?'　✓':''),'mine-link')).join('')}`);
   if(k.startsWith('addr')){Fulfill.mineAddresses(+k.slice(4));close();return toast('已更新当前收货地址')}
   if(k==='我的收藏')return show(k,PDP.savedIds().map(id=>get(id)).filter(Boolean).map(p=>`<button class="mine-link" data-item="${h(p.id)}" ${listed(p)?'':'disabled'}>${photo(p.image)} ${h(p.name)}　${listed(p)?money(p.price):'本店未上架'}</button>`).join('')||'<p>在商品详情点击「收藏」，下次可从这里直接找到。</p><button class="mine-action" data-go="category">去选购</button>');
-  if(k==='每日签到')return show(k,`<h3>${signed===stamp()?'今日已签到':'今天也来逛一逛'}</h3><p>连签 3 天、7 天、1 个月的奖励按后台活动设置。本演示仅记录今日签到。</p>${signed!==stamp()?redbtn('sign','立即签到'):redbtn('领券中心','去领券')}`);
-  if(k==='sign'){signed=stamp();return open('每日签到')}
+  if(k==='每日签到')return show(k,`${benefitInfo(m)}
+    <p>按北京时间每天签到一次，切换门店无需重复签到。${volatileSigns.has(signKey())?'浏览器存储空间不足，本次签到仅当前页面有效。':''}</p>
+    ${m.signed?shopButton():redbtn('sign','立即签到')}
+    ${btn('会员权益','查看会员权益 '+icon('chevron-right',14),'mine-link')}`);
+  if(k==='sign')return checkIn();
   if(k==='配送进度')return go('orders',{mineFilter:5});
   if(k==='领券中心'){Vouchers.setTab('all');return go('coupons')}
   if(k==='我的预约')return show('本店直播预约',Reserve.mine()||'<p>本店暂无下场预告</p>');
@@ -11088,7 +11479,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   if(legacy[k])return show(k,`<p>${legacy[k]}</p>${k==='每日红包'?redbtn('领券中心','去领券'):k==='扫码买单'?redbtn('会员码','出示会员码'):'<button class="mine-action" data-go="orders">查看我的订单</button>'}`)
  }
  document.addEventListener('click',e=>{const target=e.target.closest('[data-mine]');if(target)open(target.dataset.mine)});
- window.Mine={render:renderMine,list:()=>S.mineFilter===5?S.orders.filter(o=>o.mode==='delivery'&&valid(o)&&o.stage<4):filters[S.mineFilter]?filtered(S.mineFilter):null,label:()=>filters[S.mineFilter]?.[0]||'配送进度'}
+ window.Mine={level:levelData,signed,render:renderMine,list:()=>S.mineFilter===5?S.orders.filter(o=>o.mode==='delivery'&&valid(o)&&o.stage<4):filters[S.mineFilter]?filtered(S.mineFilter):null,label:()=>filters[S.mineFilter]?.[0]||'配送进度'}
 })();
 
 
@@ -12961,6 +13352,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  const model=[
  ['顾客端',[
  ['换布局','首页 → 推荐','顶部保留选店、履约与搜索。新人商品和券前置，分类后放直播与本店福利，向下是精选、区域图、热区和双列推荐。','原页面装修扩展模板。按店发布，图文不覆盖各店商品价和库存。',['home','templates','hotspot'],19],
+ ['扩展','新人价与会员签到','新人按每个规格单独打折或直减。老客按会员等级显示精选价，可设当日签到后生效。','读取原会员与签到记录，日常价按店取值。已有更低活动价则取低。购物车与支付前再次试算。',['templates','deals','me'],34],
  ['换布局','商城 → 分类','顶部图片按品类显示，左侧按本店商品自动加火焰、新、惠、皇冠。点图进详情，点加号留在当前页。','复用原分类和规格编号。图标设置独立于优惠规则。切店重查库存、活动和券。',['category','catflags','listing'],33],
  ['新增','中间入口 → 直播','点直播进入本店可见场次。可边看边买、分享、抽福袋。没开播时看回放或预约。','开播、观看和交易留在小程序。读取场次和逐款可提店，不跳外部直播间。',['live','studio','sync'],21],
  ['扩展','购物车 → 结算','保留按店加购和数量。选择门店自提、外卖到家或全国快递。状态与预计时间回到原订单。','复用试算、支付、订单和售后。付款前重验库存与优惠，按订单号处理重复回调。',['cart','orders','merchant'],13],
@@ -12987,7 +13379,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  let selected=0;
  const renderRows=()=>model[selected][1].map(([tag,name,description,connect,links,chapter])=>`<section>
  <div><span class="ho-tag" data-tone="${tag}">${tag}</span><h3>${name}</h3></div>
- <div>${description}<nav>${links.map(id=>`<button data-go="${id}">${pages[id][0]}${icon('chevron-right',12)}</button>`).join('')}</nav></div>
+ <div>${description}<nav>${links.map(id=>`<button ${chapter===34&&id==='templates'?'data-ho-prices':'data-go="'+id+'"'}>${chapter===34&&id==='templates'?'设置新人价':pages[id][0]}${icon('chevron-right',12)}</button>`).join('')}</nav></div>
  <div>${connect}<button class="ho-book" data-book="${chapter-1}">第 ${chapter} 章 · 看细节 ${icon('chevron-right',12)}</button></div>
  </section>`).join('');
  const template=()=>`<article class="ho">
@@ -13005,6 +13397,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
    const root=$('.ho');
    const sample=root.querySelector('[data-ho-sample]');const url=new URL(location.href);url.search='?demo=picks';url.hash='staff';sample.href=url.href;
    root.onclick=e=>{
+     if(e.target.closest('[data-ho-prices]'))return Templates.open('promo');
      const b=e.target.closest('[data-ho-tab]');if(!b)return;
      selected=+b.dataset.hoTab;M.render();
    }
@@ -13018,7 +13411,7 @@ const labels={welfare:['门店企微福利','messages-square'],promo:['新人商
 const scope=()=>mode()==='ship'?'national':store().id;
 function defaults(){
  const ship=mode()==='ship',west=store().region==='西北';
- return [['promo','新人限时专享',ship?['orange','apple','milk','fish','pear','chips']:west?['apple','pear','beef','pumpkin','egg']:['berry','sunny','rib','sweet','grape','egg','orange','tomato','beef']],['cats','分类导航'],['live','跟着店长挑鲜货'],...(!ship?[['welfare','本店福利']]:[]),['picks','今日精选'],['regional',ship?'全国好物 · 快递到家':west?'西北风物 · 人气果篮':store().region+'鲜选 · 时令水果',ship?['chili','fish','chicken','milk','chips']:['orange','grape','pear','apple','melon','banana']],['hot','按图选购'],['feed','为你推荐']].map(([type,title,ids])=>({type,title,id:type,ids,visible:!ship||type!=='hot',...(type==='regional'?{cover:'cover',focus:'orange',more:'category',cta:'全部分类'}:{})}))
+ return [['promo','新人限时专享',ship?['orange','apple','milk','fish','pear','chips']:west?['apple','pear','beef','pumpkin','egg']:['berry','rib','sweet','grape','sunny','egg','orange','tomato','beef']],['cats','分类导航'],['live','跟着店长挑鲜货'],...(!ship?[['welfare','本店福利']]:[]),['picks','今日精选'],['regional',ship?'全国好物 · 快递到家':west?'西北风物 · 人气果篮':store().region+'鲜选 · 时令水果',ship?['chili','fish','chicken','milk','chips']:['orange','grape','pear','apple','melon','banana']],['hot','按图选购'],['feed','为你推荐']].map(([type,title,ids])=>({type,title,id:type,ids,visible:!ship||type!=='hot',...(type==='regional'?{cover:'cover',focus:'orange',more:'category',cta:'全部分类'}:{})}))
 }
 const drafts={},saved={},last={};
 function layout(){
@@ -13044,6 +13437,7 @@ function editor(){
  return `<div class="editor"><div class="edhead"><b>首页装修</b><span>${!clean?'预览中':saved[k]?'已保存到本机':'默认版'}</span></div>
  <button class="scope" data-do="location">${icon('map-pin',16)}${dataScope()}${icon('chevron-down',16)}</button>
  <div class="edtabs">${Object.entries(modes).map(([id,v])=>`<button data-mode="${id}" class="${mode()===id?'on':''}">${v}</button>`).join('')}</div>
+ <button class="newrow store-entry" data-do="audience">${icon("circle-user-round",16)}${S.audience==='return'?'退出老客试逛':'老客试逛 · 查看会员价和签到'} ${icon('chevron-right',14)}</button>
  <button class="newrow store-entry" data-go="templates">${icon("panels-top-left",16)}首页模板 · 编辑内容 ${icon("chevron-right",14)}</button>
  <button class="newrow store-entry" data-go="listing">${icon('tags',16)}商品上架 · 区域与门店 ${icon('chevron-right',14)}</button>
  <div class="supline"><b>页面模块</b><span>拖动排序 · 点名称编辑</span></div>
@@ -13230,7 +13624,7 @@ const groups=[['顾客端',['home','water','wow','deals','fair','category','live
 const backend=()=>['handbook','handoff'].includes(S.view)||!['staff','dispatch'].includes(S.view)&&groups[1][1].includes(S.view);
 const links=ids=>ids.map(id=>id==="water"?`<button class="nlink" data-do="water">${icon("columns-2",17)}推荐瀑布流</button>`:`<button class="nlink ${S.view===id?'active':''}" data-go="${id}">${icon(pages[id][1],17)}${pages[id][0]}${id==='staff'&&StaffDesk.badge()?'<small>'+StaffDesk.badge()+'</small>':''}${id==='cart'&&Fulfill.count()?'<small>'+Fulfill.count()+'</small>':''}</button>`).join('');
 const navigation=()=>`<button class="bk-main ho-link" data-go="handoff">${icon("layers",16)} 改版对照表 ${icon("chevron-right",14)}</button><button class="bk-main" data-book="0">${icon('clipboard-check',16)}运营开发手册 ${icon('chevron-right',14)}</button><button class="bk-main bk-style" data-book="15">${icon('code-xml',16)}后台融合与配色 ${icon('chevron-right',14)}</button>`+groups.map(([name,ids])=>`<div class="navlabel">${name}</div>${links(ids)}`).join('');
-const navMobile=()=>pop('便民欢 · 二期原型',`<div class="quick">${navigation()}<div class="navlabel">原型工具</div>${uiBtn('editing','首页装修')}${uiBtn('dev','开发标注')}${uiBtn('location','更换门店')}</div>`,'menu');
+const navMobile=()=>pop('便民欢 · 二期原型',`<div class="quick">${navigation()}<div class="navlabel">原型工具</div>${uiBtn('editing','首页装修')}${uiBtn('audience',S.audience==='return'?'退出老客试逛':'老客试逛')}${uiBtn('dev','开发标注')}${uiBtn('location','更换门店')}</div>`,'menu');
 let stagedMode='delivery';const navStore=(pending=mode())=>{stagedMode=pending;return pop('配送方式与门店',`<div class="storelist"><div class="edtabs">${Object.entries(modes).map(([m,t])=>`<button data-mode="${m}" class="${m===pending?'on':''}">${t}</button>`).join('')}</div><p>${pending==='ship'?'选择发货门店。仅展示总部快递专区商品，满 99 元包邮。':'选择下方门店确认。切店后同步切换货架、库存、价格与购物车。'}</p><div class="store-opt"><select data-region aria-label="按区域选店"><option value="">全部区域</option>${[...new Set(stores.map(s=>s.region))].map(city=>`<option>${h(city)}</option>`).join('')}</select><input type="search" data-store-query placeholder="搜索门店或城市" aria-label="搜索门店或城市"></div><p data-store-missing hidden>该区域没有匹配门店</p>${stores.map((s,i)=>`<button data-shop="${i}">${icon('store',18)}${s.name} <span>${s.city}${!s.open?' · 筹备预览':''}</span>${i===S.store?icon('check',18):''}</button>`).join('')}</div>`,'shops')};
 function refineShops(e){
   if(!e.target.matches('[data-region],[data-store-query]'))return;
@@ -13260,7 +13654,7 @@ function refineShops(e){
  wowadmin:['超值活动 · 运营配置','按店选择商品，设置档期、价格与两条短卖点。保存前校验活动价须低于本店日常价，库存和上下架仍在商品上架中维护。','活动价仅对到家和自提货架生效。用活动 ID、门店 ID、SKU、起止时间、价版本、文案与排序关联，结算由服务端统一试算。'],
 
  branches:['新建门店与区域','运营与门店 → 门店与区域。总部维护区域和门店，区域运营仅可修改辖区，店长仅可装修本店。','门店编码永久唯一，修改名称不换编码。地址和经纬度用于附近自提。行政城市与运营区域分别保存。','新店先筹备，复制首页只复制内容与商品引用。独立维护售价、库存、上下架。未开业不参与自提。','编辑区域图文时可更换名称、横幅、跳转和商品。保存前显示受影响门店。门店搬区后复核未来排期，历史单保留原归属。'],
- templates:['首页模板 · 开发交付','运营与门店 → 首页模板。首页装修点模块也能直达。总部管理全部，区域运营仅能发辖区，店长仅可发本店。权限由服务端校验。','每个模块独立保存。到家和自提共用门店模板，快递独立。切店时重新读取可售、价格、库存与领券资格。模板只存商品和券编号。','今日精选按格排序，主商品无货按备选顺序补位，无货整格隐藏。新人活动按有效首单判断，老客隐藏或切普通价。区域横幅用同一份商品档案。','草稿、预览和已发布版本分开。发布前逐店试算，校验版本号，按范围事务提交、清缓存、记操作人。还原先进入草稿。','验收时改标题、换商品、发布到一家店，再切店看另一家是否未变。验证缺货替补、运费券过滤、过期、还原和导出。'],
+ templates:['首页模板 · 开发交付','运营与门店 → 首页模板。首页装修点模块也能直达。总部管理全部，区域运营仅能发辖区，店长仅可发本店。权限由服务端校验。','每个模块独立保存。到家和自提共用门店模板，快递独立。切店时重新读取可售、价格、库存与领券资格。模板按规格存折扣或每件直减分值。日常价、等级、签到和券由原系统读取。','今日精选按格排序，主商品无货按备选顺序补位，无货整格隐藏。新人活动按有效首单判断，老客可跟随会员等级、设本期折扣或关闭。签到条件按会员与北京时间日期校验。区域横幅用同一份商品档案。','草稿、预览和已发布版本分开。发布前逐店试算，校验版本号，按范围事务提交、清缓存、记操作人。还原先进入草稿。','验收时改标题、换商品、发布到一家店，再切店看另一家是否未变。验证缺货替补、运费券过滤、过期、还原和导出。'],
  listing:['商品在哪里上架','总部维护商品档案和规格。区域批量铺货只改变确认范围内门店的上架开关，保留各店价格与库存。新店默认不自动加入批量操作。','到家、自提读取当前门店货架。全国快递单独开关，样板按所选发货门店取价和库存。','直播从总部库单独上架，开关不改变日常商城。直播场次统一定价，按每个频道和商品选择可提店，换店校验范围和库存。','按区域、门店、渠道授权。保存 SKU、区域 ID、门店 ID、渠道、场次 ID、单价、库存版本、经手人及时间。'],
  fair:['月中鲜价日','从推荐瀑布流第一张海报进入。切换活动分类、加购、分享后仍保留原来的门店。','商品取日常货架，展示实际折扣，不因海报强行改价。','活动、分区、适用城市、门店、SKU、活动版本、库存校验时间。'],
  home:['首页装修与货架','顶部选店、搜索和五项底栏固定。商品与券横滑，分类五列，推荐双列分批加载。','点击新人主图进入活动会场，加号留在本页。支付首单后切换常客货架，首单券退出。','按门店保存到家及自提模板，全国快递独立配置。正式版建议按门店、城市、总部依次取可用模板。','模块顺序、可见性、覆盖图、商品 ID、跳转类型和目标、渠道、地区、生效版本。上架权限先于装修，已下架商品不可从推荐、海报、搜索或购物车绕过。'],
@@ -13435,7 +13829,8 @@ document.addEventListener('click',e=>{
   close();if(narrow()){pop('开发标注',spec());return window.Inspector?.mount()}
   S.dev=!S.dev;return render()
  }
- if(act==='rules')return pop('活动规则','<p>首单优惠按未产生有效订单的顾客演示。新人商品按展示价结算，商品券不重复优惠，符合条件的配送费券可以抵运费。商品金额、库存和活动均为演示。</p>');
+ if(act==='rules')return pop('活动规则','<p>'+MemberPricing.message()+'。商城首单按有效支付订单判断，到店小票不占用。精选商品的折扣或直减均以本店日常价为基准，每件取更低的有效价。新人价、会员价不叠加商品券，符合条件的运费券可抵配送费。金额和权益均为演示。</p>');
+ if(act==='audience'){S.audience=S.audience==='return'?'auto':'return';go('home');return toast(S.audience==='return'?'老客试逛 · 等级取当前演示会员':'已恢复按商城订单识别')}
  if(act==='sort'){S.filter=({'综合':'价格升序','价格升序':'价格降序','价格降序':'综合'})[S.filter];return render()}
  if(act==='more'){S.more+=10;return render()}
  if('edit'in d||d.move||d.choose||act)editorAction(el)
@@ -13467,6 +13862,10 @@ function initial(){S.pid='grape';let v=location.hash.slice(1);
  const aliases={'front':'home','front-live':'home','shop':'category','overview':'home','events':'live','wallet':'me','levels':'me','codes':'me','checkin':'me'};
  if(Object.hasOwn(aliases,v))v=aliases[v];
  if(v==='category')S.cat=chosenCategory();
+ if(v==='templates'){
+   const tab=new URLSearchParams(location.search).get('tab');
+   if(['promo','member'].includes(tab))Templates.start(tab)
+ }
  if(v.startsWith('handbook?')){Handbook.jump(+new URLSearchParams(v.split('?')[1]).get('chapter'));v='handbook'}
  if(v.startsWith('share?'))return window.SocialOpen(Object.fromEntries(new URLSearchParams(v.slice(6))));
  
