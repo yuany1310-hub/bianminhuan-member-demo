@@ -96,6 +96,26 @@ img{user-select:none}svg{flex:none;vertical-align:middle}
 
 .day-side{padding:16px;margin:8px 0 14px;background:linear-gradient(115deg,#fff5e3,#fff1ed);border-radius:14px}.day-side small{display:block;font-size:12px;color:#895f46}.day-side strong{display:block;font-size:17px;color:#452414;line-height:1.4;margin:5px 0 14px}.day-side button{border-radius:9px;display:flex;justify-content:space-between;width:100%;align-items:center;background:#d9251c;font-size:14px;color:white;font-weight:600;padding:11px 13px}
 
+.rb-panel{container-type:inline-size;min-width:0;padding:11px 12px;border:1px solid #eeded1;border-radius:10px;background:#fffaf5;color:#725e50;font-size:12px;line-height:1.55;font-weight:400}
+.rb-guide{display:grid;grid-template-columns:minmax(115px,31%) minmax(0,1fr);gap:14px;align-items:center}
+.rb-thumb{border-radius:6px;overflow:hidden;background:white;aspect-ratio:49/20}
+.rb-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.rb-spec{display:flex;flex-wrap:wrap;gap:1px 12px;align-items:center;margin-bottom:2px;line-height:1.45;color:#34251c;font-size:13px}
+.rb-spec strong,.rb-spec b{white-space:nowrap;font-weight:650}
+.rb-spec b{color:#c92b16}
+.rb-crop{border-top:1px solid #ebded3;padding-top:7px;margin-top:9px}
+.rb-msg{color:#a44312;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rb-msg.is-fit{color:#266745}
+.rb-control:not([hidden]){display:flex;align-items:center;gap:9px;margin-top:4px;color:#47352b}
+.rb-control small{font-size:12px;color:#775f52}
+.rb-panel .rb-control input[type=range]{min-width:42px;width:100%;flex:1;height:24px;accent-color:#e82316;padding:0;cursor:pointer;margin:0;border:0;background:none}
+.rb-control button{color:#c62d17;padding:3px 0 3px 2px;font-weight:550;font-size:12px}
+.modbox .rb-panel{margin:9px 0}
+.rb-products{font-size:12px;line-height:1.55;color:#786657;margin:-9px 0 -4px}
+.modbox .rb-products{margin:9px 0 0}
+@container(max-width:395px){.rb-guide{grid-template-columns:1fr;gap:9px}.rb-thumb{width:100%}.rb-control:not([hidden]){gap:6px}.rb-spec{gap:2px 9px}}
+@container(max-width:217px){.rb-control>span{display:none}}
+
 
 .mp-strip,.mp-strip span,.mp-strip button,.mp-demo,.mp-entry,.mp-heading,.mp-table>div,.mp-rates span,.mp-options button{display:flex;align-items:center;gap:6px}
 .mp-strip{justify-content:space-between;color:#783508;font-weight:550;background:linear-gradient(108deg,#fff8df,#ffdfa8);padding:1.45cqw 2.35cqw;margin:0 0 1.6cqw;border-radius:2.5cqw;font-size:3.1cqw;white-space:nowrap}
@@ -232,7 +252,7 @@ img{user-select:none}svg{flex:none;vertical-align:middle}
 .local,.ht-public{background:white;padding:11px;border-radius:14px}
 .linehead{font-size:17px;margin:0 0 10px}
 .linehead button{color:#607268;font-size:13px}
-.feature{display:block;width:100%;border-radius:10px;overflow:hidden}
+.feature{display:block;aspect-ratio:49/20;width:100%;border-radius:10px;overflow:hidden}
 .feature img{aspect-ratio:2.45;object-fit:cover}
 .feed h3{margin:20px auto 8px;text-align:center;font-size:19px}
 .tabs{gap:22px;padding:8px 4px 11px}
@@ -1182,6 +1202,7 @@ img{user-select:none}svg{flex:none;vertical-align:middle}
 .eta-dialog p{color:#674e43;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 body:has(#app.page-orders)>#notice{top:auto;bottom:calc(24px + env(safe-area-inset-bottom))}
 
+.ht-replace,
 .ht-workspace,
 .ht-public {
   --ht-text: #30211b;
@@ -1380,6 +1401,56 @@ body:has(#app.page-orders)>#notice{top:auto;bottom:calc(24px + env(safe-area-ins
 .ht-preview-product em.unavailable,.ht-preview-product strong{color:#c02d15}
 .ht-preview-product strong{display:flex;align-items:center;white-space:nowrap}
 @media(max-width:760px){.ht-store label{width:100%}.ht-store select{flex:1}.ht-store{gap:8px}.ht-form{grid-template-columns:minmax(0,1fr)}}
+
+/* 热区海报按原图铺开，预览框沿用同一套百分比坐标。 */
+.ht-tools{flex-wrap:wrap;border:0;padding-bottom:9px}
+.ht-tools [data-ht-action=upload]{display:flex;align-items:center;gap:6px}
+.ht-spec,.ht-spec>div{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;line-height:1.5}
+.ht-spec{font-size:12px;padding:0 14px 12px;border-bottom:1px solid var(--ht-border);color:var(--ht-muted);font-variant-numeric:tabular-nums}
+.ht-spec>span:first-child,.ht-spec strong{color:var(--ht-text)}
+.ht-spec>div{width:100%;gap:4px 6px}
+.ht-spec b{color:var(--ht-green);font-size:13px}
+.ht-spec strong{font-weight:550;margin-right:8px}
+.ht-board{min-width:0}
+#modal:has(.ht-replace){max-width:min(590px,100vw);max-height:94dvh;overflow:auto}
+.ht-replace{padding:18px 20px 0;accent-color:var(--ht-green);font-size:14px}
+.ht-replace .pophead{margin-bottom:10px}
+.ht-compare{display:grid;grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr);gap:8px;align-items:center;color:var(--ht-muted);font-size:12px}
+.ht-compare b{display:block;font-size:14px;line-height:1.55;color:var(--ht-text);font-variant-numeric:tabular-nums}
+.ht-compare span:last-child{justify-self:end}
+.ht-compare span:last-child b{color:var(--ht-green)}
+.ht-result{display:grid;place-items:center;margin-top:12px;background:#f6efe7;border-radius:10px;overflow:hidden}
+.ht-result .ht-overlay>div{position:absolute;background:#d8391914;border:1px dashed #bb2815;box-shadow:inset 0 0 0 1px #fff9;overflow:hidden;display:flex;align-items:flex-start}
+.ht-result .ht-overlay span{color:white;background:#91331dee;padding:2px 5px;font-weight:650;font-size:clamp(10px,2.35cqw,13px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:0 0 5px 0}
+.ht-size-result,.ht-overlay-choice,.ht-confirm,.ht-overlay-choice label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ht-size-result{font-size:12px;color:var(--ht-muted);margin:3px 0 7px;justify-content:space-between}
+.ht-size-result button{font-weight:600;color:var(--ht-green);padding:8px 0;font-size:13px}
+.ht-overlay-choice{gap:4px 22px}
+.ht-overlay-choice label{cursor:pointer;padding:5px 0}
+.ht-overlay-choice input{width:16px;height:16px;cursor:pointer;margin:0}
+.ht-mapping-note{line-height:1.6;margin:5px 0 12px;font-size:13px;color:var(--ht-muted)}
+.ht-mapping-note.ht-warn{color:#a34113;}
+.ht-confirm{padding:12px 0 16px;justify-content:flex-end;border-top:1px solid var(--ht-border);background:white;position:sticky;bottom:0}
+.ht-confirm button{padding-inline:20px}
+@media(max-width:480px){
+ .ht-replace{padding:14px 14px 0;font-size:13px}
+ .ht-compare{gap:4px}
+ .ht-compare b{font-size:12px}
+ .ht-overlay-choice{gap:4px 14px}
+ .ht-confirm button{flex:1}
+ .ht-tools{gap:4px;padding:9px}
+ .ht-tools .ht-tabs button,.ht-tools [data-ht-action=upload]{font-size:12px;padding-inline:7px}
+ .ht-spec{padding:0 10px 9px;gap:2px}
+ .ht-spec>div{margin-top:3px;gap:2px 5px}
+}
+@media(max-width:350px){.ht-tools [data-ht-action=upload] svg{display:none}.ht-tools .ht-tabs button,.ht-tools [data-ht-action=upload]{padding-inline:5px}}
+.ht-result .ht-overlay i{font-style:normal}
+@container(max-width:245px){.ht-result .ht-overlay>div:not(:first-child) i{display:none}}
+@media(max-width:365px){
+ .ht-compare{display:flex;flex-direction:column;align-items:stretch}
+ .ht-compare span{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ .ht-compare svg{display:none}
+}
 
 .a-shell{height:100%;display:flex;flex-direction:column;color:#121212;background:#fff;--ac:#0ac976;--op:#00ae5e;--a-gutter:1.93237cqw}
 .a-header,.a-tabs,.a-strip,.a-search,.a-title,.a-title>button,.a-sort,.a-cost>div,.a-sort button,.a-banner span,.a-tags,.a-capsule{display:flex;align-items:center}
@@ -3804,6 +3875,95 @@ window.M={state:S,operating,master,listed,setListing,previewShop,liveListed:id=>
 
 
 ;
+// “首页模板”与“新增图文货架”共用同一个最终画幅和取景参数。
+const RegionalBanner=(()=>{
+ const ratio=49/20, defaults={counter:9,pick:38,scene:26};
+ const position=c=>Math.max(0,Math.min(100,Number(c.coverPositions?.[c.cover]??defaults[c.cover]??50)));
+ // 铺满后仅一个方向存在溢出。两轴同设可保证老草稿也按实际图片方向取景。
+ function image(c){
+   const src=c.cover==='custom'&&c.custom?c.custom:img(c.cover||'cover');
+   const v=position(c);
+   return `<img src="${h(src)}" alt="${h(c.title||'活动横幅')}" draggable="false" style="object-position:${v}% ${v}%">`
+ }
+ function settings(c){
+   return `<div class="rb-panel">
+    <div class="rb-guide">
+      <div class="rb-thumb">${image(c)}</div>
+      <div class="rb-info">
+       <div class="rb-spec"><b>宽高比 2.45∶1</b><strong>建议 1176 × 480 px</strong></div>
+       <div>JPG / PNG / WebP · 单张不超过 6 MB</div>
+       <div>等比铺满，标题和人脸请避开边缘。</div>
+      </div>
+    </div>
+    <div class="rb-crop">
+      <div class="rb-msg" role="status">正在读取图片尺寸…</div>
+      <div class="rb-control" hidden>
+       <span>调整取景</span><small></small>
+       <input type="range" min="0" max="100" step="1" value="${position(c)}" aria-label="调整横幅取景位置">
+       <small></small><button type="button" data-rb-center>居中</button>
+      </div>
+    </div>
+   </div>`
+ }
+ function bind(root,c,onChange){
+   const box=root?.querySelector('.rb-panel');if(!box||!c)return;
+   const preview=box.querySelector('img'),message=box.querySelector('.rb-msg');
+   const control=box.querySelector('.rb-control'),slider=control.querySelector('input');
+   const [start,end]=control.querySelectorAll('small');
+   const showSize=()=>{
+     if(!preview.naturalWidth||!box.isConnected)return;
+     const source=c.cover==='custom'?c.bannerSource:null;
+     const w=source?.width||preview.naturalWidth,h=source?.height||preview.naturalHeight;
+     const same=Math.abs(w/ratio-h)<=1,tall=w/h<ratio;
+     const loss=Math.max(1,Math.round(100*Math.min(w/h/ratio,ratio*h/w)));
+     const directions=tall?['上','下','高度']:['左','右','宽度'];
+     const [a,b,d]=directions;
+     message.textContent=`原图 ${w} × ${h} px · ${same?'比例匹配，无明显裁切':a+b+'裁切，保留约 '+loss+'% '+d}`;
+     message.classList.toggle('is-fit',same);
+     control.hidden=same;
+     start.textContent=a;end.textContent=b;
+     slider.setAttribute('aria-label','调整横幅'+a+b+'取景位置');
+   };
+   preview.onload=showSize;
+   if(preview.complete)showSize();
+   const move=()=>{
+    const v=+slider.value;
+    c.coverPositions={...c.coverPositions,[c.cover||'cover']:v};
+    const pos=v+'% '+v+'%';
+    preview.style.objectPosition=pos;
+    const main=root.classList.contains('tm-panel')?document.querySelector('.tm-mount .feature img'):
+      document.querySelector('[data-block="'+CSS.escape(c.id||'')+'"] .feature img');
+    if(main)main.style.objectPosition=pos;
+   };
+   slider.oninput=move;
+   slider.onchange=()=>onChange?.();
+   control.querySelector('[data-rb-center]').onclick=()=>{slider.value=50;move();onChange?.()}
+ }
+ const pending=new WeakMap();
+ async function upload(input,c,redraw){
+   const file=input.files?.[0];if(!file||!c)return;
+   input.value='';pending.set(input,file);
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>6*1024*1024)return toast('请选择 6 MB 以内的 JPG、PNG 或 WebP 图片');
+   const src=URL.createObjectURL(file);
+   try{
+    const im=new Image();im.src=src;await im.decode();
+    if(!input.isConnected||pending.get(input)!==file)return;
+    const width=im.naturalWidth,height=im.naturalHeight;
+    const canvas=document.createElement('canvas'),r=Math.min(1,1400/Math.max(width,height));
+    canvas.width=Math.max(1,Math.round(width*r));canvas.height=Math.max(1,Math.round(height*r));
+    canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);
+    const data=canvas.toDataURL('image/webp',.91);
+    if(!data.startsWith('data:image/'))throw Error('decode');
+    c.custom=data;c.cover='custom';c.bannerSource={width,height};
+    c.coverPositions={...c.coverPositions,custom:50};
+    redraw();toast('横幅预览已更新，请核对取景与跳转商品')
+   }catch{if(input.isConnected&&pending.get(input)===file)toast('图片无法读取，请更换图片')}
+   finally{URL.revokeObjectURL(src)}
+ }
+ return {image,settings,bind,upload}
+})();
+
+;
 // 首页精选按商品规格存规则。试算只作用于同步预览，不写顾客会员、签到或已发布版本。
 ;(()=>{
  const tiers={'邻里会员':95,'常购会员':90,'优享会员':85};
@@ -3921,7 +4081,7 @@ function showLive(m,ids=LiveSync.visible().slice(0,1),fake=false){
 function regional(m){
  const pics=chosen(m).filter(p=>p.stock>0);if(!pics.length)return '';
  return `<section class="local"><div class="linehead"><b>${h(m.title)}</b>${m.more==='none'?'':`<button ${m.more&&m.more!=='location'?'data-go="'+h(m.more)+'"':'data-do="location"'}>${h(m.cta||(mode()==='ship'?'切换门店':'精选分类'))}${icon('chevron-right',14)}</button>`}</div>
- ${!m.focus||(listed(m.focus)&&get(m.focus)?.stock>0)?`<button class="feature" data-item="${m.focus||pics[0].id}">${m.cover==="custom"&&m.custom?`<img src="${h(m.custom)}" alt="活动封面">`:photo(m.cover||'cover')}</button>`:''}${shelf(pics,m.id)}</section>`
+ ${!m.focus||(listed(m.focus)&&get(m.focus)?.stock>0)?`<button class="feature" data-item="${m.focus||pics[0].id}">${RegionalBanner.image(m)}</button>`:''}${shelf(pics,m.id)}</section>`
 }
 function featureSlides(){
  const shown=available().filter(p=>p.stock>0),pack=(ids,cat)=>[...new Set([...ids.filter(id=>shown.some(p=>p.id===id)),...shown.filter(p=>p.cat===cat).map(p=>p.id),...shown.map(p=>p.id)])].slice(0,3);
@@ -7228,6 +7388,15 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   const clamp = (number, min, max) => Math.max(min, Math.min(max, number));
   const round = number => Math.round(number * 10) / 10;
   const defaultPoster = { source: 'default', width: 1000, height: 600, name: '今晚吃什么 · 莲藕排骨汤' };
+  const uploadTypes='image/jpeg,image/png,image/webp';
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  function formatSize({width, height}) {
+    const d=gcd(width,height);
+    const ratio=Math.max(width,height)/d<=100 ? (width/d)+'∶'+(height/d) :
+      width>=height ? '约 '+Number((width/height).toFixed(2))+'∶1' : '约 1∶'+Number((height/width).toFixed(2));
+    return `${width} × ${height} px · ${ratio}`;
+  }
+  const posterGuide=()=>`<span>建议尺寸 <b>${formatSize(defaultPoster)}</b></span><span>JPG / PNG / WebP · 单张 ≤ 6 MB</span>`;
   const defaultRegions = defaultCells.map((cell, index) => ({
     id: `area-${index + 1}`,
     x: cell.x, y: cell.y, w: cell.w, h: cell.h,
@@ -7508,14 +7677,18 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
               <button type="button" data-ht-action="draw" aria-pressed="${mode === 'draw'}">画热区</button>
               <button type="button" data-ht-action="preview" aria-pressed="${mode === 'preview'}">试点跳转</button>
             </div>
-            <button type="button" class="ht-button" data-ht-action="upload">替换图片</button>
-            <input data-ht-upload type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <button type="button" class="ht-button" data-ht-action="upload" title="选择新图后先预览，再替换到草稿">${M.icon('image',16)} 替换图片</button>
+            <input data-ht-upload type="file" accept="${uploadTypes}" hidden>
+          </div>
+          <div class="ht-spec">
+            ${posterGuide()}
+            <div>当前画布 <strong>${formatSize(draft.image)}</strong><span>按原图比例完整展示，不裁切</span></div>
           </div>
           <div class="ht-stage-wrap">
             ${stage(draft, mode)}
           </div>
           <div class="ht-stage-info">
-            <span>${M.h(draft.image.name)} <span>·</span> 按原图比例展示</span>
+            <span>${M.h(draft.image.name)}</span>
             <span>${mode === 'draw' ? '按住拖动以画出矩形' : mode === 'edit' ? '拖动热区移动，拖右下角修改大小' : '点选热区，检查跳转目标'}</span>
           </div>
         </div>
@@ -7574,38 +7747,106 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
     }});
   }
 
-  function readPoster(file) {
-    if (!/^(image\/jpeg|image\/png|image\/webp)$/.test(file.type) || file.size > 6 * 1024 * 1024) {
-      M.toast('请选择 6 MB 以内的 JPG、PNG 或 WebP 图片');
-      return;
-    }
-    const picture = new Image();
-    const upload = ++uploadVersion,owner=editShop;
-    const url = URL.createObjectURL(file);
-    picture.onload = () => {
-      URL.revokeObjectURL(url);
-      if (upload !== uploadVersion || M.store().id!==owner) return;
-      const scale = Math.min(1, 1800 / Math.max(picture.naturalWidth, picture.naturalHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(picture.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(picture.naturalHeight * scale));
-      const context = canvas.getContext('2d');
-      context.drawImage(picture, 0, 0, canvas.width, canvas.height);
-      draft = { image: {
-        source: canvas.toDataURL('image/webp', .92), width: canvas.width, height: canvas.height, name: file.name,
-      }, regions: [] };
-      chosenId = '';
-      mode = 'draw';
-      status = '图片已替换，请在新图上重新画热区';
+  function previewPoster(image,root) {
+    const original=draft.image;
+    const ratio=(original.originalWidth||original.width)/(original.originalHeight||original.height);
+    const changed=Math.abs(image.originalWidth/image.originalHeight/ratio-1)>.002;
+    const count=draft.regions.length,owner=editShop;
+    const useOriginal=()=>owner===M.store().id && root.isConnected && original===draft.image;
+    const newSize=formatSize({width:image.originalWidth,height:image.originalHeight});
+    const scaled=image.originalWidth!==image.width || image.originalHeight!==image.height;
+    M.sheet(`<div class="pane ht-replace">
+      <div class="pophead"><b>替换图片预览</b><button type="button" data-do="close" aria-label="关闭">${M.icon('x')}</button></div>
+      <div class="ht-compare">
+        <span>当前画布<b>${formatSize(original)}</b></span>
+        ${M.icon('chevron-right',17)}
+        <span>上传原图<b>${newSize}</b></span>
+      </div>
+      <div class="ht-result">
+        <div class="ht-stage" style="aspect-ratio:${image.width}/${image.height};max-width:${Math.round(42*image.width/image.height*100)/100}dvh">
+          ${artwork({image})}
+          <div class="ht-overlay" aria-hidden="true">${draft.regions.map((r,i)=>`
+            <div style="${regionPosition(r)}"><span>${i+1}<i> · ${M.h(regionName(r))}</i></span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="ht-size-result">${scaled?'等比缩放至 '+formatSize(image):'原比例完整展示，不裁切'}<button type="button" data-ht-repick>重新选图</button></div>
+      <input type="file" accept="${uploadTypes}" data-ht-replace-file hidden>
+      ${count?`<div class="ht-overlay-choice">
+        <label><input type="radio" name="ht-choice" value="keep" checked>沿用 ${count} 个热区及跳转</label>
+        <label><input type="radio" name="ht-choice" value="clear">清空重画</label>
+      </div>`:''}
+      <p class="ht-mapping-note" role="status"></p>
+      <div class="ht-confirm">
+        <button type="button" class="ht-button" data-do="close">取消</button>
+        <button type="button" class="ht-button ht-button-primary" data-ht-confirm>替换到草稿</button>
+      </div>
+    </div>`);
+    const panel=document.querySelector('#modal .ht-replace');
+    const repick=panel.querySelector('[data-ht-replace-file]');
+    const confirm=panel.querySelector('[data-ht-confirm]');
+    const keep=()=>!!panel.querySelector('[value=keep]:checked');
+    const update=()=>{
+      panel.querySelector('.ht-overlay').hidden=!keep();
+      const hint=panel.querySelector('.ht-mapping-note');
+      hint.classList.toggle('ht-warn',!!count && (changed||!keep()));
+      hint.textContent=!count?'替换到草稿后，在图上拖动画框并设置跳转。':!keep()?
+        '替换后将移除草稿中的热区和跳转，需要重新画框。':
+        (changed?'比例已变，热区按原百分比定位。':'已在新图上叠加原热区。')+'请核对位置和跳转。';
+    };
+    update();
+    panel.querySelectorAll('[name=ht-choice]').forEach(control=>control.onchange=update);
+    panel.querySelector('[data-ht-repick]').onclick=()=>repick.click();
+    repick.onchange=()=>{
+      const file=repick.files[0];
+      repick.value='';
+      if(file)readPoster(file,root,panel);
+    };
+    confirm.onclick=()=>{
+      if(!useOriginal())return M.close();
+      draft={image,regions:keep()?copy(draft.regions):[]};
+      chosenId=draft.regions[0]?.id||'';
+      mode=chosenId?'edit':'draw';
+      status=chosenId?'草稿已换图，请试点跳转并核对商品':'草稿已换图，请重新画热区';
+      M.close();
       M.render();
       M.toast(status);
     };
-    picture.onerror = () => {
+  }
+
+  async function readPoster(file,root,panel=null) {
+    const upload=++uploadVersion,owner=editShop;
+    const trigger=panel?.querySelector('[data-ht-confirm]')||root.querySelector('[data-ht-action="upload"]');
+    const valid=()=>upload===uploadVersion && M.store().id===owner && root.isConnected && (!panel || panel.isConnected);
+    trigger.disabled=false;
+    if(!uploadTypes.split(',').includes(file.type)||file.size>6*1024*1024){
+      M.toast('请选择 6 MB 以内的 JPG、PNG 或 WebP 图片');
+      return;
+    }
+    trigger.disabled=true;
+    const picture=new Image(),url=URL.createObjectURL(file);
+    try{
+      picture.src=url;
+      await picture.decode();
+      if(!valid()||(!panel&&document.querySelector('#modal').open))return;
+      const originalWidth=picture.naturalWidth,originalHeight=picture.naturalHeight;
+      const scale=Math.min(1,1800/Math.max(originalWidth,originalHeight));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(originalWidth*scale));
+      canvas.height=Math.max(1,Math.round(originalHeight*scale));
+      canvas.getContext('2d').drawImage(picture,0,0,canvas.width,canvas.height);
+      const encoded=canvas.toDataURL('image/webp',.92);
+      if(!encoded.startsWith('data:image/'))throw Error('无法读取图片');
+      previewPoster({
+        source:encoded,name:file.name,
+        width:canvas.width,height:canvas.height,originalWidth,originalHeight,
+      },root);
+    }catch{
+      if(valid())M.toast('图片读取失败，请试试另一张');
+    }finally{
       URL.revokeObjectURL(url);
-      if (upload !== uploadVersion || M.store().id!==owner) return;
-      M.toast('图片读取失败，请试试另一张');
-    };
-    picture.src = url;
+      if(trigger.isConnected&&upload===uploadVersion)trigger.disabled=false;
+    }
   }
 
   function editField(field, root) {
@@ -7725,7 +7966,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
         return;
       }
       if (field.matches('[data-ht-upload]') && field.files[0]) {
-        readPoster(field.files[0]);
+        readPoster(field.files[0],root);
         field.value = '';
       } else if (field.matches('[data-ht-field]')) {
         editField(field, root);
@@ -9489,12 +9730,12 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  const key=()=>scope()+'-'+ui.kind, shadow={},memory={};
  const ui={kind:'picks',tab:'items',aud:'new',range:'store',tier:'邻里会员',signed:false};
  function start(tab){
-   ui.kind='promo';ui.aud=tab==='member'?'return':'new';ui.tab=tab==='member'?'member':'items';ui.range='store';
+   ui.kind=tab==='regional'?'regional':'promo';ui.aud=tab==='member'?'return':'new';ui.tab=tab==='member'?'member':'items';ui.range='store';
  }
  function theme(cfg){const [,a,b,c]=tones[cfg.tone]||tones.red;return `--tm-a:${a};--tm-b:${b};--tm-c:${c}`}
  function config(m){
    const shared={tone:'red',from:'',to:'',enabled:true};
-   if(m.type==='regional')return {...shared,title:m.title,cta:m.cta||'全部分类',more:m.more||'category',ids:m.ids||[],focus:m.focus||'',cover:m.cover||'cover',custom:m.custom||'',...m.tpl};
+   if(m.type==='regional')return {...shared,title:m.title,cta:m.cta||'全部分类',more:m.more||'category',ids:m.ids||[],focus:m.focus||'',cover:m.cover||'cover',custom:m.custom||'',...(m.coverPositions?{coverPositions:m.coverPositions}:{}),...(m.bannerSource?{bannerSource:m.bannerSource}:{}),...m.tpl};
    if(m.type==='picks')return {...shared,...GridTpl.defaults(),title:m.title||'今日精选',...m.tpl};
    return {...shared,...MemberPricing.defaults,title:m.title||'新人限时专享',ids:m.ids||[],tag:'新人专享',minPrice:true,compare:true,more:'deals',returnMode:'regular',normalTitle:'今日会员精选',couponTitle:'新人专享券',couponIds:['delivery','first','week'],coupons:true,float:true,...m.tpl};
  }
@@ -9637,9 +9878,9 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  }
  function regionPanel(c){
    return `${field(c,'title','栏目标题',14)}<div class="tpl-line">${select(c,'more','标题右侧跳转',[['category','全部分类'],['location','切换门店与配送'],['live','便民欢直播间'],['wow','哇！超值'],['fair','月中鲜价日'],['coupons','领券中心'],['none','不显示']])}${field(c,'cta','入口文字',6)}</div>
-    <div class="tpl-line">${select(c,'cover','横幅图片',[['cover','鲜橙上桌'],['scene','超市实景'],['pick','时令选品'],['counter','店员推荐'],...(c.custom?[['custom','已上传图片']]:[])])}<div class="tpl-field">自定义海报<label class="tpl-btn" style="cursor:pointer">${icon('image',16)}上传横幅<input type="file" hidden data-tm-cover accept="image/jpeg,image/webp,image/png"></label></div></div>
-    ${focusTarget(c)}
-    <div class="tm-inline"><h3>展示商品 <small>${c.ids.length} 件</small></h3>${action('products','选择与排序','','plus')}</div>${ordered(c,'ids')}
+    <div class="tpl-line">${select(c,'cover','横幅图片',[['cover','鲜橙上桌'],['scene','超市实景'],['pick','时令选品'],['counter','店员推荐'],...(c.custom?[['custom','已上传图片']]:[])])}<div class="tpl-field">自定义海报<label class="tpl-btn" style="cursor:pointer">${icon('image',16)}${c.custom?"替换横幅":"上传横幅"}<input type="file" hidden data-tm-cover accept="image/jpeg,image/webp,image/png"></label></div></div>
+    ${RegionalBanner.settings(c)}${focusTarget(c)}
+    <div class="tm-inline"><h3>展示商品 <small>${c.ids.length} 件</small></h3>${action('products','选择与排序','','plus')}</div><div class="rb-products">商品主图为 1∶1 方图，随商品库更新。更换横幅不改变商品和跳转。</div>${ordered(c,'ids')}
     <button class="tm-text" data-tm="branches">修改门店名称与所属区域 ${icon('chevron-right',14)}</button>`
  }
  function promoPanel(c){
@@ -9810,6 +10051,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
  }
  function activate(){
    const page=$('.tm-page'),root=$('.tm-panel'),c=current();
+   if(ui.kind==='regional')RegionalBanner.bind(root,c,update);
    const pick=options=>PickTpl.open({...options,onDone:(ids,rules)=>{options.onDone(ids,rules);draw()}});
    if(ui.kind==='picks'&&ui.tab==='items')GridTpl.activate(c,{root,pick,draw,update});
    const refreshTab=t=>{ui.tab=t;draw();if(matchMedia('(max-width: 760px)').matches)$('.tm-settings').scrollIntoView({block:'start',behavior:'smooth'})};
@@ -9832,13 +10074,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
     if(k==='coupons')return draw();update()
    };
    page.onchange=async e=>{
-    if(e.target.hasAttribute('data-tm-cover')){
-      const f=e.target.files[0];if(!f)return;
-      if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>6*1024*1024)return toast('请选择 6 MB 内的 JPG、PNG 或 WebP 图片');
-      const src=URL.createObjectURL(f);
-      try{const im=new Image();im.src=src;await im.decode();const cvs=document.createElement('canvas'),r=Math.min(1,1200/Math.max(im.width,im.height));cvs.width=im.width*r;cvs.height=im.height*r;cvs.getContext('2d').drawImage(im,0,0,cvs.width,cvs.height);c.custom=cvs.toDataURL('image/webp',.88);c.cover='custom';draw();toast('横幅已更新到预览，请核对跳转商品')}catch{toast('图片无法读取')}finally{URL.revokeObjectURL(src)}
-      return
-    }
+    if(e.target.hasAttribute('data-tm-cover'))return RegionalBanner.upload(e.target,c,draw);
     const d=e.target.dataset,v=e.target.value;
     if(d.mpRule){
       c.promoRules[d.mpRule]={type:v,value:v==='rate'?90:v==='minus'?Math.min(100,get(d.mpRule).old-1):null};
@@ -9883,7 +10119,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
    const {custom,...cfg}=current();
    return {kind:ui.kind,scope:scope(),...cfg,...(custom?{assetId:'上传资源 ID'}:{})}
  }
- window.Templates={start,focusTarget,snapshot,render:renderPage,activate,customer,open,config,bound,displayable,promoProducts};
+ window.Templates={kind:()=>ui.kind,start,focusTarget,snapshot,render:renderPage,activate,customer,open,config,bound,displayable,promoProducts};
 })();
 
 
@@ -11320,7 +11556,7 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
 
 ;
 ;(()=>{
- const chapters=[{"title": "便民欢商城二期运营与开发手册", "short": "使用指南", "links": ["home", "branches", "studio", "fairadmin"], "sections": [["p", "改版先读第 30、31 章。第 16 至 22 章对照原后台和前台样式。第 23 至 34 章含直播、企微、抽奖、分类、底栏与会员折扣。金额与活动均为演示。"], ["table", [["任务", "原型入口", "要核对的结果"], ["开新店、铺货", "门店与区域、商品上架", "按价格来源取价，库存不串店。"], ["调整首页", "首页装修、首页模板、图片热区", "图、商品、跳转目标与发布名单一致。"], ["更换活动", "鲜价日设置、超值活动", "一个控制陈列，一个设置促销价。"], ["直播卖货", "直播中控台、同步区域", "逐店预览首场，再按商品查可提门店。"], ["线上线下用券", "优惠券设置、收银互通", "同一张券不能被两端重复使用。"], ["新单与配送", "店员工作台、店员配送", "一人领配货，送达者单独计补贴。"], ["处理超时", "我的订单、优惠券设置", "查送达时间、客服入口与补贴券。"], ["核对补贴", "配送设置与补贴", "按送达日期和员工核对应计金额。"], ["查看数据", "商城经营分析、直播中控台", "筛选区域与门店，按场次查往期成交。"], ["配置企微", "企微福利设置、门店企微福利", "核对群码、客服码和分享后进入的门店。"]]], ["head", "怎么用这份原型"], ["p", "电脑用左侧菜单，手机点首页右上角的三个点。「开发标注」查看当前页规则和配色，手册标题下可打开对应页面。"], ["head", "本次交付的边界"], ["p", "导出副本保留页面和业务配置。演示订单、店员名单和补贴明细不随文件发送。"], ["p", "文中的接口名称是建议，供两方评估。账号权限、真实直播、定位、支付、门店收银、打印机及补贴发放需另行开发或联调。原型通过不等于生产验收通过。"], ["check", ["交付版本", "2026 年 12 月 12 日。用配套原型与本版手册共同评审，新增范围、工期和报价由双方确认。"]]]}, {"title": "门店与商品怎样分开管理", "short": "开店与铺货", "links": ["branches", "listing", "templates"], "sections": [["p", "总部只维护一次商品资料。以同一款红提为例，绿都店可卖 11.80 元，大关城市花园店可卖 12.50 元，碧海店可暂停日常销售。调整一家店不应覆盖其他店。"], ["head", "运营操作"], ["p", "1. 在「门店与区域」新增筹备店。填写门店名、运营区域、所在城市、地址和定位。运营区域决定哪个中心管理它，城市用于顾客找店。"], ["p", "2. 复制已有首页或使用初始排版。新店库存从零开始，日常商品默认下架。在「商品上架」按店核对价格来源、库存及上下架，再预览并启用门店。"], ["p", "3. 区域批量铺货先选范围，检查店名和件数。到家与自提用本店货架，全国快递另设开关，直播按场次独立选品。"], ["table", [["角色", "可管理内容", "服务端必须拦截"], ["总部", "商品源、区域和可授权门店", "用装修批量改写各店实物库存。"], ["区域运营中心", "辖区门店、活动与本区直播", "越区勾店、用他区账号发布内容。"], ["店长", "本店货架、自播、配送和核销", "跨店改价、查看别店员工明细。"], ["店员", "本店履约、单独授权的自播", "借用别人的身份接单或确认送达。"]]], ["head", "开发约定"], ["p", "商品规格编号 skuId 全局唯一。门店编号 storeId 不随改名变化。regionId 关联运营区域，cityCode 用于查找门店。按 storeId 与 skuId 保存门店价、可售量、上架开关和版本。"], ["p", "建议用 GET /stores 查询授权门店，用 PATCH /stores/{id}/items 修改指定商品。批量提交要逐店验权并返回成功和失败原因。生产环境须从登录身份推导权限。"], ["check", ["共同验收", "新店复制贵阳模板后应无可售库存。只给该店上架一款商品，切回原店检查价格和数量未变。将门店调区后，历史订单仍保留原归属。"]]]}, {"title": "首页装修、图文货架与热区", "short": "首页模板", "links": ["home", "templates", "hotspot"], "sections": [["p", "排版、内容和商品资料由三个入口分别维护。只想统一各店首页结构时，在首页装修同步顺序与显隐。要统一某块内容时，进对应模板选店发布。"], ["head", "运营操作"], ["p", "1. 在「商城首页」右侧拖动模块或用箭头排序，调整显隐。点「保存排版」保存本店，点「应用排版到门店」核对名单。到家和自提共用排版，快递单独装修。"], ["p", "2. 打开「首页模板」修改内容。先看新人和老客预览，再点「应用到首页」。可选本店、本区、所有营业店或指定多店。历史版本先还原到编辑区，再确认应用。"], ["table", [["模块", "运营能改什么", "顾客看到什么"], ["今日精选", "各格标题、标签、商品和顺序", "主品没货时按备选补位，无货隐藏。"], ["新老客活动", "按规格设新人折扣或直减，按等级设会员价和签到条件。", "商城首单后进入会员精选，详见第 34 章。"], ["区域图文", "地区标题、横幅、商品及图文跳转", "同一排版可显示本地不同货架。"], ["图片热区", "上传图，在图片上画框并看图选商品", "点不同商品图进入对应商品详情。"], ["推荐瀑布流", "模块位置、显隐和活动入口", "两列商品和活动海报，向下继续加载。"]]], ["head", "开发约定"], ["p", "模板存模块编号、顺序、显隐、图片、跳转类型及目标编号。热区按图片原始宽高保存相对坐标。预览与发布用同一套裁切方式，替换图片后重新校验边界与目标商品。"], ["p", "建议用 POST /pages/preview 返回每店可售数、无效目标和冲突版本。POST /pages/publish 接收版本、目标店清单与同步字段。保留历史和操作人，不用源店售价覆盖目标店。"], ["check", ["共同验收", "把同一张图上的两个热区分别指到红提和苹果。手机宽度下点击核对。红提未上架的店应被提示或禁止应用，未勾门店应保留原图。"]]]}, {"title": "月中鲜价日怎样换图、换品和同步", "short": "鲜价日设置", "links": ["fair", "fairadmin", "listing"], "sections": [["p", "贵阳片区做周末水果活动，清镇继续使用原来的会场。改会场图和选品即可保留各店独立售价，无需改商品库原图。"], ["head", "运营操作"], ["p", "1. 在「月中鲜价日」右侧点「编辑月中鲜价日」，或从后台进「鲜价日设置」。先在预览上方选一家门店作为编辑样板。"], ["p", "2. 点「替换主图」。建议 820 × 740 像素，顶部给导航留白。可上传 8 MB 以内的 JPG、PNG 或 WebP。查看左侧真机比例预览。"], ["p", "3. 点分区，修改名称，点「选品与排序」。用缩略图、名称、规格确认商品。在商品行点「换图」只改该商品的会场展示图。点「恢复默认」回到商品库图。"], ["p", "4. 点「应用到区域 / 门店」。可一键选本店所在区域，或先清空，再筛选区域勾店。检查底部完整名单、分区数和可售件数，确认后切店复核。"], ["table", [["操作", "同步到所选门店", "保留不动"], ["替换主图", "会场顶部画面", "其他页面横幅、商品库主图。"], ["重新选品", "分区名、选品规则、商品顺序", "每店售价、库存和上架状态。"], ["某商品换图", "当前会场中该规格的展示图", "同款在详情、其他活动的图。"], ["只应用底栏", "五个入口的名称、图片和目标，详见第 33 章。", "会场主图、分区、选品和单价。"]]], ["head", "开发约定"], ["p", "按活动、门店和版本保存头图、分区、排序及按 skuId 绑定的展示图。自动模式按店选货，手选模式过滤未上架和缺货品。空分区隐藏，无可售商品的门店不能发布。图片文件去重，改图时更新引用。"], ["check", ["共同验收", "将贵阳五店主图同时换掉，清镇不变。把红提换成苹果，不能沿用红提图。随后只恢复绿都店的默认图，其他四店仍使用活动图。"]]]}, {"title": "哇！超值与新人促销怎样计价", "short": "超值活动", "links": ["wow", "wowadmin", "deals", "cart"], "sections": [["p", "「月中鲜价日」管理会场陈列。「超值活动」管理活动价和档期。商品在详情、购物车和结算页的金额要能对上，海报上的字不能决定顾客实付。"], ["head", "运营操作"], ["p", "1. 打开「超值活动」，选择样板门店和档期，填写标题和副标题。在商品行配置活动价及卖点。主推商品支持换图和改标题，最多设四个自定义分区。"], ["p", "2. 预览顶部主推大图、横向商品小图、分区和降价列表。点「应用到本店」或「应用到门店」。批量发布会带活动价，请先确认其他门店能接受该价格。"], ["p", "3. 在顾客端点「哇！超值」，切换主推款、进详情、加购。回到会场和购物车，检查同一商品的日常价、到手价和节省额。"], ["table", [["情况", "演示处理", "运营复核"], ["本店日常价 9.90 元", "活动价 5.99 元，立省 3.91 元", "节省额由价格计算。"], ["另店日常价 5.50 元", "不套用 5.99 元活动价", "无有效价差时跳过。"], ["主推款在另店无货", "取该店可售商品并重置主推素材", "不能让旧图指向新品。"], ["新人价低于活动价", "按更低有效价成交", "特价商品不再叠商品券。"]]], ["head", "开发约定"], ["p", "建议用 POST /pricing/quote 统一试算。传门店、渠道、规格、数量和活动版本。返回日常价、成交价、优惠来源、有效期及不可用原因。金额按分计算，优惠与库存都要在支付前再校验。"], ["p", "活动到期、切店、切规格或新人资格变化，提示顾客确认新价格。正常货架活动仅用于到家、自提。直播价和全国快递单独取价。"], ["check", ["共同验收", "新用户与老用户各走一次。检查活动区间外、门店无价差、库存归零时的显示。确认运费券最多抵扣实际配送费。"]]]}, {"title": "总部、运营中心与门店怎样同时开播", "short": "直播分场", "links": ["studio", "sync", "branches", "live"], "sections": [["p", "本版按一个运营区域对应一个运营中心演示。每个中心可自行选择参与店，各店也能独立开播。首页优先展示本店直播，其次是已参加的区域场，再到已同步的总部场。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」选择区域，也可细选区域内的门店。点「保存总部同步范围」。全选模式可含新增门店，指定名单只覆盖已选门店。"], ["p", "2. 在「直播中控台」选贵阳运营中心，点「选择参与门店」。可选本区全部营业店，或按名称、城市、编号筛选后指定门店。保存后立即生效，下场沿用，可再调整。"], ["p", "3. 需要自播的店在「单店自播」搜索并选店，也可在「门店与区域」进入门店自播。各场分别改标题、选商品、设价格、开播和下播。在「同步区域」点「按店预览」核对。"], ["table", [["同一时间", "首页首场", "场次结束后"], ["绿都店自播且参加贵阳场", "绿都店自播", "贵阳仍开播就接回贵阳场。"], ["大关城市花园店参加贵阳场", "贵阳运营中心", "区域下播后接已同步的总部场。"], ["碧海店未参加贵阳场", "已同步的总部场", "没有直播再找可见回放。"], ["未同步且本地未开播", "优先本店或本区回放", "无回放可约下场，无内容隐藏。"]]], ["head", "开发约定"], ["p", "频道区分总部、运营中心、门店。保存归属编号、场次编号、总部覆盖区域、区域参与店、名单模式和版本。每场独立记录主播、货架、价格、福袋、回放。参与店与可提店分别保存。"], ["p", "建议用 GET /live/visible 按当前门店返回有权观看的场次。所有正在直播的场次优先于回放，同类按本店、本区、总部排序。指定名单不自动纳入新店。"], ["check", ["共同验收", "按上表同时开三场，逐店核对。依次结束绿都店和贵阳场，绿都店首页应先回贵阳、再回总部。未选店不得进入该区域场。"]]]}, {"title": "边看边买与门店核销", "short": "直播交易", "links": ["listing", "studio", "live", "orders", "merchant"], "sections": [["p", "总部能跨区选提货店，区域场只能在参与店中选，门店自播暂按本店自提演示。能看到直播的顾客，仍需查看每款商品的实际可提范围。"], ["head", "运营操作"], ["p", "1. 在「商品上架」进入直播货架，选频道和商品，设置本场是否上架及自提门店。总部直播独立选品，店员自播仅选本店在售有货款。未营业或库存不足的店不能接新预留。"], ["p", "2. 主播在便民欢小程序内开播，场控推讲解卡、调本场价、开秒杀或发福袋。顾客点分享卡返回同一场，看购物袋并在本商城下单。下播后可设置回放。"], ["p", "3. 顾客选择提货店，授权定位时优先显示附近可提店，拒绝时手动查找。支付后出示提货码。实际门店进「门店核销与打单」查验，核对商品后完成交付。"], ["table", [["场景", "库存与订单", "不得发生"], ["绿都店预留红提一份", "可售量减一，保存原提货店和成交价", "其他店同时扣减。"], ["碧海店在允许名单且有货", "释放绿都预留，扣碧海库存并记核销店", "按碧海日常价重新收款。"], ["未授权店、目标店缺货", "拒绝换店，原预留仍有效", "先释放再发现无法提货。"], ["两个店同时扫同一码", "只允许一次成功，返回核销凭证", "两张核销单、两次扣库存。"]]], ["head", "开发约定"], ["p", "建议 POST /live/orders 保存 channelId、sessionId、skuId、实付、价格版本、可提店快照、预留店和来源。多商品同单取可提店交集。提交时重验价格、秒杀名额和库存，变价须重新确认。"], ["p", "POST /pickup/verify 应在一个事务中校验提货码、订单状态、实际店、权限、券范围与库存，再转移预留、登记核销。订单归属与履约门店分列统计，退款单禁止核销。"], ["check", ["共同验收", "付款后调整参与名单，已付订单仍按原范围处理。门店自播订单去别店必须被拒绝。真实推流、录制和分享需用两台真机及中控验证。"]]]}, {"title": "优惠券与线下收银怎样共用", "short": "优惠券互通", "links": ["admin", "coupons", "pos", "checkout"], "sections": [["p", "先用一张两端通用的满减券试点。商城与门店收银共用同一张券的编号和状态，核销一次后另一端不可再用。先约定由哪一方保存最终券状态。"], ["head", "运营操作"], ["p", "1. 在「优惠券设置」选主动领取、商城首单或直播福袋，配置发放总量、使用渠道和门店。指定门店保存本次名单，全部门店模式包含新店。"], ["p", "2. 选券型和商品范围，设领取当日、次日、延迟或固定日期生效，再选每天或每周及时间段。确认预览后发券，切换到其他区域验证领取与使用限制。"], ["table", [["券型", "核对方法", "示例与限制"], ["满减、阶梯满减", "只算符合条件的商品金额", "满 49 减 4，满 79 减 8，取最高可用优惠。"], ["折扣、兑换", "校验折扣上限、指定规格", "兑换券只抵符合规则的商品。"], ["第 N 件折扣、买赠", "同款数量需达到规则要求", "买二赠一需要加购三件。"], ["配送费券", "只用于外卖，最多抵实际运费", "3 元券抵 2 元运费，最多省 2 元。"]]], ["head", "开发约定"], ["p", "联调前双方交换会员、门店、商品规格、券模板、券实例和原单号的对应表。规则带版本，已领券保留发放时规则。推荐按试算、锁定、核销、解锁、撤销和日对账分别提供能力。"], ["p", "POST /coupons/redeem 使用唯一请求号，重复请求返回原结果。超时先查状态，避免二次核销。撤销关联原交易，记录原因。对方不支持的规则应限制渠道或阻止发布。"], ["head", "与门店参考界面的差异"], ["p", "原型按主动领券每人每模板一张、每单用一张、关闭转赠和叠加演示。每月周期、多张共用、每日张数、转赠、充值返券等需收银方确认字段与可用能力后再定范围。"], ["check", ["共同验收", "小程序领券，门店核销，再回商城重复使用应失败。撤销后查券状态与流水，过期券不得重新可用。"]]]}, {"title": "订单打单与本店员工接单", "short": "订单履约", "links": ["merchant", "dispatch", "labor", "orders"], "sections": [["p", "门店完成拣货后，外卖订单进入本店的待配送列表。A、B、C 均可见，谁先用本人账号接单就由谁负责。店长可改派，顾客不需要重新下单。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选本店。绑定员工账号编号和姓名，启用配送权限。设本店每单金额。向其他店应用补贴只复制单价，不复制员工。"], ["p", "2. 从店员工作台或门店端接单拣货，核对小票，点「完成拣货」。员工在「店员配送」点「立即接单」。也可点「生成演示单」直接试接一笔。"], ["p", "3. 切到其他账号检查任务已被接走。接单员工送到后点「确认送达」。如途中换人，店长选择改派对象并填写原因，也可退回待接列表。"], ["table", [["订单类型", "门店操作", "完成条件"], ["员工配送", "接单、拣货、本人认领、送达", "最终配送人确认，生成一笔补贴。"], ["外部骑手", "交给外部骑手，跟踪配送", "完成送达，不产生本店员工补贴。"], ["门店自提", "备货并查验提货码", "核销成功，不能重复扫码。"], ["全国快递", "选可寄商品，按发货与签收处理", "订单完成，不进入员工待配送池。"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/claim 从登录信息读取员工与门店。只更新门店一致、状态待配送、无人接单且版本相符的记录。仅一行成功才算接到，其他人收到已接单提示。"], ["p", "确认送达时校验当前配送人。退回、改派、异常都保留原负责人、操作人、时间及原因。接单前只展示大致区域。接单自动打单按订单号去重，打印失败可重试，补打要留次数。"], ["check", ["共同验收", "模拟打印机离线，订单应保留。恢复后重试小票。两个员工同时接同一单，限一人成功。员工在途时不得直接停用其账号。"]]]}, {"title": "员工补贴怎样计算与核对", "short": "补贴结算", "links": ["labor", "dispatch", "merchant"], "sections": [["p", "补贴按最终配送人确认送达的有效单计算。示例设为每单 3 元，实际金额由各店设置。顾客支付的配送费单独记录，免运费也可以给员工计补贴。"], ["head", "店长与财务操作"], ["p", "1. 在「配送设置与补贴」选择门店，按送达日期、店员和结算状态筛选。先对员工汇总，再核对订单号、送达时间、锁定单价和金额。"], ["p", "2. 选择待结算记录，确认笔数和总金额后点「模拟结算」。遇到未结异常单，在门店订单详情填写原因后冲销，保留原始记录。原型不打款。"], ["table", [["订单举例", "员工归属", "应计金额"], ["A 接单后门店调价至 4 元", "A 送达，沿用接单时的 3 元", "3 元"], ["A 按 3 元接单，店长改派 B", "B 送达，只给 B 计一单", "3 元"], ["订单退回，C 按新价重接", "C 送达，按重接时单价", "4 元"], ["外部骑手或未送达", "无员工补贴", "0 元"], ["上述前三笔均有效", "三人合计三单", "10 元"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/complete 在同一事务中更新送达状态和补贴明细。明细以订单号唯一，保存门店、员工、单价快照、送达时间、状态和结算批次。重复送达不能重复入账。"], ["p", "POST /settlements 接收本店待结算明细编号和幂等号，重新校验状态与合计。补贴汇总按有效明细求和。已结算后发生退款或投诉，建议走单独调整记录和审批，规则由财务确认。"], ["check", ["共同验收", "让 A 接单后改价，再改派 B。A 应计零，B 只得原单价一次。冲销未结记录后再筛选，应计金额减少，历史仍能查询。"]]]}, {"title": "开发联调与上线验收", "short": "联调清单", "links": ["sync", "fairadmin", "pos", "dispatch"], "sections": [["p", "先以贵阳两家参与店和一家未参与店做试点。每个场景记录门店、账号、时间、版本、输入、预期、实际结果和截图。缺少实机或外部回执时标为待联调。"], ["head", "开发交接"], ["p", "以下是建议接口和约束，开发可复用现有命名。配置提交须带来源、目标门店、版本和操作编号。服务端校验权限与版本，返回每店结果及失败原因，不能静默跳过。"], ["table", [["联调项目", "双方要做的动作", "通过标准"], ["门店配置", "跨区尝试发布，分别修改图和售价", "越权被拒，未选门店无变动。"], ["门店直播", "同时开总部、区域、门店三场", "逐店首场与切换顺序正确。"], ["音视频", "真机开播、分享、断网重连、回放", "回原场，回放不沿用过期秒杀。"], ["订单库存", "并发抢最后一件，重复支付回调", "不超卖，订单、库存各更新一次。"], ["跨店核销", "两店同时扫码，目标店再模拟缺货", "仅一次成功，失败不丢原预留。"], ["收银共券", "线上领、线下用、重复核销、撤销", "两端券号、状态和金额一致。"], ["外卖履约", "断开打印机，换账号抢单与送达", "可重试，只有一名配送人计费。"], ["补贴结算", "重复提交、冲销并导出对账", "明细与汇总一致，不能重复结算。"]]], ["head", "评审会上需要确认"], ["p", "运营确认一个区域是否有多个运营中心、门店自播是否允许跨店提货、名单是否每场重选。当前演示为一地一个中心、单店自播本店提货、参与名单沿用到下一场。"], ["p", "开发确认小程序真实音视频能力、并发目标、回放存储和费用。收银方确认券账归属、支持的券型和故障补偿。财务确认补贴单价、结算周期、送达凭证及退款调整规则。"], ["check", ["上线依据", "本手册是需求评审稿。真实设备、实机支付与外部系统联调通过后，再把验收记录、正式报价、运维费用和交付日期写入双方确认单。"]]]}, {"title": "店员开通、新单提醒与配货", "short": "店员工作台", "links": ["labor", "me", "staff", "dispatch"], "sections": [["p", "顾客付款后，绿都店三名在岗店员都能看见新单。A 点「我来配货」，B、C 能看到任务已有负责人。A 配齐后，B 可以认领配送。配货和配送各记一次负责人。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选店，填写姓名和微信会员编号。启用店员账号，按人开关新单提醒。需要直播的店员另开权限，见第 14 章。"], ["p", "2. 用本人账号进「我的 → 店员工作台」。点「订阅微信提醒」模拟同意，然后模拟顾客下单。点「绿都店，陈女士下单啦！」查看订单。测试完整链路时，从商城购买商品并模拟支付。"], ["p", "3. 认领后按名称、规格和数量核对商品，配齐后点「完成配货」。顾客信息按岗位展示，通知不带电话、门牌和提货码。模拟单仅用于演练，不扣真实库存。"], ["table", [["情形", "店员看到的内容", "处理方式"], ["未订阅或没收到", "待配货列表和未处理单数", "仍可认领，前台恢复时补拉。"], ["同事已接或已退款", "配货人或订单已关闭的提示", "禁重复接单。店长可退回重派。"], ["已完成配货", "外卖待配送、自提待提、快递待发", "配货人不自动领取配送补贴。"], ["直播提货单", "统一预留后进入提货码流程", "不进入普通配货池，避免重复占货。"]]], ["head", "开发约定"], ["p", "POST /staff/bind 关联会员、任职门店和工号。按支付回执创建任务，以订单号、员工、通知种类去重。进入工作台、点击消息、提交配货时均复核身份和状态。"], ["p", "POST /picks/{id}/claim 仅允许一人更新待接单状态。按规格记录应拣量、实拣量、配货人和时间。打印失败单独重试。转派前暂停原任务，保留历史，重置勾选。"], ["p", "微信订阅消息需本人授权。一次性授权按一条通知处理，开发须核实账号是否有适用模板。正式版应保留站内待办、重试记录和无人接单告警。"], ["check", ["共同验收", "A、B 同抢一单，仅首人成功。调到别店、账号停用或退款后，从旧消息进入不能操作。完成配货一次只能生成一个配送任务。"]]]}, {"title": "顾客看配送进度、取消与领取超时券", "short": "外卖超时", "links": ["orders", "staff", "merchant", "admin", "coupons"], "sections": [["p", "顾客在「我的订单」只看进度和时间，不展示员工姓名、位置或路线。结算时明确预计最晚送达时间、超时补贴条件和金额。示例为即时单 30 至 45 分钟送达。"], ["head", "同一笔外卖订单"], ["table", [["时间或状态", "顾客能做什么", "门店和系统怎么处理"], ["10:15 已付款", "看到预计 11:00 前送达，可取消退款。", "待接单。取消成功后退券、回补库存，关闭待办。"], ["门店首次接单", "看到已接单或配货中，取消须联系客服。", "记录首次接单时间，重派不恢复自助退款。"], ["10:43 配送中", "看到预计还有 17 分钟。可催单或提交取消请求。", "店员确认送达，客服待处理列表保留诉求。"], ["11:10 仍未送达", "「我的优惠券」收到 3 元超时券。", "宽限 10 分钟，按原订单只补一次。"], ["送达或发生争议", "看送达时间和客服回复。", "员工补贴与顾客补偿分别核算。"]]], ["head", "运营操作"], ["p", "1. 「优惠券设置 → 到家超时补贴」选择门店，设置开关、分钟数、金额和有效期。示例为超出承诺时间 10 分钟，也可选 15 分钟或自定义。新配置只对新单生效。"], ["p", "2. 订单中点「模拟超时」，查看券包和原单号。示例券限本店下一笔外卖抵商品款，7 天有效，特价商品除外。达标前取消、退款不补，已发券暂按继续有效处理。"], ["p", "3. 接单后点「联系客服」。门店在「客服待处理」回复。申请取消不会直接退款，正式版由有权限的客服核实备货与配送状态后执行退款并通知顾客。"], ["head", "开发约定"], ["p", "下单保存承诺时间、宽限、券规则和版本。预约单以预约时段结束为准。服务端定时扫描未送达单，送达事件再补查一次。用原单号和补贴类型去重，失败可重试。"], ["check", ["共同验收", "同时发起取消与接单，只能一方成功。分别在宽限前、达到时、送达后重查，核对不漏发、不重复。自提、快递、直播提货单不补外卖券。"]]]}, {"title": "员工开播、回放与下场预约", "short": "回放与预约", "links": ["studio", "sync", "labor", "staff", "live"], "sections": [["p", "总部、运营中心和门店分别管理场次。先确认谁有开播权限，再看这家店是否已有直播。直播覆盖店、直播商品提货店、主播所属店分别记录。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」内逐区勾店，运营中心在「选择参与门店」内选本区门店。两份名单互相独立。「配送设置与补贴 → 店员账号」按人开启本店开播权限。"], ["p", "2. 店员用本人账号进工作台。已接收总部场就看到「总部直播中」。没有上级实播覆盖且本店空闲，有权限的人才能开本店场。总部中控与员工端分角色管理。"], ["p", "3. 进「直播中控台 → 回放与预约」，填写下场主题、北京时间，发布预告。下播后有录制素材时默认发布回放，也能关闭自动发布，审核后再上架。"], ["table", [["状态", "顾客首页与直播间", "权限与提醒"], ["正在直播或暂停", "按本店、区域、总部看直播。", "暂停保留场次，其他店员不能抢播。"], ["员工先播，上级后覆盖", "保留本店场，结束后再跟播。", "仅本人在员工端结束，后台保留记录。"], ["无人直播，有回放", "继续看上场，能预约下一场。", "可选开播时或提前 5、10、30 分钟。"], ["仅有预告", "显示主题和开播时间。", "可取消或修改提醒，改期须重新约。"], ["暂无内容", "隐藏首页直播栏。", "无录像不能显示虚假回放。"]]], ["head", "开发约定"], ["p", "开播时服务端校验员工、门店、直播权限、冲突和场次版本，记录实际主播。实播中先完成交接再停号。回放转码完成且审核通过后方可见，回放不可参加已结束的福袋和秒杀。"], ["p", "按会员、场次、门店保存预约。开播前复核范围、取消状态和授权。提前提醒与实际开播按授权额度发送，不能把一次授权用两次。排期不会自动开启摄像头。"], ["check", ["共同验收", "总部勾选和移除绿都店各试一次。A 有权限、B 无权限，核对按钮和后台校验。下播后能看回放，取消预约不再提醒。改期、停播、无录像分别验证。"]]]}, {"title": "直播福袋与优惠券排除规则", "short": "福袋与用券", "links": ["admin", "studio", "live", "coupons", "cart"], "sections": [["p", "每轮福袋送券或积分。原型模拟一人中奖，正式开发前核定预算、开奖和补发规则。"], ["head", "运营操作"], ["p", "1. 先在「优惠券设置」选择「直播福袋」，设置有效期、渠道、适用门店和排除范围。中控只列出覆盖所有参与门店且仍能发放的小程序可用券。"], ["p", "2. 中控或主播端选择奖品、份数和倒计时。开奖后券进券包，积分按自然年清零。赠分与消费每 100 元积 1 分分开记账。"], ["p", "3. 默认排除特价。活动、类目、子类和单品可多选，命中任一项不凑门槛、不抵扣。例中每单择优用一张券。"], ["table", [["设置示例", "结算规则", "核对结果"], ["排除活动", "可选新人、会员精选、超值、鲜价日、直播及回放、直播秒杀。", "命中被排除活动，即使按日常价销售也不算。"], ["排除类目与单品", "排除肉禽蛋，再单独排除蓝莓。", "鸡蛋、蓝莓均不能凑满减，其他商品单独计算。"], ["满 50 减 10", "普通商品 40 元，排除品 20 元。", "实付前合计 60 元，合格 40 元，还差 10 元。"], ["再加普通商品 10 元", "合格额达到 50 元。", "只减一次 10 元，商品实付 60 元。"]]], ["head", "开发约定"], ["p", "以场次、福袋轮次和会员号防止重复发奖，开轮锁定券版本和预算。积分流水写入奖励来源、到账和失效时间。失败时记录原因，补发不能重复入账。"], ["p", "计价服务根据活动编号、成交价、类目和规格逐行过滤，结算页返回未参与原因和差额。核销前再试算。收银若不能识别活动或商品明细，先限制使用渠道，禁止按整单总额误抵。"], ["check", ["共同验收", "改模板后老券规则不变。混合购物车只算合格商品，重复开奖只发一份。"]]]}, {"title": "现有后台如何接入二期原型", "short": "后台融合", "links": ["listing", "templates", "admin", "studio", "merchant"], "sections": [["p", "前台按本版原型验收，「我的」沿用便民欢现有会员页。后台保留现有菜单和数据关系，按下表扩展。以下基于登录界面核对，接口、权限和表结构由开发确认。"], ["table", [["现有入口", "已看到的能力", "二期需要增加或调整"], ["商品管理 → 商品列表", "总部商品源、批量铺货、门店商品、自营商品、价格与库存模式。", "增加渠道开关、活动引用、展示图和标签。保留收银绑定。"], ["页面装修", "已有页面设计器、图片、轮播、宫格、精选商品、预览和保存。", "加新人券区、今日精选、瀑布流、热区和直播图标。按店预览和发布。"], ["营销组件 → 营销活动", "邻里拼团、限时秒杀、每周上新，包含门店、档期和库存。", "会场引用活动编号，沿用库存占用规则。新增券互斥判断。"], ["营销组件 → 优惠券", "通用、门店、单品、商城分类、店铺分类。已有满减和折扣。", "保留原适用范围，扩展优惠方式、排除条件、福袋和超时发券。"], ["店铺、用户和权限管理", "门店区域、会员、角色和权限。", "增加运营中心与所辖店、会员与雇员绑定，单独授予开播权。"], ["订单管理 → 线上订单", "有店铺、买家、支付、配送、活动、售后和导出。", "增场次、提货店、核销店、配货人、送达时间、小票及补贴。"]]], ["head", "直播和收银的边界"], ["p", "当前账号菜单未见独立直播中控台，先按新增评估。直播商品引用商城规格，订单回到线上订单。收银接口、视频传输及录制、打印设备分别列出依赖与费用。"], ["check", ["开发反馈", "每行标明可复用项、改造项、新增项、负责人、费用及联调时间。仅看到菜单不能认定后台服务已具备。"]]]}, {"title": "「我的」在原会员页上增加什么", "short": "我的页面", "links": ["me", "orders", "coupons", "staff", "labor"], "sections": [["p", "以现有小程序截图为底稿。按 408 宽标注，单位为逻辑像素。底色 #F8F6F4，白卡圆角 13，卡间距 9。保留老会员账户和已有业务入口，昵称、余额和订单数从服务端读取。"], ["table", [["由上至下", "文字、尺寸与颜色", "点击与数据变化"], ["个人资料", "头像 50，昵称 20 粗体。下行 12 灰字「当前门店 · 绿都店」。", "点店名切换，设置键进个人设置。切店刷新任职和活动资格。"], ["会员等级", "388 × 109 红卡。#D52B20 至 #991711。等级 20，金额用 #FFE9AD。", "显示近 90 天有效消费、单数和升级差额。点「查看权益」查条件。"], ["三项资产", "等分三栏，数字 19 粗体，标签 12。余额、可用积分、优惠券。", "余额查充值，积分查明细，优惠券直达未使用。余额不含赠券面额。"], ["会员码与提货码", "白底双列，图标底框 34，主字 15，说明 12。", "会员码识别身份。提货码只列待自提订单，退款或核销后移除。"], ["我的订单", "五列保留待付款、待发货/自提、待收货、待评价、退款售后。", "角标按本人订单计数，零隐藏。配送中归待收货，备好自提仍归第二项。"], ["店员与常用服务", "有权限才插入工作台。增加本店企微福利。原四列服务下加我的直播、领券中心、配送进度、我的预约。", "店员待办按任职店计数，不能混入个人订单。无权限整行收起。"]]], ["head", "旧功能怎么接"], ["p", "每日红包、签到、充值、地址、收藏、推广、线下订单、物业费等沿用已有页面。原型对部分入口只演示空状态。示例升级条件为满 300 元且 3 单，正式读取既有等级规则。"], ["check", ["共同验收", "切换普通会员和本店员工，比较服务入口与角标。充值后核对本金与赠券，提货后复查码已消失。"]]]}, {"title": "底栏直播入口怎样换图和动图", "short": "直播图标", "links": ["templates", "studio", "home", "me"], "sections": [["p", "运营可在「首页模板」或「直播中控台」打开直播图标设置。两处共用一条配置，修改底栏中间的圆形图片。主播头像、直播画面、首页预告封面和商品主图分别维护。"], ["head", "运营怎样上传"], ["p", "1. 先查看当前门店效果。选本地 JPG、PNG 或 GIF，建议 216 × 216 或 300 × 300 像素，正方形，单张不超过 2 MB，宽高各不超过 4096 像素。"], ["p", "2. 检查圆形裁切。脸和标志居中，四角留空，右上留出状态角标。先在五项底栏中预览播放和文字，再选区域或指定门店，核对店名后应用。"], ["p", "3. 恢复默认时也要选择门店。只恢复所选门店，其他店的图不动。更换图片不改变直播间、开播权限或可提货范围。"], ["table", [["区域", "显示规格", "开发动作"], ["圆图", "直径为屏宽的 11.3%，390 宽约 44，414 宽约 47。边框 1，#FC8C5D。", "居中等比裁切，保留 GIF 帧。加载失败回退默认主播图。"], ["状态角标", "右上红底 #FF3128，白字约 10。直播、回放、预告或直播间。", "读取当前店可见场次。素材中不要写死状态，换店或下播后刷新。"], ["点击区域", "整格宽度占 20%，含圆图和角标。", "进入当前店有权观看的场次。无开播时优先回放，可预约已发布的预告。"]]], ["head", "正式实现"], ["p", "保存素材编号、类型、宽高、版本和目标门店。客户端按版本刷新缓存。上传失败保留原图，换图不影响已分享场次。须用真机验证 GIF 播放与首帧回退。"], ["check", ["共同验收", "给一个区域换动图，再单独恢复一家店。切换首页与「我的」核对。开播、下播后角标变化，点击仍到正确场次。"]]]}, {"title": "首页从上到下怎样排版", "short": "首页分区", "links": ["home", "templates", "category", "hotspot"], "sections": [["p", "以下按 414 宽原型实测，尺寸取整。字号后斜线表示字重。优先用系统中文字体，苹果端用苹方，桌面回退微软雅黑。正文 #171717，页面底色 #F8F6F2，白色商品卡。"], ["table", [["位置与文案", "尺寸、字重与配色", "点击和内容来源"], ["顶部定位和搜索", "顶栏高 120，左右留 8。#FFF9EE 渐变到 #FFE7CA。店名 15/700。", "点定位选店或履约方式。长店名省略，给系统胶囊留空间。搜索限当前货架。"], ["搜索框", "白底高 44，红边 1。搜索键 66 × 35，#E7191D，白字 15/750。", "输入商品名或品类，清空可重搜。无结果提示换词。"], ["新人限时专享", "外框宽 397、圆角 16。#E7191D 至 #FF6128。白字 22/850。", "起价取可购商品最低价。「查看更多」进新人会场。老客看会员价和签到。"], ["横滑商品", "图 100 方，品名 14/750，行高 21，最多两行。现价 17/800，原价 14。", "图文到商品页，加号留在当前页。售罄替换加号，切店重查价格和库存。"], ["新人专享券", "券卡约 209 × 88，金额和门槛在左，有效期和领取键在右。", "领取后进券包，过期或不适用时给原因。运费券只抵配送费。"], ["分类与精选", "分类五列，图 56 方。今日精选四格，分区名 17/700，商品图约 83 × 75。", "分类定位货架。每格可改标题、标签、两件商品和跳转。价格读门店规格。"]]], ["head", "图片热区"], ["p", "按原图宽高比例存左、上、宽、高。目标选择器显示商品图、品名、规格和所属店。换图后复查全部热区，预览可点，顾客端隐藏编辑框。"], ["check", ["共同验收", "用 320、390、414 宽比较同一组长品名和大金额。价格、角标和加号不重叠，底栏不遮最后一行。"]]]}, {"title": "从推荐到商品详情，怎样保持一致", "short": "商品与会场", "links": ["home", "category", "fair", "wow", "detail"], "sections": [["p", "同一规格在列表、详情、加购和结算都读取同一门店、渠道及活动。顾客点图片进入详情，点加号只更新数量。返回保留栏目和浏览位置。以下按 414 宽实测。"], ["table", [["页面", "图文与价格排版", "交互与异常"], ["为你推荐", "双列各宽 194，列距 10，圆角 13。标题 15/750，行高 20。价格 20/900。", "两列按内容自然错落。海报进会场，商品卡进详情。缺图保留原比例。"], ["优惠与余量", "现价 #E7191D。余量文字 #A74808 配 #FFF1D9。加号直径 26。", "新人减免只对符合资格的人显示。余量以可售量为准，售罄不能加购。"], ["分类页", "左栏宽 99，商品图 99 方。品名 14.5/700，价格 16/800。", "切大类重置子类，缺货置灰。相同门店各入口共享购物车数量。"], ["月中鲜价日", "#EB3538 红底，吸顶分区高 55。白卡 396 × 156，图 130，价 21，绿加号 #13CE7C。", "换活动图不改日常价。点分类锚定分区，停用后旧链接提示活动已结束。"], ["哇！超值", "浅底 #F6ECFF。卡 401 × 218，左图六成、右价四成。按钮 #5421AD。", "主推缩略图切换。差额按日常价减成交价，展示有效期。过期提示重新计价。"], ["普通详情", "方图 414。标题 22/800，价 33/800。加购键高 44，#FF5B26 至 #E7191D。", "切规格联动图、价格、库存和券资格。收藏可从「我的」回访。"], ["超值详情", "紫色价带高 85，#722DD1 至 #7B39D3，价格 36/900，标题 18/800。", "保留活动来源，提交前重验。价格变更请顾客确认，不静默按高价扣款。"]]], ["check", ["共同验收", "同一商品逐页比对规格、单位、优惠、实付和库存。海报与商品的点击范围分离。"]]]}, {"title": "直播、订单和店员端各显示什么", "short": "直播与履约界面", "links": ["live", "orders", "staff", "dispatch"], "sections": [["p", "直播开播、分享回流、选品、结算和提货都在便民欢小程序内完成。原型用内嵌样片演示。下表以 414 宽画布为准，视频按设备实际高度铺满。"], ["table", [["界面区域", "文字、配色与布局", "页面逻辑"], ["直播顶部", "顶部高 58，白字。状态红 #F83539，字 11。未加载底色 #1A2822。", "右上角可清屏、还原和预约。福袋置于频道下方，距左 13、距顶 103。"], ["画面下方", "仅一条评论，12 白字。左上福袋带倒计时，右侧点赞、分享。", "购物袋弹层内搜商品、切品类。福袋展示奖品和份数，结束后查券或积分。"], ["讲解商品", "白卡 392 × 78，圆角 12，图片 64 方。价 18/700，#ED3E1F。", "讲解与秒杀保持同一规格。自提标签显示可提门店，点开看距离、库存和门店范围。"], ["顾客订单", "白卡宽 394，商品图 69 方。预计时间框宽 368，底色 #FFF7EE，圆角 12。", "只展示状态、预计时间与剩余时间。接单前可取消，接单后转客服。超时补券见第 13 章。"], ["店员待办", "卡宽 390，圆角 15。提醒标题 18/700，正文 #32231E，配货按钮约高 49。", "点新单到本店明细，逐件勾选。其他人已接或订单退款时刷新，禁止继续拣货。"], ["店员配送", "卡宽 390，按钮 106 × 44，白字 15/750，#FF5827 至 #E7191D。", "本人抢单后其他人不能重复接。送达才计补贴，打单重试和转派不多计。"]]], ["head", "上下层不要互相遮挡"], ["p", "弹层出现时锁住下层滚动。关闭后回到原直播场次。底部输入区避开键盘和安全区，商品卡与购物袋单独响应。"], ["check", ["共同验收", "两台手机分别扮顾客和员工。模拟弱网重入、两人抢单、退款、重复扫码，逐项查订单和账单。"]]]}, {"title": "先用两家门店做出可验收的版本", "short": "开发试做与验收", "links": ["listing", "templates", "me", "cart", "merchant"], "sections": [["p", "选择绿都店和碧海店作样例。先交首页、商品详情、结算和「我的」真机截图，再核对后台订单。图、价、库存、优惠和履约分别核验。"], ["head", "同一商品怎样从后台到顾客端"], ["p", "总部商品源或门店自营商品 → 门店规格 → 适用活动 → 页面装修 → 购物车试算 → 支付快照 → 门店履约。商品名称不能充当关联编号，排骨 500 克与按千克计价的商品必须区分规格和计量单位。"], ["table", [["测试步骤", "运营实际操作", "开发提交的证据"], ["1　价格来源", "选同一规格。甲店跟随收银，乙店授权自主定价。仅改乙店售价。", "两端价源、库存来源、版本和更新时间。收银字段只读。数据失效先停卖再复核。"], ["2　只发一家", "在页面装修选新人区、区域图、推荐或活动，换图选品，预览甲店，仅发布甲店。", "比对两店发布前后。乙店原图原价不变。回滚页面版本不回滚订单。"], ["3　同单用券", "普通商品和排除品混买，分别核对首单资格、活动价和券。", "列明门槛金额、排除原因和实付。原注册天数券与新首单券分开判断。"], ["4　顾客端对图", "同机同门店比对文字、边距、图片比例、色值、按钮及返回位置。", "给出原型与真机同宽截图，注明差异。胶囊沿用微信原生能力，排除演示侧栏。"], ["5　交易与售后", "直播选店核销，普通到家单让两人同时接，接单后测试客服与超时补贴。", "提供脱敏订单号、核销或送达时间、小票状态、券流水及补贴记录。"]]], ["head", "开发怎样看标注"], ["p", "电脑打开原型，点右上「开发标注」，选择区域并定位。字号、尺寸、色值来自当前画布。以 414 宽对图，等比尺寸可按像素值乘 750 再除 414 转为 rpx，安全区另算。"], ["check", ["交付要求", "把尚待确认的收银、推流、订阅和打单能力单列。未完成联调的功能只签界面验收。"]]]}, {"title": "直播中控台怎样查本场和往期", "short": "直播数据", "links": ["studio", "live", "merchant"], "sections": [["p", "先选开播频道，进「数据分析」。本场看在线人数和转化，复盘点「往期场次」，按北京时间选起止日，再点一场。上方指标、趋势、商品、提货门店和 CSV 应始终指向同一场。"], ["table", [["看什么", "统计口径", "运营怎么用"], ["观看与支付", "累计观看按会员或访客去重。观看支付率等于支付买家数除以观看人数。", "多次进房只计一人。支付两单只计一位买家。"], ["流量趋势", "本场看当前在线，往期看峰值。在线、支付订单和金额可切换。", "对照讲解与改价时间，复核点击和成交变化。"], ["交易与售后", "净支付等于支付金额减已退款金额。回放成交记回原场。", "取消未付不算支付。补录退款后刷新历史汇总。"], ["提货与核销", "核销率等于已核销单数除以未全额退款的支付单数。", "按提货门店看待履约量。异店核销另记实际核销店，整场不重复计单。"]]], ["head", "开发与存档"], ["p", "场次编号独立于频道号。新开播生成新编号，保存起止时间、范围、商品版本、成交与核销记录。历史场次和回放视频分开管理，回放下架仍能查账。正式环境应按权限长期留存，按开播日筛选。"], ["p", "原型分「示例场次」与「本次体验」。总部有四场往期样例。体验只统计当前网页内的操作，按首次记录日筛选，刷新会清空。分享只统计点击。"], ["check", ["共同验收", "总部开播下单、跨店核销、下播后开新场。回查上一场，核对金额、核销数及导出文件。换到门店频道不能看到总部账。"]]]}, {"title": "开播设备与直播贴片", "short": "开播与贴片", "links": ["studio", "staff", "live"], "sections": [["p", "总部、区域或有权限的店员在商城内准备直播。顾客看播、选品与下单都在便民欢完成。直播间共用本场货架，开播设备不改变价格、库存和可提门店。"], ["table", [["入口", "运营操作", "开发与验收"], ["手机 / OBS", "手机选前后摄像头和麦克风，点「开始预览」再授权。主播端由「音视频」进入。", "预览默认静音防回声。拒绝授权可重试，关闭窗口后停止采集。"], ["OBS 推流", "建议竖屏 1080 × 1920，30 帧，H.264 视频和 AAC 音频。", "原型只模拟接收。正式按场次发临时推流凭证，验证来流、断线与重连。"], ["直播贴片", "每频道上传一张成稿。建议 1080 × 1920 透明 PNG，支持 JPG，最多 6 MB。", "原比例居中完整预览。JPG 不透明。替换或移除后保存才生效，取消保留原图。"], ["顾客画面", "顶部预约只留小按钮。下方保留一条最新评论和讲解商品。", "默认没有贴片。点清屏收起互动层，保留还原和退出。还原后可继续购买。"]]], ["head", "接入前验证"], ["p", "小程序音视频组件权限需用便民欢实际账号核验。先选一店做真机试播，核查播放延迟、声音、字幕、弱网、回放和并发费用。"], ["p", "OBS 推流说明供技术选型参考。中控台的样片、服务器地址、密钥均为模拟，不能用于正式推流。直播贴片与首页底栏图标分开设置。"], ["check", ["共同验收", "首次打开不申请设备权限。切换频道检查贴片互不影响，上传透明图检查主播、福袋、门店和抢购键未被遮住。"]]]}, {"title": "商城怎样分区域、分门店看经营", "short": "商城经营分析", "links": ["analytics", "branches", "orders", "studio"], "sections": [["p", "打开「商城经营分析」，选择日期、区域、门店和履约渠道。先看净实收和退款，再点区域看门店，切到「按日」找出变化日期。直播成交单独到直播中控台查看。"], ["table", [["筛选或指标", "口径", "核对方式"], ["时间", "按北京时间原支付日归集，含起止日，最长 90 天。对比紧邻的等长上期。", "跨日退款记回原订单支付日。按退款日看资金流需另出报表。"], ["区域与门店", "可搜索门店、编号和区域，多店合看。原型按当前区域归属。", "正式系统保留交易时归属。总部看全量，区域看辖区，店长只看本店。"], ["支付与客单", "支付金额含配送费，已扣优惠。按已支付订单去重，已全退仍计支付。", "客单价等于支付金额除以支付单数，未支付、未付取消和直播订单不计。"], ["净实收", "支付金额减退款金额。外卖到家、门店自提、全国快递按净实收算占比。", "支付 100 元和 60 元，第二单全退。支付 2 单，客单 80 元，净实收 100 元。"]]], ["head", "导出与对账"], ["p", "模拟样本覆盖六家店。本次体验只看当前网页产生的商城订单，刷新清空。两者分开，无数据时显示空白原因。导出含全部分页，按日期、门店和履约渠道汇总，不含顾客个人资料。"], ["check", ["共同验收", "选三家门店，分别查单店和合计。核对支付、退款及净实收与导出一致。新店无订单时不能出现别店的数据。"]]]}, {"title": "优惠券怎样只排除部分子类", "short": "排除子类目", "links": ["admin", "coupons", "cart", "pos"], "sections": [["p", "在「优惠券设置」新建或调整券。到「排除类目」，点大类旁的箭头展开，勾选要排除的子类。小横线表示部分选中。勾大类即可整类排除。"], ["table", [["操作", "哪些商品不参加", "哪些仍能参加"], ["展开水果鲜花，只勾葡萄提类", "红提和青提不计入门槛，也不能用券抵扣。", "苹果和梨仍按其他用券条件计算。"], ["勾选水果鲜花整类", "该大类下的所有商品都排除。", "其他大类不受影响。取消其中一项子类后父类应改为半选。"], ["叠加排除项", "同时排除直播秒杀、肉禽蛋和指定单品。命中任意条件即可排除。", "全部合格行单独计算，重复命中只排一次。"], ["仅限某款商品", "该商品又在排除类目下，或排除后无可用商品。", "保存时说明冲突，运营先改范围。"]]], ["head", "给商城和收银双方"], ["p", "使用统一商品编码及类目父子编号。模板分开存整类、子类、活动和单品，正式多级目录按祖先路径匹配。领券保留当时的券规则版本，调整模板不改老券。"], ["p", "试算、锁券、核销和退券均按同一份明细判断。缺少必要类目映射时标出原因，禁止按整单金额直接抵扣。门店收银无法识别时先限制渠道。"], ["check", ["共同验收", "普通苹果 40 元加红提 20 元，满 50 减 10 的券排除葡萄提类。合格金额只有 40 元，应提示还差 10 元。再加 10 元合格品才可减。"]]]}, {"title": "企微福利怎样分店运营", "short": "企微福利与分享", "links": ["contactdesk", "welfare", "home", "me"], "sections": [["p", "每家店维护自己的活动、门店群和客服号。顾客从首页、「我的」或朋友分享进入，先看店名，再选择抽奖、进群或加客服。三项可分别操作。"], ["table", [["位置", "运营操作", "页面与数据"], ["企微福利设置", "按店名、区域或编号选店。设置开关、活动标题和本期奖池。", "每店独立保存，切换到别店不能带入上一家的客服码。"], ["门店群", "上传本店客户群二维码，填写群名称，点预览核对。", "顾客点进群只看群码。正式版建议有到期提示、满群替换及停用处理。"], ["本店客服", "单独填写客服名称和二维码。建议正方形、保留白边。", "PNG、JPG、WebP 每张不超过 3 MB。缺码显示未配置，不回退到其他门店。"], ["活动抽奖", "每店每期限抽、限中。可配券、折扣、免单、积分，详见第 32 章。", "不要求先分享、进群或加好友。改标题或码图不重置机会。"]]], ["head", "开发与运营交接"], ["p", "正式版按门店和活动期设置起止、额度与规则。服务端锁定资格和奖品，记录中奖、发券、积分及使用流水。原型仅在本机模拟发放。"], ["p", "上传后先用真机确认两张码的对象与有效性。分享页不直接带出码图。导出完整原型副本可能包含已上传的图片，外发前先核对。"], ["check", ["共同验收", "两店分别配置不同码。用好友分享打开第一店后切到第二店，群和客服同时更新。关闭第一店后旧活动入口提示失效，不能串店。"]]]}, {"title": "好友和社群收到什么卡片", "short": "分享与回流", "links": ["welfare", "live", "fair", "wow", "detail"], "sections": [["p", "点商品、活动或直播间的分享按钮，分别预览好友对话与门店群聊。由预览卡片打开接收页。网页版可复制演示链接，不向任何好友或群自动发送。"], ["table", [["来源", "卡片显示", "点击后回到"], ["门店企微福利", "门店、活动标题、抽奖奖品与活动封面。", "原门店的福利页。可参加抽奖、查看群码或添加本店客服。"], ["普通商品", "商品主图、品名、规格和参考价格。", "原店同一商品，重新判断渠道、上架、库存、活动与新人资格。"], ["直播间", "频道名称、直播状态和画面。", "同一场直播，校验频道、场次和门店权限。原场失效时给提示。"], ["购物袋分享单品", "直播商品图片、规格和本场价。", "打开原场购物袋定位商品，重新核对本场价和可提货店。"], ["活动会场", "月中鲜价日或哇！超值的图片与标题。", "同店当期会场，过期时按有效规则重新取数。"]]], ["head", "开发约定"], ["p", "正式小程序按业务类型传门店、活动版本、规格、频道、场次及来源标识。链接不携带用户隐私、提货码或密钥。打开时服务端确认状态，统计卡片点击、到达、抽奖和支付，不能以点击分享推算实际发送量。"], ["p", "公开原型中，临时调价、试播场次、上传码图及个人抽奖结果保存在本机。复制链接仅携带页面定位信息，不能跨设备同步这些临时修改。"], ["check", ["共同验收", "用另一台手机开分享卡，核对原店与商品。模拟门店停用、商品下架、直播结束，禁止静默跳到别店或其他场次。"]]]}, {"title": "店员怎样给自己的直播选品", "short": "店员直播选品", "links": ["labor", "staff", "live", "studio", "listing"], "sections": [["p", "本店主播在手机上选品。一次选多款，指定其中一款主推，顾客在购物袋看全部，在讲解卡看主推款。绿都店的选品只对本店自播生效。"], ["head", "运营操作"], ["p", "1. 管理员进「配送设置与补贴 → 店员账号」，为指定员工开启直播权限。该员工从「我的 → 店员工作台」进入。总部或区域正在覆盖本店时可先预选，不能抢播。"], ["p", "2. 点「选商品」，按名称、编码、规格或分类查找。核对图片、规格、本店库存和价格，在「已选商品」设主推并保存。首次演示预选 5 款，运营可增减。"], ["p", "3. 点「开始直播」。临时换品时在手机主播台点「选品 / 主推」，增减商品、切换主推后保存。正在讲解的商品移除时，须确认下一款主推。取消编辑则保持原样。"], ["table", [["何时检查", "允许的操作", "拦截与提示"], ["开播前", "按员工、门店保存下场草稿。", "本店已下架、无库存、不可提货或非本店商品均不可选。"], ["开播时", "重验账号、营业、占用与已选商品。", "没有可售款，或已选商品失效，先重新选品再开播。"], ["直播中", "仅本场主播调整选品，保留至少一款。", "移除商品同步撤下讲解卡及本场秒杀。历史订单保持原价。"]]], ["head", "开发约定"], ["p", "建议按门店、场次和版本提交规格清单及主推规格。服务端从登录身份取员工编号，成功后通知中控和观众刷新。门店日常价是默认价，场控改价只作用本场。选品权限不包含修改门店售价和库存。"], ["check", ["共同验收", "绿都店 A 先选蓝莓，开播后换小排。顾客讲解卡和购物袋同步更新。B 不能接管，碧海店、总部及区域货架不变。已付款单仍可按原规则履约。"]]]}, {"title": "原小程序哪些位置换成二期布局", "short": "前台替换清单", "links": ["home", "category", "live", "cart", "me"], "sections": [["p", "请在现有便民欢小程序内改版。沿用会员身份、商品规格、各店价库、购物车、订单、支付和售后记录。演示侧栏、原型菜单、开发标注和测试账号切换只供评审。"], ["table", [["当前页面", "二期怎么改", "沿用的功能与跳转"], ["底部四栏", "改为推荐、分类、直播、购物车、我的。", "原首页进推荐，原商城进分类。保留购物车角标和个人中心，直播放中间。"], ["首页顶部", "以门店、履约方式和搜索开头。新人商品和领券前置，分类图标五列。", "地址与选店沿用。切店后重查价格、库存、券和活动，不清掉上家门店的购物车。"], ["首页中下部", "自营直播、本店福利、今日精选、区域图、图片热区、双列推荐。", "保留旧轮播素材及链接。社区门店、企业介绍、康养游学等旧专题按需挂回图片入口。"], ["商城与商品", "分类切换，卡片标价格、标签和余量。点图进详情，加号直接加购。", "同一规格引用现有商品编号。拼团、秒杀、上新沿用活动编号，新会场只换展示和规则入口。"], ["我的", "保留原红色等级卡、三项资产、会员码、提货码、订单和常用服务。", "增加直播、领券、配送、预约、企微福利。店员身份通过校验才增加工作台。"], ["购物车和订单", "按自提、到家、快递结算，显示预计送达及售后入口。", "沿用支付和订单号。直播单写入原线上订单，核销店、归属店和主播分开记录。"]]], ["head", "旧入口怎样处理"], ["p", "原首页上的会员、积分兑换、红包、签到和领券须保留可达入口。旧分享链接、二维码和收藏按原参数跳转。已停活动要说明原因。原型中未展开的老业务，正式版仍接原功能。"], ["check", ["共同验收", "用升级前已有的会员、券、购物车、待提订单分别登录检查。旧链接进同店同规格，旧订单仍可核销或售后，普通会员看不到店员操作。"]]]}, {"title": "原后台和新页面怎么连起来", "short": "联调与切换", "links": ["listing", "templates", "studio", "merchant", "admin", "analytics"], "sections": [["p", "开发先对照第 16 章的现有菜单。原系统能用的接口继续调用，缺字段才扩展。第 17 至 21 章用于界面对图，第 29 章用于店员试播。以下为建议实施顺序。"], ["table", [["谁先操作", "后端保存什么", "下游看什么"], ["总部与区域", "店铺管理维护区域、所辖店和账号授权。页面装修保存模板、版本及生效门店。", "各店只读本店有效版本。区域改图不改商品价格，门店单独改过的内容需预览差异再覆盖。"], ["商品与营销", "复用总部商品源及门店规格。分别设置本店售卖、全国快递、直播可提店、活动及券的适用和排除条件。", "卡片、详情、购物车、支付前使用同一试算结果。收银同步失败不显示已同步，无法共用的券限制渠道。"], ["直播与分享", "场次记录开播方、观看范围、商品清单、主推款及逐款提货店。分享携带原店和场次。", "分享返回原场，失效给提示。总部场可选全部或指定店，区域场限辖区，员工场限本店。"], ["交易与门店", "支付成功落原订单。保存来源、价格快照、实付、券流水、库存预留和提货店。", "门店按权限接单、打单、核销或配送。取消退款同步释放库存并按规则退券。重复回调不重复扣减。"], ["复盘与对账", "订单保存区域、归属店、履约店、主播、配送员工、核销或送达时间。", "按订单号查本场与往期、门店及区域。跨店核销只算一笔销售，实际履约和补贴另计。"]]], ["head", "先试两店，再扩大范围"], ["p", "建议先给绿都店开启新版，碧海店对照。首轮核对会员和商品，次轮联调一笔直播自提单与一笔到家单。发布前保存旧布局版本，回退只切页面配置，已收款、已发券、待履约记录继续有效。"], ["check", ["开发回执", "逐项写明沿用、改造或新增，附现有接口、补充字段、负责人、排期、报价和验收证据。外部依赖分列，原型通过不能替代真机联调。"]]]}, {"title": "本店转盘怎样发券、打折和免单", "short": "奖池与折扣", "links": ["contactdesk", "welfare", "coupons", "cart"], "sections": [["p", "在「企微福利设置」先选店，再配 1 至 5 个奖项。每项单独填中奖概率与总份数。设置每人可抽次数、最多中奖次数和奖券有效天数，保存后预览。各店分别核算。"], ["table", [["奖项类型", "运营选择", "顾客怎么用"], ["优惠券", "每项从本店可用券中选一张，核对门槛、券期和余量。", "中奖后进券包，按模板条件及本店抽奖限制使用。"], ["类目折扣", "选大类，可继续选子类。用整个范围，或看图勾选其中几款，再填折扣。", "整类按类目编号匹配，指定款按已勾规格编号匹配。符合条件的所有件数参与。"], ["单品折扣或免单", "先筛大类、子类，点一款的图片和规格。折扣另填几折。", "同一单只优惠此规格一件，其他数量照常计费。"], ["整单免单", "填本单商品最高抵扣金额，明确展示上限。", "只抵合格商品款，不返现金。正价商品 38 元，上限 30 元，仍付 8 元及应付运费。"], ["积分", "填写每份积分。", "发到本人积分明细，按抽奖记录号去重。"]]], ["head", "算给双方看"], ["p", "在「蔬菜豆制品」只选金针菇和大白菜，设 8 折。两份金针菇共 5 元、大白菜 2.40 元、土豆 1.98 元，优惠 1.48 元。土豆不参与。仅中奖店小程序到家或自提可用，一单一张，排除特价和活动品。"], ["head", "概率与发奖"], ["p", "各项概率合计不能超过 100%。余量用完的概率转到未中，不提高其他奖项概率。全部发完或已达限中次数就停抽。开新一期才重置机会。正式版由服务端校验、扣名额、发奖和对账，重复请求只发一次。"], ["check", ["共同验收", "整类、子类、指定两款分别试。跨店、改活动和刷新后核对已领范围。免单不抵运费，已用券不可再抵，退款按原订单退券。"]]]}, {"title": "分类小图标和会场底栏怎样设置", "short": "分类与底栏", "links": ["catflags", "category", "fairadmin", "fair"], "sections": [["p", "分类小图标用来提示顾客哪些商品值得看。鲜价日底部五个入口用于跳转。两处分别按门店发布，改其中一处不改变另一处。"], ["head", "分类小图标"], ["p", "「商城首页 → 分类导航 → 设置分类小图标」或左侧「分类小图标」。先选大类，再核对每行图片与匹配结果。可手动指定、隐藏或恢复自动。应用时选本店、区域或多店。"], ["table", [["位置", "规则", "样式和点击"], ["顶部分类图", "按已有类目编号取图。没有专图时取当前渠道可售商品图。", "上传素材应为方图，414 宽显示约 48 像素。点击切换当前大类。"], ["左侧分类名", "先看手动设置。自动按主题、会员推荐、上新、热卖和有效优惠依次判断。", "白色火焰、新、惠配 #FF3845 底，皇冠配 #512714 底。图标约 15 像素，离文字 3 像素。"], ["商品变更", "按本店上架、库存和活动重算。同类自动图标只保留一个。缺少匹配时留白。", "图标不授予折扣或会员资格。点击图文均筛选本组商品，空活动组隐藏。"]]], ["head", "鲜价日底栏"], ["p", "1. 打开「鲜价日设置 → 底栏导航」，选择五个入口中的任意一个。改 1 至 6 字名称，上传或恢复图标。建议用 216 × 216 透明 PNG，支持 JPG、PNG、WebP，最大 2 MB。"], ["p", "2. 选择会场分区、商城内页或指定商品。按图片、品名和规格核对跳转，查看手机底栏预览。目标在某店不可用时，先换目标或移出该店。"], ["p", "3. 点「只应用底栏」保留各店主图、分区和商品。整套会场都要更新时再用「应用到区域 / 门店」。按活动、店、位置保存名称、素材、目标类型、编号和版本。"], ["check", ["共同验收", "只给绿都店改第二项名称、图片和目标商品。顾客点击后进入该店此规格，另四项不动。切到碧海店核对仍是原底栏。"]]]}, {"title": "新人价、会员价和签到如何联动", "short": "新老客定价", "links": ["templates", "home", "me", "cart"], "sections": [["p", "在「首页模板 → 新人商品与领券」选店与渠道。折扣和金额为演示值。"], ["head", "运营如何设价"], ["p", "1. 点「新人商品 → 添加商品并设价」。按图和规格勾选。新增商品预填 9 折，可改为打折、每件直减或沿用原规则。确认后可在商品行继续修改。草稿不改变顾客价。"], ["p", "2. 点「会员与签到」。默认跟随门店会员等级，也可单独设置本次活动各档折扣、只展示当前售价或隐藏。可选会员直接享或当天签到后享。「我的」仍保留签到。"], ["p", "3. 预览等级和签到状态，逐店核价后「应用到首页」。预览不替会员签到。"], ["table", [["情形", "演示规则", "顾客看到的结果"], ["新人打折", "蜜薯 7.90 元打 8 折。", "每份 6.32 元，四舍五入到分再乘件数。"], ["新人直减", "小排 18.90 元减 5 元。", "每份 13.90 元，直减须小于日常价。"], ["会员精选", "邻里、常购、优享会员", "蜜薯依次享 9.5、9、8.5 折，每份 7.51、7.11、6.72 元。"], ["活动更便宜", "蓝莓 9.90 元打 8 折。", "超值价 5.99 元低于 7.92 元，取 5.99 元且标出来源。"]]], ["head", "开发接入与验收"], ["p", "按原会员编号查询商城有效首单、会员等级、门店折扣和今日签到。到店小票参与等级成长，演示不占商城首单。签到按会员和北京时间自然日去重，换店不重复签。线上与收银用同一份权益记录。会员数据异常时提示重试，不默认发新人优惠。"], ["p", "活动保存适用店、渠道、时段、规格编号、规则类型与值。8.5 折存 85，减 2 元存 200 分。等级折扣只用于所选规格。到家、自提共用，快递单独配，直播价独立。"], ["check", ["联调必测", "首页至付款同价。新人价和会员价不叠商品券，运费券单算。跨日、切店、首单支付和退单重查资格。价变需确认，按成交价退款。"]]]}];
+ const chapters=[{"title": "便民欢商城二期运营与开发手册", "short": "使用指南", "links": ["home", "branches", "studio", "fairadmin"], "sections": [["p", "改版先读第 30、31 章。第 16 至 22 章对照原后台和前台样式。第 23 至 34 章含直播、企微、抽奖、分类、底栏与会员折扣。金额与活动均为演示。"], ["table", [["任务", "原型入口", "要核对的结果"], ["开新店、铺货", "门店与区域、商品上架", "按价格来源取价，库存不串店。"], ["调整首页", "首页装修、首页模板、图片热区", "图、商品、跳转目标与发布名单一致。"], ["更换活动", "鲜价日设置、超值活动", "一个控制陈列，一个设置促销价。"], ["直播卖货", "直播中控台、同步区域", "逐店预览首场，再按商品查可提门店。"], ["线上线下用券", "优惠券设置、收银互通", "同一张券不能被两端重复使用。"], ["新单与配送", "店员工作台、店员配送", "一人领配货，送达者单独计补贴。"], ["处理超时", "我的订单、优惠券设置", "查送达时间、客服入口与补贴券。"], ["核对补贴", "配送设置与补贴", "按送达日期和员工核对应计金额。"], ["查看数据", "商城经营分析、直播中控台", "筛选区域与门店，按场次查往期成交。"], ["配置企微", "企微福利设置、门店企微福利", "核对群码、客服码和分享后进入的门店。"]]], ["head", "怎么用这份原型"], ["p", "电脑用左侧菜单，手机点首页右上角的三个点。「开发标注」查看当前页规则和配色，手册标题下可打开对应页面。"], ["head", "本次交付的边界"], ["p", "导出副本保留页面和业务配置。演示订单、店员名单和补贴明细不随文件发送。"], ["p", "文中的接口名称是建议，供两方评估。账号权限、真实直播、定位、支付、门店收银、打印机及补贴发放需另行开发或联调。原型通过不等于生产验收通过。"], ["check", ["交付版本", "2026 年 12 月 12 日。用配套原型与本版手册共同评审，新增范围、工期和报价由双方确认。"]]]}, {"title": "门店与商品怎样分开管理", "short": "开店与铺货", "links": ["branches", "listing", "templates"], "sections": [["p", "总部只维护一次商品资料。以同一款红提为例，绿都店可卖 11.80 元，大关城市花园店可卖 12.50 元，碧海店可暂停日常销售。调整一家店不应覆盖其他店。"], ["head", "运营操作"], ["p", "1. 在「门店与区域」新增筹备店。填写门店名、运营区域、所在城市、地址和定位。运营区域决定哪个中心管理它，城市用于顾客找店。"], ["p", "2. 复制已有首页或使用初始排版。新店库存从零开始，日常商品默认下架。在「商品上架」按店核对价格来源、库存及上下架，再预览并启用门店。"], ["p", "3. 区域批量铺货先选范围，检查店名和件数。到家与自提用本店货架，全国快递另设开关，直播按场次独立选品。"], ["table", [["角色", "可管理内容", "服务端必须拦截"], ["总部", "商品源、区域和可授权门店", "用装修批量改写各店实物库存。"], ["区域运营中心", "辖区门店、活动与本区直播", "越区勾店、用他区账号发布内容。"], ["店长", "本店货架、自播、配送和核销", "跨店改价、查看别店员工明细。"], ["店员", "本店履约、单独授权的自播", "借用别人的身份接单或确认送达。"]]], ["head", "开发约定"], ["p", "商品规格编号 skuId 全局唯一。门店编号 storeId 不随改名变化。regionId 关联运营区域，cityCode 用于查找门店。按 storeId 与 skuId 保存门店价、可售量、上架开关和版本。"], ["p", "建议用 GET /stores 查询授权门店，用 PATCH /stores/{id}/items 修改指定商品。批量提交要逐店验权并返回成功和失败原因。生产环境须从登录身份推导权限。"], ["check", ["共同验收", "新店复制贵阳模板后应无可售库存。只给该店上架一款商品，切回原店检查价格和数量未变。将门店调区后，历史订单仍保留原归属。"]]]}, {"title": "首页装修、图文货架与热区", "short": "首页模板", "links": ["home", "templates", "hotspot"], "sections": [["head", "运营操作"], ["p", "1. 「商城首页」右侧调整顺序和显隐，保存到本店。到家与自提共用，快递独立。"], ["p", "2. 「首页模板」可还原版本、预览新老客效果。点「应用到首页」选门店或区域。"], ["p", "3. 「区域图文 → 横幅与选品」及新增图文货架用 2.45∶1 横幅，建议 1176 × 480 px。横幅和热区图均支持 JPG、PNG、WebP，单张不超过 6 MB。"], ["p", "横幅等比铺满，偏高裁上下，偏宽裁左右。拖动滑杆让标题、人脸避开边缘。换图保留跳转，下方 1∶1 主图取自商品库。"], ["p", "4. 「图片热区」建议 1000 × 600 px（5∶3），按原比例完整显示。预览后可沿用热区和跳转或清空重画。确认只改草稿，取消保留原稿。发布前逐一试点。"], ["table", [["模块", "运营能改什么", "顾客看到什么"], ["今日精选", "各格标题、标签、商品和顺序", "主品没货时按备选补位，无货隐藏。"], ["新老客活动", "新人折扣或直减、会员价与签到", "首单后看会员精选，见第 34 章。"], ["区域图文", "标题、横幅、商品与跳转", "按门店显示本地货架。"], ["图片热区", "上传图，在图片上画框并看图选商品", "点不同商品图进入对应商品详情。"], ["推荐瀑布流", "模块位置、显隐和活动入口", "两列商品和活动海报，向下继续加载。"]]], ["head", "开发约定"], ["p", "存模块编号、顺序、显隐、图片、取景位置、跳转类型及目标编号。热区存原图相对坐标，换图复核边界。预览与发布裁切一致。"], ["p", "建议 POST /pages/preview 返回各店可售数、无效目标及版本冲突。POST /pages/publish 接收版本、门店与同步字段，保留历史和操作人，各店独立定价。"], ["check", ["共同验收", "在手机上核对横幅取景与跳转。热区分别点进排骨和苹果。目标商品未上架时提示或拦截，未勾选门店保留原图。"]]]}, {"title": "月中鲜价日怎样换图、换品和同步", "short": "鲜价日设置", "links": ["fair", "fairadmin", "listing"], "sections": [["p", "贵阳片区做周末水果活动，清镇继续使用原来的会场。改会场图和选品即可保留各店独立售价，无需改商品库原图。"], ["head", "运营操作"], ["p", "1. 在「月中鲜价日」右侧点「编辑月中鲜价日」，或从后台进「鲜价日设置」。先在预览上方选一家门店作为编辑样板。"], ["p", "2. 点「替换主图」。建议 820 × 740 像素，顶部给导航留白。可上传 8 MB 以内的 JPG、PNG 或 WebP。查看左侧真机比例预览。"], ["p", "3. 点分区，修改名称，点「选品与排序」。用缩略图、名称、规格确认商品。在商品行点「换图」只改该商品的会场展示图。点「恢复默认」回到商品库图。"], ["p", "4. 点「应用到区域 / 门店」。可一键选本店所在区域，或先清空，再筛选区域勾店。检查底部完整名单、分区数和可售件数，确认后切店复核。"], ["table", [["操作", "同步到所选门店", "保留不动"], ["替换主图", "会场顶部画面", "其他页面横幅、商品库主图。"], ["重新选品", "分区名、选品规则、商品顺序", "每店售价、库存和上架状态。"], ["某商品换图", "当前会场中该规格的展示图", "同款在详情、其他活动的图。"], ["只应用底栏", "五个入口的名称、图片和目标，详见第 33 章。", "会场主图、分区、选品和单价。"]]], ["head", "开发约定"], ["p", "按活动、门店和版本保存头图、分区、排序及按 skuId 绑定的展示图。自动模式按店选货，手选模式过滤未上架和缺货品。空分区隐藏，无可售商品的门店不能发布。图片文件去重，改图时更新引用。"], ["check", ["共同验收", "将贵阳五店主图同时换掉，清镇不变。把红提换成苹果，不能沿用红提图。随后只恢复绿都店的默认图，其他四店仍使用活动图。"]]]}, {"title": "哇！超值与新人促销怎样计价", "short": "超值活动", "links": ["wow", "wowadmin", "deals", "cart"], "sections": [["p", "「月中鲜价日」管理会场陈列。「超值活动」管理活动价和档期。商品在详情、购物车和结算页的金额要能对上，海报上的字不能决定顾客实付。"], ["head", "运营操作"], ["p", "1. 打开「超值活动」，选择样板门店和档期，填写标题和副标题。在商品行配置活动价及卖点。主推商品支持换图和改标题，最多设四个自定义分区。"], ["p", "2. 预览顶部主推大图、横向商品小图、分区和降价列表。点「应用到本店」或「应用到门店」。批量发布会带活动价，请先确认其他门店能接受该价格。"], ["p", "3. 在顾客端点「哇！超值」，切换主推款、进详情、加购。回到会场和购物车，检查同一商品的日常价、到手价和节省额。"], ["table", [["情况", "演示处理", "运营复核"], ["本店日常价 9.90 元", "活动价 5.99 元，立省 3.91 元", "节省额由价格计算。"], ["另店日常价 5.50 元", "不套用 5.99 元活动价", "无有效价差时跳过。"], ["主推款在另店无货", "取该店可售商品并重置主推素材", "不能让旧图指向新品。"], ["新人价低于活动价", "按更低有效价成交", "特价商品不再叠商品券。"]]], ["head", "开发约定"], ["p", "建议用 POST /pricing/quote 统一试算。传门店、渠道、规格、数量和活动版本。返回日常价、成交价、优惠来源、有效期及不可用原因。金额按分计算，优惠与库存都要在支付前再校验。"], ["p", "活动到期、切店、切规格或新人资格变化，提示顾客确认新价格。正常货架活动仅用于到家、自提。直播价和全国快递单独取价。"], ["check", ["共同验收", "新用户与老用户各走一次。检查活动区间外、门店无价差、库存归零时的显示。确认运费券最多抵扣实际配送费。"]]]}, {"title": "总部、运营中心与门店怎样同时开播", "short": "直播分场", "links": ["studio", "sync", "branches", "live"], "sections": [["p", "本版按一个运营区域对应一个运营中心演示。每个中心可自行选择参与店，各店也能独立开播。首页优先展示本店直播，其次是已参加的区域场，再到已同步的总部场。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」选择区域，也可细选区域内的门店。点「保存总部同步范围」。全选模式可含新增门店，指定名单只覆盖已选门店。"], ["p", "2. 在「直播中控台」选贵阳运营中心，点「选择参与门店」。可选本区全部营业店，或按名称、城市、编号筛选后指定门店。保存后立即生效，下场沿用，可再调整。"], ["p", "3. 需要自播的店在「单店自播」搜索并选店，也可在「门店与区域」进入门店自播。各场分别改标题、选商品、设价格、开播和下播。在「同步区域」点「按店预览」核对。"], ["table", [["同一时间", "首页首场", "场次结束后"], ["绿都店自播且参加贵阳场", "绿都店自播", "贵阳仍开播就接回贵阳场。"], ["大关城市花园店参加贵阳场", "贵阳运营中心", "区域下播后接已同步的总部场。"], ["碧海店未参加贵阳场", "已同步的总部场", "没有直播再找可见回放。"], ["未同步且本地未开播", "优先本店或本区回放", "无回放可约下场，无内容隐藏。"]]], ["head", "开发约定"], ["p", "频道区分总部、运营中心、门店。保存归属编号、场次编号、总部覆盖区域、区域参与店、名单模式和版本。每场独立记录主播、货架、价格、福袋、回放。参与店与可提店分别保存。"], ["p", "建议用 GET /live/visible 按当前门店返回有权观看的场次。所有正在直播的场次优先于回放，同类按本店、本区、总部排序。指定名单不自动纳入新店。"], ["check", ["共同验收", "按上表同时开三场，逐店核对。依次结束绿都店和贵阳场，绿都店首页应先回贵阳、再回总部。未选店不得进入该区域场。"]]]}, {"title": "边看边买与门店核销", "short": "直播交易", "links": ["listing", "studio", "live", "orders", "merchant"], "sections": [["p", "总部能跨区选提货店，区域场只能在参与店中选，门店自播暂按本店自提演示。能看到直播的顾客，仍需查看每款商品的实际可提范围。"], ["head", "运营操作"], ["p", "1. 在「商品上架」进入直播货架，选频道和商品，设置本场是否上架及自提门店。总部直播独立选品，店员自播仅选本店在售有货款。未营业或库存不足的店不能接新预留。"], ["p", "2. 主播在便民欢小程序内开播，场控推讲解卡、调本场价、开秒杀或发福袋。顾客点分享卡返回同一场，看购物袋并在本商城下单。下播后可设置回放。"], ["p", "3. 顾客选择提货店，授权定位时优先显示附近可提店，拒绝时手动查找。支付后出示提货码。实际门店进「门店核销与打单」查验，核对商品后完成交付。"], ["table", [["场景", "库存与订单", "不得发生"], ["绿都店预留红提一份", "可售量减一，保存原提货店和成交价", "其他店同时扣减。"], ["碧海店在允许名单且有货", "释放绿都预留，扣碧海库存并记核销店", "按碧海日常价重新收款。"], ["未授权店、目标店缺货", "拒绝换店，原预留仍有效", "先释放再发现无法提货。"], ["两个店同时扫同一码", "只允许一次成功，返回核销凭证", "两张核销单、两次扣库存。"]]], ["head", "开发约定"], ["p", "建议 POST /live/orders 保存 channelId、sessionId、skuId、实付、价格版本、可提店快照、预留店和来源。多商品同单取可提店交集。提交时重验价格、秒杀名额和库存，变价须重新确认。"], ["p", "POST /pickup/verify 应在一个事务中校验提货码、订单状态、实际店、权限、券范围与库存，再转移预留、登记核销。订单归属与履约门店分列统计，退款单禁止核销。"], ["check", ["共同验收", "付款后调整参与名单，已付订单仍按原范围处理。门店自播订单去别店必须被拒绝。真实推流、录制和分享需用两台真机及中控验证。"]]]}, {"title": "优惠券与线下收银怎样共用", "short": "优惠券互通", "links": ["admin", "coupons", "pos", "checkout"], "sections": [["p", "先用一张两端通用的满减券试点。商城与门店收银共用同一张券的编号和状态，核销一次后另一端不可再用。先约定由哪一方保存最终券状态。"], ["head", "运营操作"], ["p", "1. 在「优惠券设置」选主动领取、商城首单或直播福袋，配置发放总量、使用渠道和门店。指定门店保存本次名单，全部门店模式包含新店。"], ["p", "2. 选券型和商品范围，设领取当日、次日、延迟或固定日期生效，再选每天或每周及时间段。确认预览后发券，切换到其他区域验证领取与使用限制。"], ["table", [["券型", "核对方法", "示例与限制"], ["满减、阶梯满减", "只算符合条件的商品金额", "满 49 减 4，满 79 减 8，取最高可用优惠。"], ["折扣、兑换", "校验折扣上限、指定规格", "兑换券只抵符合规则的商品。"], ["第 N 件折扣、买赠", "同款数量需达到规则要求", "买二赠一需要加购三件。"], ["配送费券", "只用于外卖，最多抵实际运费", "3 元券抵 2 元运费，最多省 2 元。"]]], ["head", "开发约定"], ["p", "联调前双方交换会员、门店、商品规格、券模板、券实例和原单号的对应表。规则带版本，已领券保留发放时规则。推荐按试算、锁定、核销、解锁、撤销和日对账分别提供能力。"], ["p", "POST /coupons/redeem 使用唯一请求号，重复请求返回原结果。超时先查状态，避免二次核销。撤销关联原交易，记录原因。对方不支持的规则应限制渠道或阻止发布。"], ["head", "与门店参考界面的差异"], ["p", "原型按主动领券每人每模板一张、每单用一张、关闭转赠和叠加演示。每月周期、多张共用、每日张数、转赠、充值返券等需收银方确认字段与可用能力后再定范围。"], ["check", ["共同验收", "小程序领券，门店核销，再回商城重复使用应失败。撤销后查券状态与流水，过期券不得重新可用。"]]]}, {"title": "订单打单与本店员工接单", "short": "订单履约", "links": ["merchant", "dispatch", "labor", "orders"], "sections": [["p", "门店完成拣货后，外卖订单进入本店的待配送列表。A、B、C 均可见，谁先用本人账号接单就由谁负责。店长可改派，顾客不需要重新下单。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选本店。绑定员工账号编号和姓名，启用配送权限。设本店每单金额。向其他店应用补贴只复制单价，不复制员工。"], ["p", "2. 从店员工作台或门店端接单拣货，核对小票，点「完成拣货」。员工在「店员配送」点「立即接单」。也可点「生成演示单」直接试接一笔。"], ["p", "3. 切到其他账号检查任务已被接走。接单员工送到后点「确认送达」。如途中换人，店长选择改派对象并填写原因，也可退回待接列表。"], ["table", [["订单类型", "门店操作", "完成条件"], ["员工配送", "接单、拣货、本人认领、送达", "最终配送人确认，生成一笔补贴。"], ["外部骑手", "交给外部骑手，跟踪配送", "完成送达，不产生本店员工补贴。"], ["门店自提", "备货并查验提货码", "核销成功，不能重复扫码。"], ["全国快递", "选可寄商品，按发货与签收处理", "订单完成，不进入员工待配送池。"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/claim 从登录信息读取员工与门店。只更新门店一致、状态待配送、无人接单且版本相符的记录。仅一行成功才算接到，其他人收到已接单提示。"], ["p", "确认送达时校验当前配送人。退回、改派、异常都保留原负责人、操作人、时间及原因。接单前只展示大致区域。接单自动打单按订单号去重，打印失败可重试，补打要留次数。"], ["check", ["共同验收", "模拟打印机离线，订单应保留。恢复后重试小票。两个员工同时接同一单，限一人成功。员工在途时不得直接停用其账号。"]]]}, {"title": "员工补贴怎样计算与核对", "short": "补贴结算", "links": ["labor", "dispatch", "merchant"], "sections": [["p", "补贴按最终配送人确认送达的有效单计算。示例设为每单 3 元，实际金额由各店设置。顾客支付的配送费单独记录，免运费也可以给员工计补贴。"], ["head", "店长与财务操作"], ["p", "1. 在「配送设置与补贴」选择门店，按送达日期、店员和结算状态筛选。先对员工汇总，再核对订单号、送达时间、锁定单价和金额。"], ["p", "2. 选择待结算记录，确认笔数和总金额后点「模拟结算」。遇到未结异常单，在门店订单详情填写原因后冲销，保留原始记录。原型不打款。"], ["table", [["订单举例", "员工归属", "应计金额"], ["A 接单后门店调价至 4 元", "A 送达，沿用接单时的 3 元", "3 元"], ["A 按 3 元接单，店长改派 B", "B 送达，只给 B 计一单", "3 元"], ["订单退回，C 按新价重接", "C 送达，按重接时单价", "4 元"], ["外部骑手或未送达", "无员工补贴", "0 元"], ["上述前三笔均有效", "三人合计三单", "10 元"]]], ["head", "开发约定"], ["p", "POST /deliveries/{id}/complete 在同一事务中更新送达状态和补贴明细。明细以订单号唯一，保存门店、员工、单价快照、送达时间、状态和结算批次。重复送达不能重复入账。"], ["p", "POST /settlements 接收本店待结算明细编号和幂等号，重新校验状态与合计。补贴汇总按有效明细求和。已结算后发生退款或投诉，建议走单独调整记录和审批，规则由财务确认。"], ["check", ["共同验收", "让 A 接单后改价，再改派 B。A 应计零，B 只得原单价一次。冲销未结记录后再筛选，应计金额减少，历史仍能查询。"]]]}, {"title": "开发联调与上线验收", "short": "联调清单", "links": ["sync", "fairadmin", "pos", "dispatch"], "sections": [["p", "先以贵阳两家参与店和一家未参与店做试点。每个场景记录门店、账号、时间、版本、输入、预期、实际结果和截图。缺少实机或外部回执时标为待联调。"], ["head", "开发交接"], ["p", "以下是建议接口和约束，开发可复用现有命名。配置提交须带来源、目标门店、版本和操作编号。服务端校验权限与版本，返回每店结果及失败原因，不能静默跳过。"], ["table", [["联调项目", "双方要做的动作", "通过标准"], ["门店配置", "跨区尝试发布，分别修改图和售价", "越权被拒，未选门店无变动。"], ["门店直播", "同时开总部、区域、门店三场", "逐店首场与切换顺序正确。"], ["音视频", "真机开播、分享、断网重连、回放", "回原场，回放不沿用过期秒杀。"], ["订单库存", "并发抢最后一件，重复支付回调", "不超卖，订单、库存各更新一次。"], ["跨店核销", "两店同时扫码，目标店再模拟缺货", "仅一次成功，失败不丢原预留。"], ["收银共券", "线上领、线下用、重复核销、撤销", "两端券号、状态和金额一致。"], ["外卖履约", "断开打印机，换账号抢单与送达", "可重试，只有一名配送人计费。"], ["补贴结算", "重复提交、冲销并导出对账", "明细与汇总一致，不能重复结算。"]]], ["head", "评审会上需要确认"], ["p", "运营确认一个区域是否有多个运营中心、门店自播是否允许跨店提货、名单是否每场重选。当前演示为一地一个中心、单店自播本店提货、参与名单沿用到下一场。"], ["p", "开发确认小程序真实音视频能力、并发目标、回放存储和费用。收银方确认券账归属、支持的券型和故障补偿。财务确认补贴单价、结算周期、送达凭证及退款调整规则。"], ["check", ["上线依据", "本手册是需求评审稿。真实设备、实机支付与外部系统联调通过后，再把验收记录、正式报价、运维费用和交付日期写入双方确认单。"]]]}, {"title": "店员开通、新单提醒与配货", "short": "店员工作台", "links": ["labor", "me", "staff", "dispatch"], "sections": [["p", "顾客付款后，绿都店三名在岗店员都能看见新单。A 点「我来配货」，B、C 能看到任务已有负责人。A 配齐后，B 可以认领配送。配货和配送各记一次负责人。"], ["head", "运营操作"], ["p", "1. 进「配送设置与补贴」，选店，填写姓名和微信会员编号。启用店员账号，按人开关新单提醒。需要直播的店员另开权限，见第 14 章。"], ["p", "2. 用本人账号进「我的 → 店员工作台」。点「订阅微信提醒」模拟同意，然后模拟顾客下单。点「绿都店，陈女士下单啦！」查看订单。测试完整链路时，从商城购买商品并模拟支付。"], ["p", "3. 认领后按名称、规格和数量核对商品，配齐后点「完成配货」。顾客信息按岗位展示，通知不带电话、门牌和提货码。模拟单仅用于演练，不扣真实库存。"], ["table", [["情形", "店员看到的内容", "处理方式"], ["未订阅或没收到", "待配货列表和未处理单数", "仍可认领，前台恢复时补拉。"], ["同事已接或已退款", "配货人或订单已关闭的提示", "禁重复接单。店长可退回重派。"], ["已完成配货", "外卖待配送、自提待提、快递待发", "配货人不自动领取配送补贴。"], ["直播提货单", "统一预留后进入提货码流程", "不进入普通配货池，避免重复占货。"]]], ["head", "开发约定"], ["p", "POST /staff/bind 关联会员、任职门店和工号。按支付回执创建任务，以订单号、员工、通知种类去重。进入工作台、点击消息、提交配货时均复核身份和状态。"], ["p", "POST /picks/{id}/claim 仅允许一人更新待接单状态。按规格记录应拣量、实拣量、配货人和时间。打印失败单独重试。转派前暂停原任务，保留历史，重置勾选。"], ["p", "微信订阅消息需本人授权。一次性授权按一条通知处理，开发须核实账号是否有适用模板。正式版应保留站内待办、重试记录和无人接单告警。"], ["check", ["共同验收", "A、B 同抢一单，仅首人成功。调到别店、账号停用或退款后，从旧消息进入不能操作。完成配货一次只能生成一个配送任务。"]]]}, {"title": "顾客看配送进度、取消与领取超时券", "short": "外卖超时", "links": ["orders", "staff", "merchant", "admin", "coupons"], "sections": [["p", "顾客在「我的订单」只看进度和时间，不展示员工姓名、位置或路线。结算时明确预计最晚送达时间、超时补贴条件和金额。示例为即时单 30 至 45 分钟送达。"], ["head", "同一笔外卖订单"], ["table", [["时间或状态", "顾客能做什么", "门店和系统怎么处理"], ["10:15 已付款", "看到预计 11:00 前送达，可取消退款。", "待接单。取消成功后退券、回补库存，关闭待办。"], ["门店首次接单", "看到已接单或配货中，取消须联系客服。", "记录首次接单时间，重派不恢复自助退款。"], ["10:43 配送中", "看到预计还有 17 分钟。可催单或提交取消请求。", "店员确认送达，客服待处理列表保留诉求。"], ["11:10 仍未送达", "「我的优惠券」收到 3 元超时券。", "宽限 10 分钟，按原订单只补一次。"], ["送达或发生争议", "看送达时间和客服回复。", "员工补贴与顾客补偿分别核算。"]]], ["head", "运营操作"], ["p", "1. 「优惠券设置 → 到家超时补贴」选择门店，设置开关、分钟数、金额和有效期。示例为超出承诺时间 10 分钟，也可选 15 分钟或自定义。新配置只对新单生效。"], ["p", "2. 订单中点「模拟超时」，查看券包和原单号。示例券限本店下一笔外卖抵商品款，7 天有效，特价商品除外。达标前取消、退款不补，已发券暂按继续有效处理。"], ["p", "3. 接单后点「联系客服」。门店在「客服待处理」回复。申请取消不会直接退款，正式版由有权限的客服核实备货与配送状态后执行退款并通知顾客。"], ["head", "开发约定"], ["p", "下单保存承诺时间、宽限、券规则和版本。预约单以预约时段结束为准。服务端定时扫描未送达单，送达事件再补查一次。用原单号和补贴类型去重，失败可重试。"], ["check", ["共同验收", "同时发起取消与接单，只能一方成功。分别在宽限前、达到时、送达后重查，核对不漏发、不重复。自提、快递、直播提货单不补外卖券。"]]]}, {"title": "员工开播、回放与下场预约", "short": "回放与预约", "links": ["studio", "sync", "labor", "staff", "live"], "sections": [["p", "总部、运营中心和门店分别管理场次。先确认谁有开播权限，再看这家店是否已有直播。直播覆盖店、直播商品提货店、主播所属店分别记录。"], ["head", "运营操作"], ["p", "1. 总部在「同步区域」内逐区勾店，运营中心在「选择参与门店」内选本区门店。两份名单互相独立。「配送设置与补贴 → 店员账号」按人开启本店开播权限。"], ["p", "2. 店员用本人账号进工作台。已接收总部场就看到「总部直播中」。没有上级实播覆盖且本店空闲，有权限的人才能开本店场。总部中控与员工端分角色管理。"], ["p", "3. 进「直播中控台 → 回放与预约」，填写下场主题、北京时间，发布预告。下播后有录制素材时默认发布回放，也能关闭自动发布，审核后再上架。"], ["table", [["状态", "顾客首页与直播间", "权限与提醒"], ["正在直播或暂停", "按本店、区域、总部看直播。", "暂停保留场次，其他店员不能抢播。"], ["员工先播，上级后覆盖", "保留本店场，结束后再跟播。", "仅本人在员工端结束，后台保留记录。"], ["无人直播，有回放", "继续看上场，能预约下一场。", "可选开播时或提前 5、10、30 分钟。"], ["仅有预告", "显示主题和开播时间。", "可取消或修改提醒，改期须重新约。"], ["暂无内容", "隐藏首页直播栏。", "无录像不能显示虚假回放。"]]], ["head", "开发约定"], ["p", "开播时服务端校验员工、门店、直播权限、冲突和场次版本，记录实际主播。实播中先完成交接再停号。回放转码完成且审核通过后方可见，回放不可参加已结束的福袋和秒杀。"], ["p", "按会员、场次、门店保存预约。开播前复核范围、取消状态和授权。提前提醒与实际开播按授权额度发送，不能把一次授权用两次。排期不会自动开启摄像头。"], ["check", ["共同验收", "总部勾选和移除绿都店各试一次。A 有权限、B 无权限，核对按钮和后台校验。下播后能看回放，取消预约不再提醒。改期、停播、无录像分别验证。"]]]}, {"title": "直播福袋与优惠券排除规则", "short": "福袋与用券", "links": ["admin", "studio", "live", "coupons", "cart"], "sections": [["p", "每轮福袋送券或积分。原型模拟一人中奖，正式开发前核定预算、开奖和补发规则。"], ["head", "运营操作"], ["p", "1. 先在「优惠券设置」选择「直播福袋」，设置有效期、渠道、适用门店和排除范围。中控只列出覆盖所有参与门店且仍能发放的小程序可用券。"], ["p", "2. 中控或主播端选择奖品、份数和倒计时。开奖后券进券包，积分按自然年清零。赠分与消费每 100 元积 1 分分开记账。"], ["p", "3. 默认排除特价。活动、类目、子类和单品可多选，命中任一项不凑门槛、不抵扣。例中每单择优用一张券。"], ["table", [["设置示例", "结算规则", "核对结果"], ["排除活动", "可选新人、会员精选、超值、鲜价日、直播及回放、直播秒杀。", "命中被排除活动，即使按日常价销售也不算。"], ["排除类目与单品", "排除肉禽蛋，再单独排除蓝莓。", "鸡蛋、蓝莓均不能凑满减，其他商品单独计算。"], ["满 50 减 10", "普通商品 40 元，排除品 20 元。", "实付前合计 60 元，合格 40 元，还差 10 元。"], ["再加普通商品 10 元", "合格额达到 50 元。", "只减一次 10 元，商品实付 60 元。"]]], ["head", "开发约定"], ["p", "以场次、福袋轮次和会员号防止重复发奖，开轮锁定券版本和预算。积分流水写入奖励来源、到账和失效时间。失败时记录原因，补发不能重复入账。"], ["p", "计价服务根据活动编号、成交价、类目和规格逐行过滤，结算页返回未参与原因和差额。核销前再试算。收银若不能识别活动或商品明细，先限制使用渠道，禁止按整单总额误抵。"], ["check", ["共同验收", "改模板后老券规则不变。混合购物车只算合格商品，重复开奖只发一份。"]]]}, {"title": "现有后台如何接入二期原型", "short": "后台融合", "links": ["listing", "templates", "admin", "studio", "merchant"], "sections": [["p", "前台按本版原型验收，「我的」沿用便民欢现有会员页。后台保留现有菜单和数据关系，按下表扩展。以下基于登录界面核对，接口、权限和表结构由开发确认。"], ["table", [["现有入口", "已看到的能力", "二期需要增加或调整"], ["商品管理 → 商品列表", "总部商品源、批量铺货、门店商品、自营商品、价格与库存模式。", "增加渠道开关、活动引用、展示图和标签。保留收银绑定。"], ["页面装修", "已有页面设计器、图片、轮播、宫格、精选商品、预览和保存。", "加新人券区、今日精选、瀑布流、热区和直播图标。按店预览和发布。"], ["营销组件 → 营销活动", "邻里拼团、限时秒杀、每周上新，包含门店、档期和库存。", "会场引用活动编号，沿用库存占用规则。新增券互斥判断。"], ["营销组件 → 优惠券", "通用、门店、单品、商城分类、店铺分类。已有满减和折扣。", "保留原适用范围，扩展优惠方式、排除条件、福袋和超时发券。"], ["店铺、用户和权限管理", "门店区域、会员、角色和权限。", "增加运营中心与所辖店、会员与雇员绑定，单独授予开播权。"], ["订单管理 → 线上订单", "有店铺、买家、支付、配送、活动、售后和导出。", "增场次、提货店、核销店、配货人、送达时间、小票及补贴。"]]], ["head", "直播和收银的边界"], ["p", "当前账号菜单未见独立直播中控台，先按新增评估。直播商品引用商城规格，订单回到线上订单。收银接口、视频传输及录制、打印设备分别列出依赖与费用。"], ["check", ["开发反馈", "每行标明可复用项、改造项、新增项、负责人、费用及联调时间。仅看到菜单不能认定后台服务已具备。"]]]}, {"title": "「我的」在原会员页上增加什么", "short": "我的页面", "links": ["me", "orders", "coupons", "staff", "labor"], "sections": [["p", "以现有小程序截图为底稿。按 408 宽标注，单位为逻辑像素。底色 #F8F6F4，白卡圆角 13，卡间距 9。保留老会员账户和已有业务入口，昵称、余额和订单数从服务端读取。"], ["table", [["由上至下", "文字、尺寸与颜色", "点击与数据变化"], ["个人资料", "头像 50，昵称 20 粗体。下行 12 灰字「当前门店 · 绿都店」。", "点店名切换，设置键进个人设置。切店刷新任职和活动资格。"], ["会员等级", "388 × 109 红卡。#D52B20 至 #991711。等级 20，金额用 #FFE9AD。", "显示近 90 天有效消费、单数和升级差额。点「查看权益」查条件。"], ["三项资产", "等分三栏，数字 19 粗体，标签 12。余额、可用积分、优惠券。", "余额查充值，积分查明细，优惠券直达未使用。余额不含赠券面额。"], ["会员码与提货码", "白底双列，图标底框 34，主字 15，说明 12。", "会员码识别身份。提货码只列待自提订单，退款或核销后移除。"], ["我的订单", "五列保留待付款、待发货/自提、待收货、待评价、退款售后。", "角标按本人订单计数，零隐藏。配送中归待收货，备好自提仍归第二项。"], ["店员与常用服务", "有权限才插入工作台。增加本店企微福利。原四列服务下加我的直播、领券中心、配送进度、我的预约。", "店员待办按任职店计数，不能混入个人订单。无权限整行收起。"]]], ["head", "旧功能怎么接"], ["p", "每日红包、签到、充值、地址、收藏、推广、线下订单、物业费等沿用已有页面。原型对部分入口只演示空状态。示例升级条件为满 300 元且 3 单，正式读取既有等级规则。"], ["check", ["共同验收", "切换普通会员和本店员工，比较服务入口与角标。充值后核对本金与赠券，提货后复查码已消失。"]]]}, {"title": "底栏直播入口怎样换图和动图", "short": "直播图标", "links": ["templates", "studio", "home", "me"], "sections": [["p", "运营可在「首页模板」或「直播中控台」打开直播图标设置。两处共用一条配置，修改底栏中间的圆形图片。主播头像、直播画面、首页预告封面和商品主图分别维护。"], ["head", "运营怎样上传"], ["p", "1. 先查看当前门店效果。选本地 JPG、PNG 或 GIF，建议 216 × 216 或 300 × 300 像素，正方形，单张不超过 2 MB，宽高各不超过 4096 像素。"], ["p", "2. 检查圆形裁切。脸和标志居中，四角留空，右上留出状态角标。先在五项底栏中预览播放和文字，再选区域或指定门店，核对店名后应用。"], ["p", "3. 恢复默认时也要选择门店。只恢复所选门店，其他店的图不动。更换图片不改变直播间、开播权限或可提货范围。"], ["table", [["区域", "显示规格", "开发动作"], ["圆图", "直径为屏宽的 11.3%，390 宽约 44，414 宽约 47。边框 1，#FC8C5D。", "居中等比裁切，保留 GIF 帧。加载失败回退默认主播图。"], ["状态角标", "右上红底 #FF3128，白字约 10。直播、回放、预告或直播间。", "读取当前店可见场次。素材中不要写死状态，换店或下播后刷新。"], ["点击区域", "整格宽度占 20%，含圆图和角标。", "进入当前店有权观看的场次。无开播时优先回放，可预约已发布的预告。"]]], ["head", "正式实现"], ["p", "保存素材编号、类型、宽高、版本和目标门店。客户端按版本刷新缓存。上传失败保留原图，换图不影响已分享场次。须用真机验证 GIF 播放与首帧回退。"], ["check", ["共同验收", "给一个区域换动图，再单独恢复一家店。切换首页与「我的」核对。开播、下播后角标变化，点击仍到正确场次。"]]]}, {"title": "首页从上到下怎样排版", "short": "首页分区", "links": ["home", "templates", "category", "hotspot"], "sections": [["p", "以下按 414 宽原型实测，尺寸取整。字号后斜线表示字重。优先用系统中文字体，苹果端用苹方，桌面回退微软雅黑。正文 #171717，页面底色 #F8F6F2，白色商品卡。"], ["table", [["位置与文案", "尺寸、字重与配色", "点击和内容来源"], ["顶部定位和搜索", "顶栏高 120，左右留 8。#FFF9EE 渐变到 #FFE7CA。店名 15/700。", "点定位选店或履约方式。长店名省略，给系统胶囊留空间。搜索限当前货架。"], ["搜索框", "白底高 44，红边 1。搜索键 66 × 35，#E7191D，白字 15/750。", "输入商品名或品类，清空可重搜。无结果提示换词。"], ["新人限时专享", "外框宽 397、圆角 16。#E7191D 至 #FF6128。白字 22/850。", "起价取可购商品最低价。「查看更多」进新人会场。老客看会员价和签到。"], ["横滑商品", "图 100 方，品名 14/750，行高 21，最多两行。现价 17/800，原价 14。", "图文到商品页，加号留在当前页。售罄替换加号，切店重查价格和库存。"], ["新人专享券", "券卡约 209 × 88，金额和门槛在左，有效期和领取键在右。", "领取后进券包，过期或不适用时给原因。运费券只抵配送费。"], ["分类与精选", "分类五列，图 56 方。今日精选四格，分区名 17/700，商品图约 83 × 75。", "分类定位货架。每格可改标题、标签、两件商品和跳转。价格读门店规格。"]]], ["head", "图片热区"], ["p", "按原图宽高比例存左、上、宽、高。目标选择器显示商品图、品名、规格和所属店。换图后复查全部热区，预览可点，顾客端隐藏编辑框。"], ["check", ["共同验收", "用 320、390、414 宽比较同一组长品名和大金额。价格、角标和加号不重叠，底栏不遮最后一行。"]]]}, {"title": "从推荐到商品详情，怎样保持一致", "short": "商品与会场", "links": ["home", "category", "fair", "wow", "detail"], "sections": [["p", "同一规格在列表、详情、加购和结算都读取同一门店、渠道及活动。顾客点图片进入详情，点加号只更新数量。返回保留栏目和浏览位置。以下按 414 宽实测。"], ["table", [["页面", "图文与价格排版", "交互与异常"], ["为你推荐", "双列各宽 194，列距 10，圆角 13。标题 15/750，行高 20。价格 20/900。", "两列按内容自然错落。海报进会场，商品卡进详情。缺图保留原比例。"], ["优惠与余量", "现价 #E7191D。余量文字 #A74808 配 #FFF1D9。加号直径 26。", "新人减免只对符合资格的人显示。余量以可售量为准，售罄不能加购。"], ["分类页", "左栏宽 99，商品图 99 方。品名 14.5/700，价格 16/800。", "切大类重置子类，缺货置灰。相同门店各入口共享购物车数量。"], ["月中鲜价日", "#EB3538 红底，吸顶分区高 55。白卡 396 × 156，图 130，价 21，绿加号 #13CE7C。", "换活动图不改日常价。点分类锚定分区，停用后旧链接提示活动已结束。"], ["哇！超值", "浅底 #F6ECFF。卡 401 × 218，左图六成、右价四成。按钮 #5421AD。", "主推缩略图切换。差额按日常价减成交价，展示有效期。过期提示重新计价。"], ["普通详情", "方图 414。标题 22/800，价 33/800。加购键高 44，#FF5B26 至 #E7191D。", "切规格联动图、价格、库存和券资格。收藏可从「我的」回访。"], ["超值详情", "紫色价带高 85，#722DD1 至 #7B39D3，价格 36/900，标题 18/800。", "保留活动来源，提交前重验。价格变更请顾客确认，不静默按高价扣款。"]]], ["check", ["共同验收", "同一商品逐页比对规格、单位、优惠、实付和库存。海报与商品的点击范围分离。"]]]}, {"title": "直播、订单和店员端各显示什么", "short": "直播与履约界面", "links": ["live", "orders", "staff", "dispatch"], "sections": [["p", "直播开播、分享回流、选品、结算和提货都在便民欢小程序内完成。原型用内嵌样片演示。下表以 414 宽画布为准，视频按设备实际高度铺满。"], ["table", [["界面区域", "文字、配色与布局", "页面逻辑"], ["直播顶部", "顶部高 58，白字。状态红 #F83539，字 11。未加载底色 #1A2822。", "右上角可清屏、还原和预约。福袋置于频道下方，距左 13、距顶 103。"], ["画面下方", "仅一条评论，12 白字。左上福袋带倒计时，右侧点赞、分享。", "购物袋弹层内搜商品、切品类。福袋展示奖品和份数，结束后查券或积分。"], ["讲解商品", "白卡 392 × 78，圆角 12，图片 64 方。价 18/700，#ED3E1F。", "讲解与秒杀保持同一规格。自提标签显示可提门店，点开看距离、库存和门店范围。"], ["顾客订单", "白卡宽 394，商品图 69 方。预计时间框宽 368，底色 #FFF7EE，圆角 12。", "只展示状态、预计时间与剩余时间。接单前可取消，接单后转客服。超时补券见第 13 章。"], ["店员待办", "卡宽 390，圆角 15。提醒标题 18/700，正文 #32231E，配货按钮约高 49。", "点新单到本店明细，逐件勾选。其他人已接或订单退款时刷新，禁止继续拣货。"], ["店员配送", "卡宽 390，按钮 106 × 44，白字 15/750，#FF5827 至 #E7191D。", "本人抢单后其他人不能重复接。送达才计补贴，打单重试和转派不多计。"]]], ["head", "上下层不要互相遮挡"], ["p", "弹层出现时锁住下层滚动。关闭后回到原直播场次。底部输入区避开键盘和安全区，商品卡与购物袋单独响应。"], ["check", ["共同验收", "两台手机分别扮顾客和员工。模拟弱网重入、两人抢单、退款、重复扫码，逐项查订单和账单。"]]]}, {"title": "先用两家门店做出可验收的版本", "short": "开发试做与验收", "links": ["listing", "templates", "me", "cart", "merchant"], "sections": [["p", "选择绿都店和碧海店作样例。先交首页、商品详情、结算和「我的」真机截图，再核对后台订单。图、价、库存、优惠和履约分别核验。"], ["head", "同一商品怎样从后台到顾客端"], ["p", "总部商品源或门店自营商品 → 门店规格 → 适用活动 → 页面装修 → 购物车试算 → 支付快照 → 门店履约。商品名称不能充当关联编号，排骨 500 克与按千克计价的商品必须区分规格和计量单位。"], ["table", [["测试步骤", "运营实际操作", "开发提交的证据"], ["1　价格来源", "选同一规格。甲店跟随收银，乙店授权自主定价。仅改乙店售价。", "两端价源、库存来源、版本和更新时间。收银字段只读。数据失效先停卖再复核。"], ["2　只发一家", "在页面装修选新人区、区域图、推荐或活动，换图选品，预览甲店，仅发布甲店。", "比对两店发布前后。乙店原图原价不变。回滚页面版本不回滚订单。"], ["3　同单用券", "普通商品和排除品混买，分别核对首单资格、活动价和券。", "列明门槛金额、排除原因和实付。原注册天数券与新首单券分开判断。"], ["4　顾客端对图", "同机同门店比对文字、边距、图片比例、色值、按钮及返回位置。", "给出原型与真机同宽截图，注明差异。胶囊沿用微信原生能力，排除演示侧栏。"], ["5　交易与售后", "直播选店核销，普通到家单让两人同时接，接单后测试客服与超时补贴。", "提供脱敏订单号、核销或送达时间、小票状态、券流水及补贴记录。"]]], ["head", "开发怎样看标注"], ["p", "电脑打开原型，点右上「开发标注」，选择区域并定位。字号、尺寸、色值来自当前画布。以 414 宽对图，等比尺寸可按像素值乘 750 再除 414 转为 rpx，安全区另算。"], ["check", ["交付要求", "把尚待确认的收银、推流、订阅和打单能力单列。未完成联调的功能只签界面验收。"]]]}, {"title": "直播中控台怎样查本场和往期", "short": "直播数据", "links": ["studio", "live", "merchant"], "sections": [["p", "先选开播频道，进「数据分析」。本场看在线人数和转化，复盘点「往期场次」，按北京时间选起止日，再点一场。上方指标、趋势、商品、提货门店和 CSV 应始终指向同一场。"], ["table", [["看什么", "统计口径", "运营怎么用"], ["观看与支付", "累计观看按会员或访客去重。观看支付率等于支付买家数除以观看人数。", "多次进房只计一人。支付两单只计一位买家。"], ["流量趋势", "本场看当前在线，往期看峰值。在线、支付订单和金额可切换。", "对照讲解与改价时间，复核点击和成交变化。"], ["交易与售后", "净支付等于支付金额减已退款金额。回放成交记回原场。", "取消未付不算支付。补录退款后刷新历史汇总。"], ["提货与核销", "核销率等于已核销单数除以未全额退款的支付单数。", "按提货门店看待履约量。异店核销另记实际核销店，整场不重复计单。"]]], ["head", "开发与存档"], ["p", "场次编号独立于频道号。新开播生成新编号，保存起止时间、范围、商品版本、成交与核销记录。历史场次和回放视频分开管理，回放下架仍能查账。正式环境应按权限长期留存，按开播日筛选。"], ["p", "原型分「示例场次」与「本次体验」。总部有四场往期样例。体验只统计当前网页内的操作，按首次记录日筛选，刷新会清空。分享只统计点击。"], ["check", ["共同验收", "总部开播下单、跨店核销、下播后开新场。回查上一场，核对金额、核销数及导出文件。换到门店频道不能看到总部账。"]]]}, {"title": "开播设备与直播贴片", "short": "开播与贴片", "links": ["studio", "staff", "live"], "sections": [["p", "总部、区域或有权限的店员在商城内准备直播。顾客看播、选品与下单都在便民欢完成。直播间共用本场货架，开播设备不改变价格、库存和可提门店。"], ["table", [["入口", "运营操作", "开发与验收"], ["手机 / OBS", "手机选前后摄像头和麦克风，点「开始预览」再授权。主播端由「音视频」进入。", "预览默认静音防回声。拒绝授权可重试，关闭窗口后停止采集。"], ["OBS 推流", "建议竖屏 1080 × 1920，30 帧，H.264 视频和 AAC 音频。", "原型只模拟接收。正式按场次发临时推流凭证，验证来流、断线与重连。"], ["直播贴片", "每频道上传一张成稿。建议 1080 × 1920 透明 PNG，支持 JPG，最多 6 MB。", "原比例居中完整预览。JPG 不透明。替换或移除后保存才生效，取消保留原图。"], ["顾客画面", "顶部预约只留小按钮。下方保留一条最新评论和讲解商品。", "默认没有贴片。点清屏收起互动层，保留还原和退出。还原后可继续购买。"]]], ["head", "接入前验证"], ["p", "小程序音视频组件权限需用便民欢实际账号核验。先选一店做真机试播，核查播放延迟、声音、字幕、弱网、回放和并发费用。"], ["p", "OBS 推流说明供技术选型参考。中控台的样片、服务器地址、密钥均为模拟，不能用于正式推流。直播贴片与首页底栏图标分开设置。"], ["check", ["共同验收", "首次打开不申请设备权限。切换频道检查贴片互不影响，上传透明图检查主播、福袋、门店和抢购键未被遮住。"]]]}, {"title": "商城怎样分区域、分门店看经营", "short": "商城经营分析", "links": ["analytics", "branches", "orders", "studio"], "sections": [["p", "打开「商城经营分析」，选择日期、区域、门店和履约渠道。先看净实收和退款，再点区域看门店，切到「按日」找出变化日期。直播成交单独到直播中控台查看。"], ["table", [["筛选或指标", "口径", "核对方式"], ["时间", "按北京时间原支付日归集，含起止日，最长 90 天。对比紧邻的等长上期。", "跨日退款记回原订单支付日。按退款日看资金流需另出报表。"], ["区域与门店", "可搜索门店、编号和区域，多店合看。原型按当前区域归属。", "正式系统保留交易时归属。总部看全量，区域看辖区，店长只看本店。"], ["支付与客单", "支付金额含配送费，已扣优惠。按已支付订单去重，已全退仍计支付。", "客单价等于支付金额除以支付单数，未支付、未付取消和直播订单不计。"], ["净实收", "支付金额减退款金额。外卖到家、门店自提、全国快递按净实收算占比。", "支付 100 元和 60 元，第二单全退。支付 2 单，客单 80 元，净实收 100 元。"]]], ["head", "导出与对账"], ["p", "模拟样本覆盖六家店。本次体验只看当前网页产生的商城订单，刷新清空。两者分开，无数据时显示空白原因。导出含全部分页，按日期、门店和履约渠道汇总，不含顾客个人资料。"], ["check", ["共同验收", "选三家门店，分别查单店和合计。核对支付、退款及净实收与导出一致。新店无订单时不能出现别店的数据。"]]]}, {"title": "优惠券怎样只排除部分子类", "short": "排除子类目", "links": ["admin", "coupons", "cart", "pos"], "sections": [["p", "在「优惠券设置」新建或调整券。到「排除类目」，点大类旁的箭头展开，勾选要排除的子类。小横线表示部分选中。勾大类即可整类排除。"], ["table", [["操作", "哪些商品不参加", "哪些仍能参加"], ["展开水果鲜花，只勾葡萄提类", "红提和青提不计入门槛，也不能用券抵扣。", "苹果和梨仍按其他用券条件计算。"], ["勾选水果鲜花整类", "该大类下的所有商品都排除。", "其他大类不受影响。取消其中一项子类后父类应改为半选。"], ["叠加排除项", "同时排除直播秒杀、肉禽蛋和指定单品。命中任意条件即可排除。", "全部合格行单独计算，重复命中只排一次。"], ["仅限某款商品", "该商品又在排除类目下，或排除后无可用商品。", "保存时说明冲突，运营先改范围。"]]], ["head", "给商城和收银双方"], ["p", "使用统一商品编码及类目父子编号。模板分开存整类、子类、活动和单品，正式多级目录按祖先路径匹配。领券保留当时的券规则版本，调整模板不改老券。"], ["p", "试算、锁券、核销和退券均按同一份明细判断。缺少必要类目映射时标出原因，禁止按整单金额直接抵扣。门店收银无法识别时先限制渠道。"], ["check", ["共同验收", "普通苹果 40 元加红提 20 元，满 50 减 10 的券排除葡萄提类。合格金额只有 40 元，应提示还差 10 元。再加 10 元合格品才可减。"]]]}, {"title": "企微福利怎样分店运营", "short": "企微福利与分享", "links": ["contactdesk", "welfare", "home", "me"], "sections": [["p", "每家店维护自己的活动、门店群和客服号。顾客从首页、「我的」或朋友分享进入，先看店名，再选择抽奖、进群或加客服。三项可分别操作。"], ["table", [["位置", "运营操作", "页面与数据"], ["企微福利设置", "按店名、区域或编号选店。设置开关、活动标题和本期奖池。", "每店独立保存，切换到别店不能带入上一家的客服码。"], ["门店群", "上传本店客户群二维码，填写群名称，点预览核对。", "顾客点进群只看群码。正式版建议有到期提示、满群替换及停用处理。"], ["本店客服", "单独填写客服名称和二维码。建议正方形、保留白边。", "PNG、JPG、WebP 每张不超过 3 MB。缺码显示未配置，不回退到其他门店。"], ["活动抽奖", "每店每期限抽、限中。可配券、折扣、免单、积分，详见第 32 章。", "不要求先分享、进群或加好友。改标题或码图不重置机会。"]]], ["head", "开发与运营交接"], ["p", "正式版按门店和活动期设置起止、额度与规则。服务端锁定资格和奖品，记录中奖、发券、积分及使用流水。原型仅在本机模拟发放。"], ["p", "上传后先用真机确认两张码的对象与有效性。分享页不直接带出码图。导出完整原型副本可能包含已上传的图片，外发前先核对。"], ["check", ["共同验收", "两店分别配置不同码。用好友分享打开第一店后切到第二店，群和客服同时更新。关闭第一店后旧活动入口提示失效，不能串店。"]]]}, {"title": "好友和社群收到什么卡片", "short": "分享与回流", "links": ["welfare", "live", "fair", "wow", "detail"], "sections": [["p", "点商品、活动或直播间的分享按钮，分别预览好友对话与门店群聊。由预览卡片打开接收页。网页版可复制演示链接，不向任何好友或群自动发送。"], ["table", [["来源", "卡片显示", "点击后回到"], ["门店企微福利", "门店、活动标题、抽奖奖品与活动封面。", "原门店的福利页。可参加抽奖、查看群码或添加本店客服。"], ["普通商品", "商品主图、品名、规格和参考价格。", "原店同一商品，重新判断渠道、上架、库存、活动与新人资格。"], ["直播间", "频道名称、直播状态和画面。", "同一场直播，校验频道、场次和门店权限。原场失效时给提示。"], ["购物袋分享单品", "直播商品图片、规格和本场价。", "打开原场购物袋定位商品，重新核对本场价和可提货店。"], ["活动会场", "月中鲜价日或哇！超值的图片与标题。", "同店当期会场，过期时按有效规则重新取数。"]]], ["head", "开发约定"], ["p", "正式小程序按业务类型传门店、活动版本、规格、频道、场次及来源标识。链接不携带用户隐私、提货码或密钥。打开时服务端确认状态，统计卡片点击、到达、抽奖和支付，不能以点击分享推算实际发送量。"], ["p", "公开原型中，临时调价、试播场次、上传码图及个人抽奖结果保存在本机。复制链接仅携带页面定位信息，不能跨设备同步这些临时修改。"], ["check", ["共同验收", "用另一台手机开分享卡，核对原店与商品。模拟门店停用、商品下架、直播结束，禁止静默跳到别店或其他场次。"]]]}, {"title": "店员怎样给自己的直播选品", "short": "店员直播选品", "links": ["labor", "staff", "live", "studio", "listing"], "sections": [["p", "本店主播在手机上选品。一次选多款，指定其中一款主推，顾客在购物袋看全部，在讲解卡看主推款。绿都店的选品只对本店自播生效。"], ["head", "运营操作"], ["p", "1. 管理员进「配送设置与补贴 → 店员账号」，为指定员工开启直播权限。该员工从「我的 → 店员工作台」进入。总部或区域正在覆盖本店时可先预选，不能抢播。"], ["p", "2. 点「选商品」，按名称、编码、规格或分类查找。核对图片、规格、本店库存和价格，在「已选商品」设主推并保存。首次演示预选 5 款，运营可增减。"], ["p", "3. 点「开始直播」。临时换品时在手机主播台点「选品 / 主推」，增减商品、切换主推后保存。正在讲解的商品移除时，须确认下一款主推。取消编辑则保持原样。"], ["table", [["何时检查", "允许的操作", "拦截与提示"], ["开播前", "按员工、门店保存下场草稿。", "本店已下架、无库存、不可提货或非本店商品均不可选。"], ["开播时", "重验账号、营业、占用与已选商品。", "没有可售款，或已选商品失效，先重新选品再开播。"], ["直播中", "仅本场主播调整选品，保留至少一款。", "移除商品同步撤下讲解卡及本场秒杀。历史订单保持原价。"]]], ["head", "开发约定"], ["p", "建议按门店、场次和版本提交规格清单及主推规格。服务端从登录身份取员工编号，成功后通知中控和观众刷新。门店日常价是默认价，场控改价只作用本场。选品权限不包含修改门店售价和库存。"], ["check", ["共同验收", "绿都店 A 先选蓝莓，开播后换小排。顾客讲解卡和购物袋同步更新。B 不能接管，碧海店、总部及区域货架不变。已付款单仍可按原规则履约。"]]]}, {"title": "原小程序哪些位置换成二期布局", "short": "前台替换清单", "links": ["home", "category", "live", "cart", "me"], "sections": [["p", "请在现有便民欢小程序内改版。沿用会员身份、商品规格、各店价库、购物车、订单、支付和售后记录。演示侧栏、原型菜单、开发标注和测试账号切换只供评审。"], ["table", [["当前页面", "二期怎么改", "沿用的功能与跳转"], ["底部四栏", "改为推荐、分类、直播、购物车、我的。", "原首页进推荐，原商城进分类。保留购物车角标和个人中心，直播放中间。"], ["首页顶部", "以门店、履约方式和搜索开头。新人商品和领券前置，分类图标五列。", "地址与选店沿用。切店后重查价格、库存、券和活动，不清掉上家门店的购物车。"], ["首页中下部", "自营直播、本店福利、今日精选、区域图、图片热区、双列推荐。", "保留旧轮播素材及链接。社区门店、企业介绍、康养游学等旧专题按需挂回图片入口。"], ["商城与商品", "分类切换，卡片标价格、标签和余量。点图进详情，加号直接加购。", "同一规格引用现有商品编号。拼团、秒杀、上新沿用活动编号，新会场只换展示和规则入口。"], ["我的", "保留原红色等级卡、三项资产、会员码、提货码、订单和常用服务。", "增加直播、领券、配送、预约、企微福利。店员身份通过校验才增加工作台。"], ["购物车和订单", "按自提、到家、快递结算，显示预计送达及售后入口。", "沿用支付和订单号。直播单写入原线上订单，核销店、归属店和主播分开记录。"]]], ["head", "旧入口怎样处理"], ["p", "原首页上的会员、积分兑换、红包、签到和领券须保留可达入口。旧分享链接、二维码和收藏按原参数跳转。已停活动要说明原因。原型中未展开的老业务，正式版仍接原功能。"], ["check", ["共同验收", "用升级前已有的会员、券、购物车、待提订单分别登录检查。旧链接进同店同规格，旧订单仍可核销或售后，普通会员看不到店员操作。"]]]}, {"title": "原后台和新页面怎么连起来", "short": "联调与切换", "links": ["listing", "templates", "studio", "merchant", "admin", "analytics"], "sections": [["p", "开发先对照第 16 章的现有菜单。原系统能用的接口继续调用，缺字段才扩展。第 17 至 21 章用于界面对图，第 29 章用于店员试播。以下为建议实施顺序。"], ["table", [["谁先操作", "后端保存什么", "下游看什么"], ["总部与区域", "店铺管理维护区域、所辖店和账号授权。页面装修保存模板、版本及生效门店。", "各店只读本店有效版本。区域改图不改商品价格，门店单独改过的内容需预览差异再覆盖。"], ["商品与营销", "复用总部商品源及门店规格。分别设置本店售卖、全国快递、直播可提店、活动及券的适用和排除条件。", "卡片、详情、购物车、支付前使用同一试算结果。收银同步失败不显示已同步，无法共用的券限制渠道。"], ["直播与分享", "场次记录开播方、观看范围、商品清单、主推款及逐款提货店。分享携带原店和场次。", "分享返回原场，失效给提示。总部场可选全部或指定店，区域场限辖区，员工场限本店。"], ["交易与门店", "支付成功落原订单。保存来源、价格快照、实付、券流水、库存预留和提货店。", "门店按权限接单、打单、核销或配送。取消退款同步释放库存并按规则退券。重复回调不重复扣减。"], ["复盘与对账", "订单保存区域、归属店、履约店、主播、配送员工、核销或送达时间。", "按订单号查本场与往期、门店及区域。跨店核销只算一笔销售，实际履约和补贴另计。"]]], ["head", "先试两店，再扩大范围"], ["p", "建议先给绿都店开启新版，碧海店对照。首轮核对会员和商品，次轮联调一笔直播自提单与一笔到家单。发布前保存旧布局版本，回退只切页面配置，已收款、已发券、待履约记录继续有效。"], ["check", ["开发回执", "逐项写明沿用、改造或新增，附现有接口、补充字段、负责人、排期、报价和验收证据。外部依赖分列，原型通过不能替代真机联调。"]]]}, {"title": "本店转盘怎样发券、打折和免单", "short": "奖池与折扣", "links": ["contactdesk", "welfare", "coupons", "cart"], "sections": [["p", "在「企微福利设置」先选店，再配 1 至 5 个奖项。每项单独填中奖概率与总份数。设置每人可抽次数、最多中奖次数和奖券有效天数，保存后预览。各店分别核算。"], ["table", [["奖项类型", "运营选择", "顾客怎么用"], ["优惠券", "每项从本店可用券中选一张，核对门槛、券期和余量。", "中奖后进券包，按模板条件及本店抽奖限制使用。"], ["类目折扣", "选大类，可继续选子类。用整个范围，或看图勾选其中几款，再填折扣。", "整类按类目编号匹配，指定款按已勾规格编号匹配。符合条件的所有件数参与。"], ["单品折扣或免单", "先筛大类、子类，点一款的图片和规格。折扣另填几折。", "同一单只优惠此规格一件，其他数量照常计费。"], ["整单免单", "填本单商品最高抵扣金额，明确展示上限。", "只抵合格商品款，不返现金。正价商品 38 元，上限 30 元，仍付 8 元及应付运费。"], ["积分", "填写每份积分。", "发到本人积分明细，按抽奖记录号去重。"]]], ["head", "算给双方看"], ["p", "在「蔬菜豆制品」只选金针菇和大白菜，设 8 折。两份金针菇共 5 元、大白菜 2.40 元、土豆 1.98 元，优惠 1.48 元。土豆不参与。仅中奖店小程序到家或自提可用，一单一张，排除特价和活动品。"], ["head", "概率与发奖"], ["p", "各项概率合计不能超过 100%。余量用完的概率转到未中，不提高其他奖项概率。全部发完或已达限中次数就停抽。开新一期才重置机会。正式版由服务端校验、扣名额、发奖和对账，重复请求只发一次。"], ["check", ["共同验收", "整类、子类、指定两款分别试。跨店、改活动和刷新后核对已领范围。免单不抵运费，已用券不可再抵，退款按原订单退券。"]]]}, {"title": "分类小图标和会场底栏怎样设置", "short": "分类与底栏", "links": ["catflags", "category", "fairadmin", "fair"], "sections": [["p", "分类小图标用来提示顾客哪些商品值得看。鲜价日底部五个入口用于跳转。两处分别按门店发布，改其中一处不改变另一处。"], ["head", "分类小图标"], ["p", "「商城首页 → 分类导航 → 设置分类小图标」或左侧「分类小图标」。先选大类，再核对每行图片与匹配结果。可手动指定、隐藏或恢复自动。应用时选本店、区域或多店。"], ["table", [["位置", "规则", "样式和点击"], ["顶部分类图", "按已有类目编号取图。没有专图时取当前渠道可售商品图。", "上传素材应为方图，414 宽显示约 48 像素。点击切换当前大类。"], ["左侧分类名", "先看手动设置。自动按主题、会员推荐、上新、热卖和有效优惠依次判断。", "白色火焰、新、惠配 #FF3845 底，皇冠配 #512714 底。图标约 15 像素，离文字 3 像素。"], ["商品变更", "按本店上架、库存和活动重算。同类自动图标只保留一个。缺少匹配时留白。", "图标不授予折扣或会员资格。点击图文均筛选本组商品，空活动组隐藏。"]]], ["head", "鲜价日底栏"], ["p", "1. 打开「鲜价日设置 → 底栏导航」，选择五个入口中的任意一个。改 1 至 6 字名称，上传或恢复图标。建议用 216 × 216 透明 PNG，支持 JPG、PNG、WebP，最大 2 MB。"], ["p", "2. 选择会场分区、商城内页或指定商品。按图片、品名和规格核对跳转，查看手机底栏预览。目标在某店不可用时，先换目标或移出该店。"], ["p", "3. 点「只应用底栏」保留各店主图、分区和商品。整套会场都要更新时再用「应用到区域 / 门店」。按活动、店、位置保存名称、素材、目标类型、编号和版本。"], ["check", ["共同验收", "只给绿都店改第二项名称、图片和目标商品。顾客点击后进入该店此规格，另四项不动。切到碧海店核对仍是原底栏。"]]]}, {"title": "新人价、会员价和签到如何联动", "short": "新老客定价", "links": ["templates", "home", "me", "cart"], "sections": [["p", "在「首页模板 → 新人商品与领券」选店与渠道。折扣和金额为演示值。"], ["head", "运营如何设价"], ["p", "1. 点「新人商品 → 添加商品并设价」。按图和规格勾选。新增商品预填 9 折，可改为打折、每件直减或沿用原规则。确认后可在商品行继续修改。草稿不改变顾客价。"], ["p", "2. 点「会员与签到」。默认跟随门店会员等级，也可单独设置本次活动各档折扣、只展示当前售价或隐藏。可选会员直接享或当天签到后享。「我的」仍保留签到。"], ["p", "3. 预览等级和签到状态，逐店核价后「应用到首页」。预览不替会员签到。"], ["table", [["情形", "演示规则", "顾客看到的结果"], ["新人打折", "蜜薯 7.90 元打 8 折。", "每份 6.32 元，四舍五入到分再乘件数。"], ["新人直减", "小排 18.90 元减 5 元。", "每份 13.90 元，直减须小于日常价。"], ["会员精选", "邻里、常购、优享会员", "蜜薯依次享 9.5、9、8.5 折，每份 7.51、7.11、6.72 元。"], ["活动更便宜", "蓝莓 9.90 元打 8 折。", "超值价 5.99 元低于 7.92 元，取 5.99 元且标出来源。"]]], ["head", "开发接入与验收"], ["p", "按原会员编号查询商城有效首单、会员等级、门店折扣和今日签到。到店小票参与等级成长，演示不占商城首单。签到按会员和北京时间自然日去重，换店不重复签。线上与收银用同一份权益记录。会员数据异常时提示重试，不默认发新人优惠。"], ["p", "活动保存适用店、渠道、时段、规格编号、规则类型与值。8.5 折存 85，减 2 元存 200 分。等级折扣只用于所选规格。到家、自提共用，快递单独配，直播价独立。"], ["check", ["联调必测", "首页至付款同价。新人价和会员价不叠商品券，运费券单算。跨日、切店、首单支付和退单重查资格。价变需确认，按成交价退款。"]]]}];
  let index=0;
  const n=i=>String(i+1).padStart(2,'0');
  const paint=s=>h(s).replace(/#[A-Fa-f0-9]{6}/g,k=>'<span class="bk-color"><i style="background:'+k+'"></i>'+k+'</span>');
@@ -11330,15 +11566,16 @@ function dealbar(){const n=Fulfill.summary();return `<div class="dealbar">${icon
   return `<section class="bk-area">
    <nav aria-label="手册章节" data-scroll="bk-toc"><strong>运营开发手册</strong>${chapters.map((c,i)=>`<button data-book="${i}" aria-pressed="${i===index}"><small>${n(i)}</small>${h(c.short)}</button>`).join('')}</nav>
    <article><small>便民欢商城二期　/　需求评审稿　　${n(index)} / ${chapters.length}</small>
-   <h1>${h(ch.title)}</h1><div class="bk-links">${ch.links.map(id=>`<button ${index===33&&id==='templates'?'data-bk-price':'data-go="'+id+'"'}>${icon(pages[id][1],15)}${index===33&&id==='templates'?'设置新人和会员价':pages[id][0]}${icon('chevron-right',13)}</button>`).join('')}</div>
+   <h1>${h(ch.title)}</h1><div class="bk-links">${ch.links.map(id=>`<button ${index===2&&id==='templates'?'data-bk-banner':index===33&&id==='templates'?'data-bk-price':'data-go="'+id+'"'}>${icon(pages[id][1],15)}${index===2&&id==='templates'?'区域横幅设置':index===33&&id==='templates'?'设置新人和会员价':pages[id][0]}${icon('chevron-right',13)}</button>`).join('')}</div>
    ${index===0||index>=15?'<div class="bk-fast">'+chapters.slice(15).map((c,i)=>'<button data-book="'+(i+15)+'" aria-current="'+(index===i+15)+'">'+c.short+'</button>').join('')+'</div>':''}
    ${index===15?'<a class="bk-old" target="_blank" rel="noopener" href="https://yuany1310-hub.github.io/bianminhuan-member-demo/#listing">查看商品上架交互原型</a>':''}
    ${ch.sections.map(([k,v])=>k==='table'?table(v):k==='head'?'<h2>'+h(v)+'</h2>':k==='check'?'<div class="bk-end"><b>'+h(v[0])+'</b>'+h(v[1])+'</div>':'<p>'+paint(v).replace('小程序音视频组件权限','<a href="https://cloud.tencent.com/document/product/454/34930" target="_blank" rel="noopener">小程序音视频组件权限</a>').replace('OBS 推流说明','<a href="https://cloud.tencent.com/document/product/454/124141" target="_blank" rel="noopener">OBS 推流说明</a>').replace('微信订阅消息','<a href="https://cloud.tencent.com/document/product/1301/103770" target="_blank" rel="noopener">微信订阅消息</a>')+'</p>').join('')}
    <footer><button data-book="${index-1}" ${index?'':'disabled'}>${icon('chevron-left',16)}上一章</button><button data-book="${(index+1)%chapters.length}">${index===chapters.length-1?'返回目录':'下一章　'+h(chapters[index+1].short)}${icon('chevron-right',16)}</button></footer>
    </article></section>`
  }
- const lookup=view=>({handoff:29,catflags:32,welfare:31,contactdesk:31,analytics:24,staff:11,me:16,home:2,category:2,hotspot:2,templates:33,branches:1,listing:1,fair:3,fairadmin:3,wow:4,wowadmin:4,detail:4,deals:4,sync:5,studio:22,live:6,orders:12,merchant:8,coupons:7,admin:25,pos:7,checkout:7,cart:4,dispatch:8,labor:9})[view]??0;
+ const lookup=view=>({handoff:29,catflags:32,welfare:31,contactdesk:31,analytics:24,staff:11,me:16,home:2,category:2,hotspot:2,templates:view==='templates'&&Templates.kind()==='promo'?33:2,branches:1,listing:1,fair:3,fairadmin:3,wow:4,wowadmin:4,detail:4,deals:4,sync:5,studio:22,live:6,orders:12,merchant:8,coupons:7,admin:25,pos:7,checkout:7,cart:4,dispatch:8,labor:9})[view]??0;
  document.addEventListener('click',e=>{
+  if(e.target.closest('[data-bk-banner]'))return Templates.open('regional');
   if(e.target.closest('[data-bk-price]'))return Templates.open('promo');
   const b=e.target.closest('[data-book]');if(!b)return;
   const i=Number(b.dataset.book);if(!chapters[i])return;
@@ -13455,7 +13692,7 @@ function moduleFields(m){
  ${id==='welfare'?'<button class="control" data-go="contactdesk">设置本店福利、群码及客服</button>':id==='hot'?'<button class="control" data-go="hotspot">上传图片并框选跳转区域</button>':id==='cats'?'<p>按当前可售商品显示，点击分类图可进入分区选品。</p><button class="control" data-go="catflags">设置分类小图标</button>':`<label>展示标题<input data-field="title" value="${h(m.title)}" maxlength="${id==='promo'?6:14}"></label>`}
  ${id==='live'?'<button class="control" data-go="studio">进入直播中控台</button>':''}
  ${id==='regional'?`<label>封面图<select data-field="cover">${[['cover','鲜橙上桌'],['scene','超市实景'],['pick','时令选品'],['counter','店员推荐'],...(m.custom?[['custom','已上传图片']]:[])].map(([k,v])=>`<option value="${k}" ${m.cover===k?'selected':''}>${v}</option>`).join('')}</select></label>
- <label class="file-pick">上传横幅图片<input data-cover type="file" accept="image/png,image/jpeg,image/webp"></label>${Templates.focusTarget(m,true)}`:''}
+ <label class="file-pick">${m.custom?"替换横幅图片":"上传横幅图片"}<input data-cover type="file" accept="image/png,image/jpeg,image/webp"></label>${RegionalBanner.settings(m)}${Templates.focusTarget(m,true)}<div class="rb-products">商品主图为 1∶1 方图，随商品库更新。更换横幅不改变商品和跳转。</div>`:''}
  ${['promo','regional','feed'].includes(id)?`<button class="control" data-do="pick">${icon('list-plus',16)} 选择与排序商品（${chosen(m).length}）</button>`:''}
  ${m.id.startsWith('extra')?'<button class="control" data-do="remove">删除这一栏</button>':''}</section>`
 }
@@ -13470,7 +13707,7 @@ function reveal(){const node=$('[data-block="'+S.edit+'"]');if(node)node.scrollI
 function refreshEdit(scroll=false){
  let showing=S.drawer==='edit';render();if(showing)openEditor();if(scroll)reveal()
 }
-function openEditor(){pop('运营预览',editor(),'edit')}
+function openEditor(){pop('运营预览',editor(),'edit');RegionalBanner.bind(modal,edited())}
 function reorder(from,to){const a=layout();if(!a[from]||!a[to])return;const [x]=a.splice(from,1);a.splice(to,0,x);S.edit=['picks','promo','regional'].includes(x.id)?'':x.id;refreshEdit(true)}
 document.addEventListener('dragstart',e=>{const t=e.target.closest('[data-order]');if(t){dragFrom=+t.dataset.order;e.dataTransfer.setData('text/plain','module-'+dragFrom)}});
 document.addEventListener('dragover',e=>{if(e.target.closest('[data-order]'))e.preventDefault()});
@@ -13587,18 +13824,8 @@ function exportFile(){
  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),15000);
  toast('已导出配置，不含订单、人员与结算记录')
 }
-document.addEventListener('change',async e=>{
- if(!e.target.matches('[data-cover]'))return;
- const file=e.target.files[0],m=edited();if(!file||!m)return;
- if(file.size>6*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('请选择 6 MB 内的 JPG、PNG 或 WebP 图片');
- const url=URL.createObjectURL(file);
- try{
-  const im=new Image();im.src=url;await im.decode();
-  const scale=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight));
-  const canvas=document.createElement('canvas');canvas.width=im.naturalWidth*scale;canvas.height=im.naturalHeight*scale;
-  canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);
-  m.custom=canvas.toDataURL('image/webp',.91);m.cover='custom';refreshEdit(true);toast('已更新预览，请确认跳转商品')
- }catch{toast('图片无法读取，请更换图片')}finally{URL.revokeObjectURL(url)}
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-cover]'))RegionalBanner.upload(e.target,edited(),()=>refreshEdit(true))
 });
 let slideDrag;
 document.addEventListener('pointerdown',e=>{
@@ -13654,9 +13881,10 @@ function refineShops(e){
  wowadmin:['超值活动 · 运营配置','按店选择商品，设置档期、价格与两条短卖点。保存前校验活动价须低于本店日常价，库存和上下架仍在商品上架中维护。','活动价仅对到家和自提货架生效。用活动 ID、门店 ID、SKU、起止时间、价版本、文案与排序关联，结算由服务端统一试算。'],
 
  branches:['新建门店与区域','运营与门店 → 门店与区域。总部维护区域和门店，区域运营仅可修改辖区，店长仅可装修本店。','门店编码永久唯一，修改名称不换编码。地址和经纬度用于附近自提。行政城市与运营区域分别保存。','新店先筹备，复制首页只复制内容与商品引用。独立维护售价、库存、上下架。未开业不参与自提。','编辑区域图文时可更换名称、横幅、跳转和商品。保存前显示受影响门店。门店搬区后复核未来排期，历史单保留原归属。'],
- templates:['首页模板 · 开发交付','运营与门店 → 首页模板。首页装修点模块也能直达。总部管理全部，区域运营仅能发辖区，店长仅可发本店。权限由服务端校验。','每个模块独立保存。到家和自提共用门店模板，快递独立。切店时重新读取可售、价格、库存与领券资格。模板按规格存折扣或每件直减分值。日常价、等级、签到和券由原系统读取。','今日精选按格排序，主商品无货按备选顺序补位，无货整格隐藏。新人活动按有效首单判断，老客可跟随会员等级、设本期折扣或关闭。签到条件按会员与北京时间日期校验。区域横幅用同一份商品档案。','草稿、预览和已发布版本分开。发布前逐店试算，校验版本号，按范围事务提交、清缓存、记操作人。还原先进入草稿。','验收时改标题、换商品、发布到一家店，再切店看另一家是否未变。验证缺货替补、运费券过滤、过期、还原和导出。'],
+ templates:['首页模板 · 开发交付','运营与门店 → 首页模板。首页装修点模块也能直达。总部管理全部，区域运营仅能发辖区，店长仅可发本店。权限由服务端校验。','每个模块独立保存。到家和自提共用门店模板，快递独立。切店时重新读取可售、价格、库存与领券资格。模板按规格存折扣或每件直减分值。日常价、等级、签到和券由原系统读取。','今日精选按格排序，主商品无货按备选顺序补位，无货整格隐藏。新人活动按有效首单判断，老客可跟随会员等级、设本期折扣或关闭。签到条件按会员与北京时间日期校验。区域横幅按宽高比 2.45∶1 等比铺满，建议 1176 × 480 px。以百分比保存取景位置，预览与首页共用。商品主图按 1∶1 展示。','草稿、预览和已发布版本分开。发布前逐店试算，校验版本号，按范围事务提交、清缓存、记操作人。还原先进入草稿。','验收时改标题、换商品、发布到一家店，再切店看另一家是否未变。验证缺货替补、运费券过滤、过期、还原和导出。'],
  listing:['商品在哪里上架','总部维护商品档案和规格。区域批量铺货只改变确认范围内门店的上架开关，保留各店价格与库存。新店默认不自动加入批量操作。','到家、自提读取当前门店货架。全国快递单独开关，样板按所选发货门店取价和库存。','直播从总部库单独上架，开关不改变日常商城。直播场次统一定价，按每个频道和商品选择可提店，换店校验范围和库存。','按区域、门店、渠道授权。保存 SKU、区域 ID、门店 ID、渠道、场次 ID、单价、库存版本、经手人及时间。'],
  fair:['月中鲜价日','从推荐瀑布流第一张海报进入。切换活动分类、加购、分享后仍保留原来的门店。','商品取日常货架，展示实际折扣，不因海报强行改价。','活动、分区、适用城市、门店、SKU、活动版本、库存校验时间。'],
+ hotspot:['图片热区 · 换图与试点','单张海报建议 1000 × 600 px（5∶3），上传 JPG、PNG 或 WebP，单张不超过 6 MB。按原图宽高比完整展示。','选图后预览新图，先核对热区覆盖。可沿用热区与跳转，或清空后重画。取消换图时保留原草稿。','按原图左上角为原点记录 x、y、宽、高的百分比。试点和顾客端共用同一画布比例，整图不裁切。','保存图片资源编号、原始宽高、热区坐标、跳转类型与目标编号、门店编号和版本。切店隔离草稿。','同版式换图后逐一试点。不同版式要核对坐标，缺货或下架商品按门店拦截。确认应用前，原页面继续展示。'],
  home:['首页装修与货架','顶部选店、搜索和五项底栏固定。商品与券横滑，分类五列，推荐双列分批加载。','点击新人主图进入活动会场，加号留在本页。支付首单后切换常客货架，首单券退出。','按门店保存到家及自提模板，全国快递独立配置。正式版建议按门店、城市、总部依次取可用模板。','模块顺序、可见性、覆盖图、商品 ID、跳转类型和目标、渠道、地区、生效版本。上架权限先于装修，已下架商品不可从推荐、海报、搜索或购物车绕过。'],
  detail:['商品与标签','图文展示和促销标签关联同一规格，按店校验可售库存。','详情加购后返回原来的列表位置。不可快递的商品切换配送方式后再买。','商品名、规格、主图、门店价、活动价、卖点、配送范围。'],
  category:['分类与搜索','从底部进入可展开全部分类，从首页图标进入要定位到对应分区。','切换大类重置子类，选购与购物车联动。全国版过滤不可寄商品。','总部类目 ID、父级、图片、角标、排序、门店在售规格。'],
@@ -13672,6 +13900,7 @@ function designNotes(){
   me:['我的 · 对照现有小程序','暖灰底，白卡圆角 13，间距 9。头像约 51，会员昵称 20，当前门店 12。','会员卡高约 110，等级 20，资产数字 19。双码并排，下方订单五列，常用服务四列。','保留原功能，新增我的直播、领券中心、配送进度和我的预约。本店店员单独增加工作台。'],
   sync:['总部权限 · 区域覆盖','配置建议存 mode、regionIds、channelId、sessionId、version。按门店所属运营区域取频道，地理定位只做推荐。'],
   wow:['超值会场 · 商品详情','活动紫 #732ED5，优惠金 #FFE076，浅紫衬底。会场左侧约 60% 放大图与两项卖点，右侧约 40% 放价格和加购。详情页采用紫金横幅，底栏沿用便民欢按钮。'],
+  hotspot:['图片热区 · 完整显示','框线与编号仅供编辑预览。尺寸变化时按相对位置同步缩放，顾客端隐藏编辑标记。'],
   templates:['内容与业务数据分开','首页装修只管模块顺序和显隐。模板编辑内容。售价在商品上架维护，券规则在优惠券设置维护。','建议接口<br>PUT /admin/home/modules/{id}/draft<br>POST …/preview · …/publish · …/rollback<br>GET /home/modules?storeId&amp;channel','字段包括版本、门店范围、开始和结束时间、主题色、分区和主备商品、券模板、封面及跳转。'],
   branches:['开店流程','建立门店档案 → 复制或新建排版 → 配置库存 → 预览 → 改为营业。','建议以 regionId、storeId 和 SKU 关联。接口按区域、城市、店名分页查询，避免整库下发。'],
   home:['首页 · 414 × 780','顶栏高 120，搜索框高 44。新人区外边距 8，圆角 16。主标题 22 粗体。','横滑商品宽 100，品名 14 最多两行，现价 17、原价 14。加购圆钮直径 26，点击范围可扩到 44。','分类五列，主图 56。推荐页双列间距 10，卡片不等高。首张海报进会场，商品进详情。'],
@@ -13687,7 +13916,7 @@ function designNotes(){
 }
 
 function spec(){
- const ref={...(S.wowDetail?{detail:'wow'}:{}),search:'category',checkout:'cart',coupons:'admin',pos:'admin',orders:'orders',me:'me',hotspot:'home'};
+ const ref={...(S.wowDetail?{detail:'wow'}:{}),search:'category',checkout:'cart',coupons:'admin',pos:'admin',orders:'orders',me:'me'};
  const [title,...items]=guide[ref[S.view]||S.view]||guide.home;
  return `<div class="spec"><div class="edhead"><b>${title}</b>${icon('code-xml',19)}</div><button class="bk-access" data-book="${Handbook.lookup(S.view)}">查看本章手册 ${icon('chevron-right',14)}</button>${designNotes()}${['studio','live','listing','merchant'].includes(S.view)?'<section class="paint"><h4>总部、区域运营中心、门店分别开播</h4><p>中控台选择开播方，各自保存场次、主播权限、货架、直播价、福袋与回放。总部按区域同步，区域运营中心勾选本场参与门店，门店自播仅本店。分享带频道和场次，顾客切店不改变已支付订单。</p><p>商品上架 → 直播 → 自提门店。按频道和 SKU 设置全部或指定店。可提范围 = 辖区 ∩ 勾选店 ∩ 营业店 ∩ 有货店。授权后按距离排，拒绝定位可手选。</p><p>正式接口按 channelId、sessionId、skuId 查询附近门店，区域权限由服务端校验。订单保存允许店快照、归属区域、预留店及核销店。锁库存后支付，换店同一事务转移库存，核销码仅可使用一次。</p><p>验收同一商品两场不同价，跨区店不可选。修改覆盖不影响已付单。区分销售归属与实际履约门店。</p></section>':''}${items.map((t,i)=>`<div><strong>0${i+1}</strong><p>${t}</p></div>`).join('')}<h4>建议核对的数据</h4><pre>${h(JSON.stringify({page:S.view,...(S.view==='templates'?Templates.snapshot():{}),...(S.view==='branches'?{shop:store()}:{}),...(['live','listing','studio','sync'].includes(S.view)?{channel:Broadcast.channel?.(),sync:LiveSync.exportConfig()}:{}),store:store().name,mode:mode(),cartQty:Fulfill.count(),orders:S.orders.length,...(S.view==='home'?{blocks:layout().filter(b=>b.visible).map(b=>b.id)}:{})},null,2))}</pre>
  <p>商品与部分门店价取自已有资料，活动、库存、用户与交易为演示。无需连接真实系统。</p></div>`
@@ -13734,6 +13963,7 @@ function render(restore){
  if(view==='handoff')Handoff.activate();
  if(view==='analytics')Analytics.activate();
  if(view==='templates')Templates.activate();
+ if(view==='home'&&edited()?.type==='regional')RegionalBanner.bind($('.editor'),edited());
  if(view==='dispatch')RiderUI.activate();if(view==='staff')StaffDesk.activate();
  if(view==='labor')RiderAdmin.activate();
  if(view==='fairadmin')window.FairAdmin?.activate();
@@ -13864,7 +14094,7 @@ function initial(){S.pid='grape';let v=location.hash.slice(1);
  if(v==='category')S.cat=chosenCategory();
  if(v==='templates'){
    const tab=new URLSearchParams(location.search).get('tab');
-   if(['promo','member'].includes(tab))Templates.start(tab)
+   if(['promo','member','regional'].includes(tab))Templates.start(tab)
  }
  if(v.startsWith('handbook?')){Handbook.jump(+new URLSearchParams(v.split('?')[1]).get('chapter'));v='handbook'}
  if(v.startsWith('share?'))return window.SocialOpen(Object.fromEntries(new URLSearchParams(v.slice(6))));
